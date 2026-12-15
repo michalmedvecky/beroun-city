@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brána – mapa domluveného</title>
+<style>
+:root{--bg:#f6f3ee;--card:#fff;--ink:#14213d;--ink2:#56637c;--line:#e2dccf;--acc:#d9482b;
+--ok:#1f7a5c;--okb:#e3f3ec;--prop:#a86b0a;--propb:#fdf1d8;--open:#8a3fb0;--openb:#f2e6f8;
+--c1:#2b5cff;--c2:#7b5cff;--c3:#d9482b;--c4:#0b8f74;--c5:#c27c0e;--c6:#3a4660;--c7:#b0306a}
+@media (prefers-color-scheme:dark){:root{--bg:#0d111e;--card:#171d30;--ink:#eef1f8;--ink2:#9aa5c0;--line:#2a3250;--okb:#12382e;--ok:#5fe3b0;--propb:#3d3115;--prop:#f2c55c;--openb:#33204a;--open:#d7a6f2;--c6:#8fa0c4}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 16px 60px}
+header h1{font-size:34px;letter-spacing:-.8px;margin:6px 0 4px}
+header p{color:var(--ink2);margin:0 0 14px;max-width:760px}
+.tag{display:inline-block;background:var(--ink);color:var(--bg);font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--ink2);margin:10px 0 4px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.d-ok{background:var(--ok)}.d-prop{background:var(--prop)}.d-open{background:var(--open)}
+h2{font-size:22px;letter-spacing:-.3px;margin:38px 0 4px}
+h2+p.sub{color:var(--ink2);margin:0 0 14px}
+/* bands */
+.band{display:grid;grid-template-columns:150px 1fr;background:var(--card);border-radius:18px;overflow:hidden;margin:0 0 8px;box-shadow:0 1px 3px rgba(20,33,61,.07)}
+.band>.lab{padding:14px;color:#fff;font-weight:800;font-size:15px;line-height:1.2;display:flex;flex-direction:column;justify-content:center}
+.band>.lab small{font-weight:500;opacity:.85;font-size:12px;margin-top:4px}
+.band>.body{padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.arrow{text-align:center;color:var(--ink2);font-size:18px;line-height:1;margin:0 0 8px}
+.it{border:1.5px solid var(--line);border-radius:12px;padding:8px 11px;font-size:13.5px;flex:1 1 170px;min-width:150px;background:var(--bg)}
+.it b{display:block;font-size:14px;margin-bottom:2px}
+.it span{color:var(--ink2)}
+.it.prop{border-color:var(--prop);background:var(--propb)}
+.it.open{border-color:var(--open);background:var(--openb);border-style:dashed}
+.it.wide{flex-basis:100%}
+/* flow */
+.flow{display:flex;gap:0;flex:1 1 100%;flex-wrap:wrap}
+.flow .st{flex:1 1 140px;position:relative;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:9px 11px;margin:0 16px 8px 0;font-size:13px}
+.flow .st b{display:block}
+.flow .st i{position:absolute;left:-1px;top:-11px;background:var(--c3);color:#fff;font-style:normal;font-weight:800;font-size:11px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center}
+.flow .st::after{content:"›";position:absolute;right:-13px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--ink2)}
+.flow .st:last-child::after{display:none}
+.flow .st span{color:var(--ink2)}
+/* tree */
+.tree{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 1px 3px rgba(20,33,61,.07)}
+.tree ul{list-style:none;margin:0;padding-left:20px;border-left:2px solid var(--line)}
+.tree>ul{border:0;padding:0}
+.tree li{margin:8px 0;position:relative}
+.tree ul ul>li::before{content:"";position:absolute;left:-20px;top:17px;width:14px;border-top:2px solid var(--line)}
+.node{display:inline-block;border-radius:12px;padding:7px 12px;background:var(--bg);border:1.5px solid var(--line);font-size:13.5px;max-width:100%}
+.node b{display:block;font-size:14px}
+.node span{color:var(--ink2)}
+.node.root{background:var(--c3);border-color:var(--c3);color:#fff}.node.root span{color:#fff;opacity:.9}
+.node.op{border-color:var(--c1)}.node.inst{border-color:var(--c4)}.node.user{border-color:var(--c2)}.node.wit{border-color:var(--c5)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.col{background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:0 1px 3px rgba(20,33,61,.07);border-top:5px solid var(--line)}
+.col h3{margin:0 0 6px;font-size:16px}
+.col ul{margin:0;padding-left:18px}
+.col li{margin:3px 0;font-size:14px}
+.col.pub{border-color:var(--c4)}.col.enc{border-color:var(--c2)}.col.sec{border-color:var(--c3)}
+.col p{font-size:13px;color:var(--ink2);margin:8px 0 0}
+.time{display:flex;flex-wrap:wrap;background:var(--card);border-radius:18px;padding:16px;box-shadow:0 1px 3px rgba(20,33,61,.07)}
+.time div{flex:1 1 150px;border-top:4px solid var(--c4);padding:10px 10px 4px 0;margin-top:8px;font-size:13.5px;position:relative}
+.time div::before{content:"";position:absolute;top:-9px;left:0;width:14px;height:14px;border-radius:50%;background:var(--c4)}
+.time div:nth-child(3){border-color:var(--c5)}.time div:nth-child(3)::before{background:var(--c5)}
+.time div:nth-child(4),.time div:nth-child(5){border-color:var(--c3)}.time div:nth-child(4)::before,.time div:nth-child(5)::before{background:var(--c3)}
+.time b{display:block}
+.time span{color:var(--ink2)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.uc{background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:0 1px 3px rgba(20,33,61,.07)}
+.uc .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;font-size:13px;margin-right:8px}
+.uc h3{display:inline;font-size:16px}
+.uc ul{margin:10px 0 0;padding-left:18px}
+.uc li{font-size:13.5px;margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{counter-increment:s;padding:6px 0 6px 34px;position:relative;font-size:14px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:5px;width:24px;height:24px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:800;font-size:12px}
+.steps li.done::before{content:"✓";background:var(--ok);color:#fff}
+.steps li.now::before{background:var(--acc);color:#fff}
+.pilot{display:inline-block;font-size:11px;font-weight:700;background:var(--acc);color:#fff;border-radius:99px;padding:1px 7px;margin-left:4px;vertical-align:1px}
+.it .pilot{color:#fff}
+footer{color:var(--ink2);font-size:12px;margin-top:30px}
+@media (max-width:820px){.band{grid-template-columns:1fr}.band>.lab{flex-direction:row;justify-content:flex-start;align-items:baseline;gap:8px;padding:9px 14px}.band>.lab small{margin:0}.cols,.cards,.two{grid-template-columns:1fr}.flow .st{flex-basis:100%;margin-right:0}.flow .st::after{content:"⌄";right:50%;top:auto;bottom:-15px;transform:none}header h1{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="tag">Stav diskuse k 15. 12. 2026 · pracovní název Brána</span>
+  <h1>Mapa domluveného</h1>
+  <p>Jedna stránka se vším, na čem jsme se shodli pro návrh a demo otevřené městské platformy. Čte se shora dolů: od lidí přes služby k úložišti, pod tím kdo komu věří a co je veřejné.</p>
+  <div class="legend">
+    <span><i class="dot d-ok"></i>domluveno</span>
+    
+    <span><i class="dot d-open"></i>otevřené, čeká na rozhodnutí nebo ověření</span>
+    
+  </div>
+</header>
+
+<h2>0. Cíl</h2>
+<div class="two"><div class="tree"><h3 style="margin:0 0 6px">Návrh na GitHubu</h3>Transparentně sepsaný návrh transparentní městské infrastruktury nového typu. Otevřený, použitelný kýmkoli.</div><div class="tree"><h3 style="margin:0 0 6px">Demo</h3>Ukáže městu a občanům co nejvíc funkcí v demo režimu, nad skutečným obsahem staženým z veřejné části webu města. Plná technická implementace až potom, co se lidé chytnou.</div></div>
+
+<h2>1. Vrstvy</h2>
+<p class="sub">Každá vrstva mluví jen s tou pod sebou. Všechna rozhraní čtou stejná data.</p>
+
+<div class="band"><div class="lab" style="background:var(--c1)">Rozhraní<small>kudy lidé přicházejí</small></div><div class="body">
+  <div class="it"><b>Web</b><span>plnohodnotná cesta, nezávislá na obchodech s aplikacemi</span></div>
+  <div class="it"><b>Mobil</b><span>dva vzhledy: klasický a obrázkový pro mladé</span></div>
+  <div class="it"><b>Hlasový asistent</b><span>Medvěd nahlas</span></div>
+  <div class="it"><b>Displeje</b><span>infocentrum, výklady, jen ke čtení</span></div>
+  <div class="it"><b>AI skills</b><span>napojení cizích asistentů na stejná data</span></div>
+</div></div>
+<div class="arrow">↓</div>
+
+<div class="band"><div class="lab" style="background:var(--c2)">Identita<small>kdo jsem a co smím</small></div><div class="body">
+  <div class="it"><b>Trvalá identita + klíče zařízení</b><span>klíč vzniká v čipu telefonu a neopouští ho, revokuje se klíč, ne identita</span></div>
+  <div class="it"><b>Anonymní identita</b><span>vznikne sama při prvním otevření, jen z klíče zařízení. Čte, sbírá odznaky, ukládá si nastavení. Zaniká po 30 dnech bez použití</span></div>
+  <div class="it"><b>Občan</b><span>trvalý pobyt v Berouně, ověřuje město přes banku nebo státní identitu</span></div>
+  <div class="it"><b>Bydlí v Berouně</b><span>bez trvalého pobytu, potvrzuje úřad</span></div>
+  <div class="it"><b>Návštěvník</b><span>ověřený bankou, smí parkování a nabíjení</span></div>
+  <div class="it"><b>Přezdívka a odznak</b><span>veřejně jen přezdívka a stupeň ověření, skutečné jméno volitelně. Údaje i ověření jsou dobrovolné</span></div>
+  
+  
+  <div class="it"><b>Dítě</b><span>potvrzuje a nastavuje rodič, příspěvky šifrované pro kámoše a rodiče</span></div>
+  <div class="it"><b>Instituce</b><span>skutečný název, seznam členů s rolemi</span></div>
+  <div class="it"><b>Kámoši přes QR naživo</b><span>kód podepsaný klíčem, cizí aplikace odmítne</span></div>
+  <div class="it"><b>Obnova po ztrátě mobilu</b><span>banka, úřad, rodič, nebo 3 kámoši a 48 hodin čekání</span></div>
+  <div class="it"><b>Ověření v demu</b><span>jedním klepnutím a jen naoko, aby bylo vidět, jak by to lidé dělali</span></div>
+</div></div>
+<div class="arrow">↓</div>
+
+<div class="band"><div class="lab" style="background:var(--c3)">Služby<small>co s tím lidé dělají</small></div><div class="body">
+  <div class="it"><b>Dnes v Berouně</b><span>ranní přehled, moje ulice, krizová upozornění</span></div>
+  <div class="it"><b>Dění</b><span>příspěvky, fotky, video, příběhy, konec feedu, převzetí z Instagramu přes #brana</span></div>
+  <div class="it"><b>Spolky a kalendář</b><span>prostor pro oddíly, „jdu taky“, kroužky a tábory</span></div>
+  <div class="it"><b>Sousedé</b><span>jedna „Nabídka“: půjčím, daruju, prodám, hledám, spolujízda. Bazar jen pro lidi</span></div>
+  <div class="it"><b>Parkování a nabíjení</b><span>mezi lidmi, platba mimo nás. Nabíjení kamarádské, automatické jako pokus</span></div>
+  <div class="it"><b>Soukromé zprávy</b><span>šifrované, mizí po 30 dnech, nemají nahradit WhatsApp</span></div>
+  <div class="it"><b>Úřad</b><span>veřejný dotaz jako výchozí, případ, rezervace, závady, „Petr, Odbor dopravy“</span></div>
+  <div class="it"><b>Rozhodování</b><span>tajné hlasování, otázka týdne, mládežnický rozpočet, návrhy občanů</span></div>
+  <div class="it"><b>Výzvy a odznaky</b><span>za skutečné věci venku, berounské hodiny za dobrovolnictví</span></div>
+  <div class="it"><b>Peněženka</b><span>městské parkování, poplatky, karta, vstupy</span></div>
+  <div class="it"><b>Průvodce okresem</b><span>celý okres Beroun, tipy podle skupin návštěvníků, bez účtu</span></div>
+  <div class="it"><b>Podniky</b><span>vlastní záložka s nabídkami na kartu</span></div>
+  <div class="it wide"><b>Demo ukáže všechno</b><span>Všechny služby včetně soukromých zpráv musí být v demu vidět a dát se vyzkoušet. Kryptografie zatím nemusí být plně funkční, doplní se, až se demo chytne.</span></div>
+</div></div>
+<div class="arrow">↓</div>
+
+<div class="band"><div class="lab" style="background:var(--c6)">Jádro<small>cesta jednoho záznamu</small></div><div class="body">
+  <div class="flow">
+    <div class="st"><i>1</i><b>Telefon podepíše</b><span>příspěvek, nabídka, odznak i hlášení jsou stejný druh záznamu</span></div>
+    <div class="st"><i>2</i><b>Schránka v úložišti</b><span>zápis nepotřebuje běžící server</span></div>
+    <div class="st"><i>3</i><b>Krátká úloha</b><span>ověří podpis, platnost identity a limity</span></div>
+    <div class="st"><i>4</i><b>Podepsaný seznam</b><span>zhruba každou minutu, spolupodepisují svědci</span></div>
+    <div class="st"><i>5</i><b>Indexy jako soubory</b><span>dají se kdykoli znovu postavit</span></div>
+    <div class="st"><i>6</i><b>Telefon skládá</b><span>feed podle veřejného receptu, vzdálenost, odběry</span></div>
+  </div>
+  <div class="it"><b>Záznamy stojí samostatně</b><span>aby šly po expiraci opravdu smazat</span></div>
+  <div class="it"><b>Čas určuje seznam</b><span>proto nejde podepsat zprávu se zpětným datem</span></div>
+  <div class="it"><b>Žádný vlastní protokol</b><span>jen otevřené standardy. Demo nad AT Protocolem, zprávy přes MLS</span></div>
+  <div class="it open"><b>Jádro pro ostrý provoz</b><span>hotový server AT Protocolu neumí „libovolné úložiště 2 ze 3“, rozhodne prototyp</span></div>
+</div></div>
+<div class="arrow">↓</div>
+
+<div class="band"><div class="lab" style="background:var(--c5)">Agenti<small>každý má vlastní klíč</small></div><div class="body">
+  <div class="it"><b>AI moderátor</b><span>vydává veřejné štítky, obsah nemění, odvolání řeší člověk</span></div>
+  <div class="it"><b>Konektory</b><span>městská data, stát, Instagram se svolením, vždy s původem. Pro demo import celé veřejné části webu města</span></div>
+  <div class="it"><b>Medvěd</b><span>čerpá z veřejných dat, do soukromé konverzace jen na pozvání</span></div>
+  <div class="it"><b>Úklid</b><span>maže měsíc po expiraci, lhůta je nastavitelná</span></div>
+  <div class="it"><b>Stažení nelegálního</b><span>jediná výjimka z „nemažeme“, podepisuje role města, důvod je veřejný</span></div>
+</div></div>
+<div class="arrow">↓</div>
+
+<div class="band"><div class="lab" style="background:var(--c4)">Úložiště a výpočet<small>nezávislé na hostingu</small></div><div class="body">
+  <div class="it"><b>Libovolné úložiště</b><span>S3, obyčejné HTTP, Storj, cokoli, co umí uložit a vrátit soubor</span></div>
+  <div class="it"><b>Zápis do 2 ze 3</b><span>čte se z kteréhokoli, pravost ukáže otisk a podpis</span></div>
+  <div class="it"><b>Studená kopie města</b><span>provozovatel v ní nemůže mazat</span></div>
+  <div class="it"><b>Výpočet jen na chvíli</b><span>krátké pronajaté úlohy, čtení běží i bez nich</span></div>
+  <div class="it"><b>Telefon offline</b><span>drží svůj výřez dat a frontu k odeslání</span></div>
+</div></div>
+
+<h2>2. Kdo komu věří</h2>
+<p class="sub">Všechno se dá ověřit řetězem podpisů od klíče města. Uživatelské klíče nemá nikdo jiný než uživatel.</p>
+<div class="two">
+<div class="tree"><ul>
+  <li><span class="node root"><b>Klíč města</b><span>počet držitelů je nastavitelný, levné tokeny typu YubiKey, výměna jasným postupem</span></span>
+    <ul>
+      <li><span class="node op"><b>Pověření provozovatele</b><span>na 90 dní, kdykoli odvolatelné</span></span>
+        <ul>
+          <li><span class="node">Příjem záznamů a podepsané seznamy</span></li>
+          <li><span class="node">Ověřovací služba (banka, úřad)</span></li>
+          <li><span class="node">Vydavatel hlasovacích lístků</span></li>
+          <li><span class="node">AI moderátor a konektory</span></li>
+        </ul>
+      </li>
+      <li><span class="node inst"><b>Instituce</b><span>správce městských institucí jmenuje město</span></span>
+        <ul>
+          <li><span class="node">Členové s rolemi: správce, člen, jen čtení</span></li>
+          <li><span class="node">Úřední zařízení, které drží historii případů</span></li>
+        </ul>
+      </li>
+      <li><span class="node">Šifrování neveřejných dat, aby je provozovatel nemohl odnést</span></li>
+    </ul>
+  </li>
+</ul></div>
+<div class="tree"><ul>
+  <li><span class="node wit"><b>Svědci</b><span>škola, knihovna, sousední město. Spolupodepisují každý seznam, aspoň dva</span></span></li>
+  <li><span class="node wit"><b>Druhý vydavatel lístků</b><span>nezávislý na městě. Pro začátek stačí jeden, návrh počítá se dvěma</span></span></li>
+  <li><span class="node user"><b>Uživatel</b><span>vlastní klíče v zařízení</span></span>
+    <ul>
+      <li><span class="node">Druhé zařízení podepisuje to první</span></li>
+      <li><span class="node">Rodič podepisuje účet dítěte a jeho recept feedu</span></li>
+      <li><span class="node">Kámoši potvrzují obnovu po ztrátě</span></li>
+      <li><span class="node">Svolení konektoru psát jeho jménem</span></li>
+    </ul>
+  </li>
+  <li><span class="node"><b>Klient si pamatuje</b><span>poslední seznam a starší verzi odmítne</span></span></li>
+</ul></div>
+</div>
+
+<h2>3. Co je veřejné a co ne</h2>
+<p class="sub">Pravidlo zní „nic není soukromé“. Výjimky jsou vyjmenované.</p>
+<div class="cols">
+  <div class="col pub"><h3>Veřejné</h3><ul>
+    <li>Příspěvky, příběhy, nabídky, reakce</li>
+    <li>Přezdívka, odznak ověření, veřejné klíče</li>
+    <li>Hrubá poloha nabídky, čtverec asi 300 m</li>
+    <li>Štítky moderace, pravidla a verze modelu</li>
+    <li>Dotazy na radnici a odpovědi</li>
+    <li>Kdo si vyzvedl hlasovací lístek</li>
+    <li>Odevzdané hlasy bez vazby na člověka</li>
+    <li>Počet výměn, odznaky</li>
+    <li>Záznamy o stažení obsahu a o revokaci klíčů</li>
+    <li>Rychlost odpovědí odborů</li>
+  </ul><p>I příspěvek „jen pro kámoše“ je u dospělých jen filtr, ne soukromí.</p></div>
+  <div class="col enc"><h3>Šifrované mezi zařízeními</h3><ul>
+    <li>Soukromé zprávy</li>
+    <li>Případy s institucí</li>
+    <li>Příspěvky dětí</li>
+    <li>Přesná poloha nabídky pro kámoše</li>
+    <li>Domluva a záznam o nabíjení</li>
+    <li>S kým a co kdo vyměnil</li>
+  </ul><p>Leží ve veřejném úložišti, ale klíče mají jen koncová zařízení. Schránky se mění, takže není vidět ani kdo si s kým píše.</p></div>
+  <div class="col sec"><h3>Neveřejné</h3><ul>
+    <li>Otisk proti duplicitním účtům</li>
+    <li>Rok narození</li>
+    <li>Jak kdo hlasoval, to neví nikdo</li>
+    <li>Adresa, podle které město ověřilo pobyt</li>
+    <li>Přesná poloha telefonu, tu telefon neposílá</li>
+    <li>Jméno a datum narození se neukládají vůbec</li>
+  </ul><p>První dvě položky jsou zašifrované klíčem města.</p></div>
+</div>
+
+<h2>4. Život jednoho záznamu</h2>
+<p class="sub">Všechno má expiraci. Akce den po konání, nabídky za 30 dní, ostatní nejdéle rok. Záznamy města se archivují.</p>
+<div class="time">
+  <div><b>Vznik</b><span>podepsáno v telefonu, zařazeno do seznamu</span></div>
+  <div><b>Život</b><span>zobrazuje se, sbírá reakce a štítky</span></div>
+  <div><b>Expirace</b><span>přestane se zobrazovat. Autor ji může vyvolat kdykoli</span></div>
+  <div><b>Smazání</b><span>po další lhůtě, výchozí měsíc, ze všech našich úložišť včetně fotek</span></div>
+  <div><b>Zůstává otisk</b><span>dá se dokázat, že něco bylo, ne co. Cizí kopie smazat neumíme</span></div>
+</div>
+
+<h2>5. Šest scénářů a co z nich vzešlo</h2>
+<div class="cards">
+  <div class="uc"><span class="n">1</span><h3>Účet, ověření, ztráta mobilu</h3><ul>
+    <li>Ověření vydá jen „bydlí v Berouně“ a věkovou skupinu</li>
+    <li>Zamknout jde hned odkudkoli</li>
+    <li>Starý klíč neplatí od okamžiku T, starší zprávy platí dál</li>
+    <li>Soukromé konverzace se ztrátou zmizí, zálohy až později</li>
+  </ul></div>
+  <div class="uc"><span class="n">2</span><h3>Příspěvek, expirace, moderace</h3><ul>
+    <li>Fotky a video se zmenší už v telefonu</li>
+    <li>Limit na počet příspěvků denně</li>
+    <li>Štítek schová obsah za upozornění, u dítěte podle rodiče</li>
+    <li>Feed skládá telefon, žádný server nerozhoduje</li>
+  </ul></div>
+  <div class="uc"><span class="n">3</span><h3>Nabídka a soukromá domluva</h3><ul>
+    <li>Přesná poloha: všem, kámošům, nebo až po domluvě</li>
+    <li>Reputace jen kladná: počet výměn a „díky“</li>
+    <li>Děti do 15 let jen se schválením rodiče</li>
+    <li>Nabíječka: pravidla, rezervace, povolenka, měření, QR platba</li>
+  </ul></div>
+  <div class="uc"><span class="n">4</span><h3>Zpráva úřadu, výměna úředníka</h3><ul>
+    <li>Odebrání člena přegeneruje klíče všech konverzací</li>
+    <li>Úřední zařízení předá historii nově příchozímu</li>
+    <li>Případ se maže 30 dní po uzavření</li>
+    <li>Stejný mechanismus pro spolky a SVJ</li>
+  </ul></div>
+  <div class="uc"><span class="n">5</span><h3>Hlasování</h3><ul>
+    <li>Slepý podpis: lístek orazítkovaný v obálce</li>
+    <li>Účast veřejná, volba tajná, kdokoli přepočítá</li>
+    <li>Výsledek až od 20 hlasů, není to pro volby</li>
+    <li>Návrh s 200 podpisy znamená odpověď do 30 dnů</li>
+    <li>Povinný záznam „co s tím uděláme“</li>
+  </ul></div>
+  <div class="uc"><span class="n">6</span><h3>Výpadek a výměna provozovatele</h3><ul>
+    <li>Výpadek znamená zpoždění, ne ztrátu</li>
+    <li>Nový provozovatel spustí kód z GitHubu nad stejnými daty</li>
+    <li>Proti zlému provozovateli: studená kopie, svědci, paměť klientů</li>
+    <li>Doménu a účty v obchodech musí vlastnit město</li>
+  </ul></div>
+</div>
+
+<h2>6. Otevřenost</h2>
+<div class="band"><div class="lab" style="background:var(--c7)">Pro kohokoli<small>šestý pilíř</small></div><div class="body">
+  <div class="it"><b>Všechno na GitHubu</b><span>kód, pravidla moderace, recepty feedů i zadání pro agenty. Tajné jsou jen klíče</span></div>
+  <div class="it"><b>Město je instance</b><span>vlastní klíč a konfigurace, nic berounského natvrdo</span></div>
+  <div class="it"><b>Globální identifikátory</b><span>aby se města jednou mohla propojit</span></div>
+  <div class="it"><b>Licence AGPL</b><span>dokumentace CC BY-SA. Otevřené jednání vynutí ochranná známka a technická pravidla, licence sama ne</span></div>
+</div></div>
+
+<h2>7. Demo pro radu města</h2>
+<p class="sub">Cíl je nadchnout radu. Pak může začít pilot s použitím hotových součástí.</p>
+<div class="band"><div class="lab" style="background:var(--c1)">Čtyři plochy<small>a jeden společný zážitek</small></div><div class="body">
+  <div class="it"><b>Web na plátně</b><span>nová tvář města s obsahem převzatým z dnešního webu</span></div>
+  <div class="it"><b>Aplikace</b><span>stejná data v mobilu, oba vzhledy</span></div>
+  <div class="it"><b>Průvodce okresem</b><span>moderní turistická prezentace celého Berounska</span></div>
+  <div class="it"><b>Z vlastních mobilů</b><span>QR kód na plátně, bez instalace a registrace, do deseti vteřin uvnitř</span></div>
+  <div class="it"><b>Společný okamžik</b><span>displej na plátně živě ukazuje, co radní dělají: hlasování, závada, kámoši přes QR, soukromá zpráva</span></div>
+</div></div>
+<div class="band"><div class="lab" style="background:var(--c3)">Jak je postavené<small>vše potvrzeno</small></div><div class="body">
+  <div class="it"><b>Uzavřené demo</b><span>jen pro pozvané, přístup odkazem s kódem, mimo vyhledávače. Návrh a kód jsou veřejné, převzatý obsah města v repozitáři není</span></div>
+  <div class="it"><b>Sdílené demo</b><span>jednoduchý společný backend, lidé se opravdu vidí. Záznamy už mají tvar podle návrhu</span></div>
+  <div class="it"><b>Přepínač rolí</b><span>teenager, rodič, senior, turista, úřednice, trenér jedním klepnutím</span></div>
+  <div class="it"><b>Rentgen</b><span>u každé obrazovky ukáže, co se děje pod kapotou a co je zatím naoko</span></div>
+  <div class="it"><b>Import webu města</b><span>jednorázově z veřejných stránek, pomalu a s rozestupy. Vždy „neoficiální“, odkaz na zdroj, z úřední desky jen název a odkaz</span></div>
+  <div class="it"><b>Medvěd se skutečnou AI</b><span>přes OpenAI, s denním limitem a připravenými odpověďmi jako zálohou</span></div>
+  <div class="it"><b>Skutečná otevřená data</b><span>počasí, hladina Berounky, vlaky, kde jsou dostupná. Zbytek smyšlený a označený</span></div>
+  <div class="it"><b>Smyšlení obyvatelé a reset</b><span>aby demo nebylo prázdné a šlo vrátit do čistého stavu</span></div>
+  <div class="it"><b>Pojistky</b><span>scénář pro přednášejícího a nahraná záloha, kdyby nešla wifi</span></div>
+  <div class="it"><b>Jazyk</b><span>všechno česky, názvy v kódu anglicky, slovníček pojmů</span></div>
+</div></div>
+
+<h2>8. Co zbývá</h2>
+<div class="two">
+  <div class="tree">
+    <h3 style="margin:0 0 8px">Otevřené body</h3>
+    <div class="body" style="display:flex;flex-direction:column;gap:8px">
+      <div class="it open"><b>Název a doména</b><span>beroun.city, novejberoun.cz, beroun2.cz. „Berounská brána“ koliduje s developerem</span></div>
+      <div class="it open"><b>Jádro pro ostrý provoz</b><span>rozhodne prototyp</span></div>
+      
+      <div class="it open"><b>Termín prezentace</b><span>zatím není, určí, kolik bude doopravdy a kolik naoko</span></div>
+      
+      <div class="it open"><b>Zařízení pro nabíjení</b><span>wallbox, chytrá zásuvka, nebo krabička u majitele</span></div>
+      
+    </div>
+  </div>
+  <div class="tree">
+    <h3 style="margin:0 0 8px">Postup</h3>
+    <ol class="steps">
+      <li class="done">Uzavřít základní rozhodnutí</li>
+      <li class="done">Projít šest scénářů</li>
+      <li class="done">Odsouhlasit podobu dema</li>
+      <li class="done">Ověřit technologie ve dvou kolech</li>
+      <li class="done">Dokončit průzkum veřejných dat</li>
+      <li class="now">Sepsat transparentní návrh na GitHub</li>
+      <li>Zadání pro agenty na demo, až na výslovný pokyn</li>
+    </ol>
+  </div>
+</div>
+
+<footer>Pracovní podklad k diskusi, neoficiální. Právní stránka je zatím záměrně stranou.</footer>
+</div>
+</body>
+</html>
