@@ -1,5 +1,7 @@
 .stack {
   display: grid;
+  /* Children may shrink under their natural width instead of widening the page. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
 }
 

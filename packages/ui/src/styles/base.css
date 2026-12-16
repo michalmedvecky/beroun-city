@@ -27,6 +27,28 @@ select {
   color: inherit;
 }
 
+/*
+ * Text fields never go under 16 px. A phone browser zooms the page in when a
+ * smaller field gets focus, and after that taps land next to their targets.
+ */
+input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']),
+textarea,
+select {
+  font-size: max(16px, 1em);
+}
+
+/*
+ * A field never pushes its container wider than the screen. File and date
+ * fields have a natural width that depends on the font of the device, and a
+ * page wider than the phone makes the browser shrink and shift everything.
+ */
+input,
+textarea,
+select {
+  max-width: 100%;
+  min-width: 0;
+}
+
 button {
   cursor: pointer;
 }
