@@ -40,6 +40,8 @@ export default defineConfig({
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api\//, /^\/robots\.txt$/],
         cleanupOutdatedCaches: true,
+        // Web push of package 08 (alerts and the morning overview).
+        importScripts: ['push-sw.js'],
       },
     }),
   ],

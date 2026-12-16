@@ -21,6 +21,8 @@ export default defineConfig({
     locale: 'cs-CZ',
     serviceWorkers: 'block',
     trace: 'off',
+    // A stuck click fails by itself and says what was in the way.
+    actionTimeout: 15_000,
     launchOptions: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE
       ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE }
       : {},
@@ -37,6 +39,10 @@ export default defineConfig({
       // A fresh database in memory for every run; files and dev keys in a temp folder.
       DATABASE_FILE: ':memory:',
       DATA_DIR: join(tmpdir(), `beroun-e2e-${port}`),
+      // Voting (package 09): low thresholds and a short answer period, so the tests need only a few people.
+      VOTING_RESULTS_THRESHOLD: '3',
+      PROPOSAL_SIGNATURE_THRESHOLD: '3',
+      PROPOSAL_RESPONSE_SECONDS: '8',
     },
   },
 });

@@ -51,3 +51,8 @@
 - **Zmenšení fotek a videa v telefonu.** Je to práce obrazovky, která fotku nahrává (balíky 05, 06, 08). Server jen hlídá typ a velikost.
 - **Skutečný server AT Protocolu, zrcadlení, svědci, šifrování obsahu zpráv:** mimo rozsah zadání.
 - **Zkouška na iPhonu.** Podpis potřebuje Ed25519 ve WebCrypto. Podporu v Safari jsem neověřoval, zkoušel jsem jen v Chromiu (Playwright). Na skutečném iPhonu to musí ověřit člověk (balík 15). Klient na to má `supportsEd25519()`.
+
+## Po spojení balíků 05 až 10 (doplnil koordinátor)
+
+- **Jedno živé spojení na stránku.** Prohlížeč dovolí přes HTTP/1.1 jen asi šest spojení na server a dělí je mezi všechny karty. Když si každý seznam otevřel vlastní proud změn, zasekly se ostatní požadavky. `RecordsClient.subscribe` proto teď všechna odběratelská místa stránky pouští jedním proudem (s identitou podepsaným, jinak veřejným) a filtr typu, instance a veřejnosti běží v klientovi. Rozhraní `subscribe` se nezměnilo.
+- Pro nasazení (balík 15): server dát za HTTP/2, pak limit spojení odpadá úplně.

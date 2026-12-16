@@ -42,6 +42,10 @@ Každý záznam má obálku (typ, instance, autor, klíč zařízení, čas, exp
 | `event` | `city.beroun.community.event` | akce | člověk od stupně „návštěvník“; za instituci její člen; agent konektor |
 | `attendance` | `city.beroun.community.attendance` | účast | člověk od stupně „návštěvník“; za instituci její člen |
 | `club` | `city.beroun.community.club` | spolek | za instituci její člen |
+| `enrollment` | `city.beroun.community.enrollment` | přihláška | člověk od stupně „návštěvník“; za instituci její člen |
+| `volunteerShift` | `city.beroun.community.volunteerShift` | nabídka dobrovolnické práce | za instituci její člen |
+| `hoursConfirmation` | `city.beroun.community.hoursConfirmation` | potvrzení hodin | za instituci její člen |
+| `rewardRedemption` | `city.beroun.community.rewardRedemption` | výměna kreditu | člověk od stupně „návštěvník“ |
 | `challenge` | `city.beroun.community.challenge` | výzva | za instituci její člen; instance klíčem města |
 | `badge` | `city.beroun.community.badge` | odznak | člověk (i anonymní) |
 | `defect` | `city.beroun.city.defect` | hlášení závady | člověk od stupně „návštěvník“ |
@@ -50,6 +54,11 @@ Každý záznam má obálku (typ, instance, autor, klíč zařízení, čas, exp
 | `place` | `city.beroun.geo.place` | místo | agent konektor; instance klíčem města; za instituci její člen |
 | `imported` | `city.beroun.content.imported` | převzatý obsah | agent konektor |
 | `note` | `city.beroun.demo.note` | ukázkový záznam | člověk (i anonymní) |
+| `parkingTicket` | `city.beroun.wallet.parkingTicket` | parkovací lístek | člověk od stupně „návštěvník“ |
+| `feePayment` | `city.beroun.wallet.feePayment` | zaplacený poplatek | člověk od stupně „bydlí v Berouně“ |
+| `walletCard` | `city.beroun.wallet.card` | průkazka | člověk od stupně „bydlí v Berouně“ |
+| `usage` | `city.beroun.market.usage` | průběh nabíjení | člověk od stupně „návštěvník“; za instituci její člen |
+| `marketReport` | `city.beroun.market.report` | nahlášení nabídky | člověk od stupně „návštěvník“ |
 
 ## identita · `city.beroun.actor.identity`
 
@@ -204,6 +213,7 @@ Rodič nastavuje, co dítě smí: jestli musí schvalovat kámoše, jestli smí 
 | `approveFriends` | ano/ne | ano | dítě smí přidat kámoše jen se schválením |
 | `allowOfferReactions` | ano/ne | ano | dítě smí reagovat na nabídky |
 | `approvedFriends` | pole: text (did) | ano |  |
+| `hideLabeled` | ano/ne | ne | příspěvky s moderátorským štítkem se dítěti skryjí úplně (výchozí), jinak jen za upozornění |
 
 Příklad těla:
 
@@ -606,6 +616,8 @@ Jeden typ pro půjčím, daruju, prodám, hledám, spolujízdu, parkování i na
 | `conditions` | text | ne | nejvýš 1000 znaků |
 | `price` | text | ne | nejvýš 100 znaků |
 | `friendsOnly` | ano/ne | ne | filtr pro čtenáře, ne soukromí |
+| `charger` | objekt | ne |  |
+| `series` | text (hash) | ne | první nabídka řady; prodloužení je nová nabídka se stejnou řadou |
 
 Příklad těla:
 
@@ -637,6 +649,7 @@ Potvrzení, že domluva proběhla. Píšou ho oba. S kým a co kdo vyměnil, je 
 |---|---|---|---|
 | `offer` | text (hash) | ano |  |
 | `counterpart` | text (did) | ano |  |
+| `thanks` | ano/ne | ne | poděkování protistraně |
 
 Příklad těla:
 
@@ -716,6 +729,7 @@ Jedna soukromá zpráva v konverzaci. Obsah nese payload: šifrovaný (encoding 
 - **Viditelnost:** neveřejné (`private`), šifrované mezi zařízeními (`encrypted`)
 - **Expirace:** výchozí 30 dní, nejvýš 30 dní
 - **Limit:** 2000 za 1 den na autora
+- **Dotaz podle `subject`:** pole `conversation`
 - **Hlavně pro balíky:** 07, 12
 
 | Pole | Typ | Povinné | Poznámka |
@@ -1096,6 +1110,123 @@ Příklad těla:
 }
 ```
 
+## přihláška · `city.beroun.community.enrollment`
+
+Žádost o členství ve spolku („chci se přidat“) nebo přihláška dítěte do oddílu, kroužku či na tábor. Píše rodič (přihlásit, odhlásit, zaplatit naoko) a spolek (přijmout, zamítnout). Stav určuje poslední záznam spolku a poslední záznam žadatele. Vidí ji jen žadatel, rodič a spolek.
+
+- **Klíč v kódu:** `RecordTypes.enrollment`
+- **Kdo smí psát:** člověk od stupně „návštěvník“; za instituci její člen
+- **Viditelnost:** neveřejné (`private`)
+- **Expirace:** výchozí 365 dní, nejvýš 365 dní
+- **Limit:** 40 za 1 den na autora
+- **Dotaz podle `subject`:** pole `institution`
+- **Hlavně pro balíky:** 10
+
+| Pole | Typ | Povinné | Poznámka |
+|---|---|---|---|
+| `institution` | text (did) | ano | spolek |
+| `applicant` | text (did) | ano | kdo žádá: dospělý sám, nebo rodič dítěte |
+| `course` | text (hash) | ne | kroužek nebo tábor (akce); bez něj jde o oddíl jako celek |
+| `child` | text (did) | ne | dítě; bez něj se hlásí sám autor |
+| `status` | `applied` \| `withdrawn` \| `accepted` \| `rejected` | ano |  |
+| `paid` | ano/ne | ne | platba je v demu naoko |
+| `note` | text | ne | nejvýš 500 znaků |
+
+Příklad těla:
+
+```json
+{
+  "institution": "did:demo:org:5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b",
+  "applicant": "did:demo:7c1e0f4b9a2d4e6f8a0b1c2d3e4f5a6b",
+  "status": "applied",
+  "child": "did:demo:2b9d8c7e6f5a4b3c2d1e0f9a8b7c6d5e"
+}
+```
+
+## nabídka dobrovolnické práce · `city.beroun.community.volunteerShift`
+
+Berounské hodiny: instituce nebo spolek nabízí práci (co, kdy, kolik hodin). Zájemce se hlásí záznamem účasti. Hodiny se počítají až po potvrzení pořadatelem.
+
+- **Klíč v kódu:** `RecordTypes.volunteerShift`
+- **Kdo smí psát:** za instituci její člen
+- **Viditelnost:** veřejné (`public`)
+- **Expirace:** výchozí podle obsahu, nejvýš 400 dní; záznamy města se smí archivovat bez expirace
+- **Limit:** 30 za 1 den na autora
+- **Hlavně pro balíky:** 10
+
+| Pole | Typ | Povinné | Poznámka |
+|---|---|---|---|
+| `title` | text | ano | nejvýš 200 znaků |
+| `text` | text | ne | nejvýš 2000 znaků |
+| `startsAt` | text (datetime) | ano |  |
+| `hours` | celé číslo | ano |  |
+| `place` | text | ne | nejvýš 200 znaků |
+
+Příklad těla:
+
+```json
+{
+  "title": "Úklid břehu Berounky",
+  "startsAt": "2026-12-20T17:00:00.000Z",
+  "hours": 3
+}
+```
+
+## potvrzení hodin · `city.beroun.community.hoursConfirmation`
+
+Pořadatel potvrdí, že dobrovolník odpracoval hodiny. Teprve tohle potvrzení je kredit na účtu. Vidí ho dobrovolník a instituce.
+
+- **Klíč v kódu:** `RecordTypes.hoursConfirmation`
+- **Kdo smí psát:** za instituci její člen
+- **Viditelnost:** neveřejné (`private`)
+- **Expirace:** neexpiruje
+- **Limit:** 200 za 1 den na autora
+- **Dotaz podle `subject`:** pole `shift`
+- **Hlavně pro balíky:** 10
+
+| Pole | Typ | Povinné | Poznámka |
+|---|---|---|---|
+| `shift` | text (hash) | ano | nabídka práce |
+| `volunteer` | text (did) | ano |  |
+| `hours` | celé číslo | ano |  |
+
+Příklad těla:
+
+```json
+{
+  "shift": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+  "volunteer": "did:demo:7c1e0f4b9a2d4e6f8a0b1c2d3e4f5a6b",
+  "hours": 3
+}
+```
+
+## výměna kreditu · `city.beroun.community.rewardRedemption`
+
+Člověk vymění hodiny za odměnu od města (vstup na bazén, do muzea). Vznikne karta s kódem. Odměna je v demu naoko.
+
+- **Klíč v kódu:** `RecordTypes.rewardRedemption`
+- **Kdo smí psát:** člověk od stupně „návštěvník“
+- **Viditelnost:** neveřejné (`private`)
+- **Expirace:** neexpiruje
+- **Limit:** 30 za 1 den na autora
+- **Hlavně pro balíky:** 10
+
+| Pole | Typ | Povinné | Poznámka |
+|---|---|---|---|
+| `reward` | text | ano |  |
+| `hours` | celé číslo | ano |  |
+| `cardCode` | text | ano |  |
+
+Příklad těla:
+
+```json
+{
+  "reward": "bazen",
+  "hours": 5,
+  "cardCode": "BH-4F7K-92QD"
+}
+```
+
 ## výzva · `city.beroun.community.challenge`
 
 Úkol ve skutečném světě, za který se dostávají odznaky.
@@ -1339,5 +1470,161 @@ Příklad těla:
 ```json
 {
   "text": "Ahoj, Berouně!"
+}
+```
+
+## parkovací lístek · `city.beroun.wallet.parkingTicket`
+
+Lístek na parkování ve městě: zóna, SPZ, od kdy do kdy a cena. Prodloužení je nový lístek, který odkazuje na předchozí. V demu se neplatí skutečně.
+
+- **Klíč v kódu:** `RecordTypes.parkingTicket`
+- **Kdo smí psát:** člověk od stupně „návštěvník“
+- **Viditelnost:** neveřejné (`private`)
+- **Expirace:** výchozí podle obsahu, nejvýš 90 dní
+- **Limit:** 60 za 1 den na autora
+- **Hlavně pro balíky:** 08
+
+| Pole | Typ | Povinné | Poznámka |
+|---|---|---|---|
+| `zone` | text | ano |  |
+| `plate` | text | ano |  |
+| `startsAt` | text (datetime) | ano |  |
+| `endsAt` | text (datetime) | ano |  |
+| `amount` | celé číslo | ano | cena v Kč, v demu naoko |
+| `extends` | text (hash) | ne | lístek, který toto prodlužuje |
+
+Příklad těla:
+
+```json
+{
+  "zone": "A",
+  "plate": "1AB 2345",
+  "startsAt": "2026-12-20T17:00:00.000Z",
+  "endsAt": "2026-12-20T20:00:00.000Z",
+  "amount": 60
+}
+```
+
+## zaplacený poplatek · `city.beroun.wallet.feePayment`
+
+Zaplacený místní poplatek (pes, odpad) za období. V demu se neplatí skutečně, záznam jen ukazuje, že tlačítko „zaplatit“ proběhlo.
+
+- **Klíč v kódu:** `RecordTypes.feePayment`
+- **Kdo smí psát:** člověk od stupně „bydlí v Berouně“
+- **Viditelnost:** neveřejné (`private`)
+- **Expirace:** výchozí 1095 dní, nejvýš 1095 dní
+- **Limit:** 30 za 1 den na autora
+- **Hlavně pro balíky:** 08
+
+| Pole | Typ | Povinné | Poznámka |
+|---|---|---|---|
+| `fee` | `dog` \| `waste` | ano |  |
+| `period` | text | ano | například rok 2026 |
+| `amount` | celé číslo | ano | částka v Kč, v demu naoko |
+| `note` | text | ne | nejvýš 200 znaků |
+
+Příklad těla:
+
+```json
+{
+  "fee": "dog",
+  "period": "2026",
+  "amount": 200
+}
+```
+
+## průkazka · `city.beroun.wallet.card`
+
+Karta v peněžence: průkazka do knihovny nebo vstup. Kód k ukázání vzniká v telefonu. V demu kartu nevydává knihovna ani provozovatel, přidáš si ji sám.
+
+- **Klíč v kódu:** `RecordTypes.walletCard`
+- **Kdo smí psát:** člověk od stupně „bydlí v Berouně“
+- **Viditelnost:** neveřejné (`private`)
+- **Expirace:** výchozí 365 dní, nejvýš 1825 dní
+- **Limit:** 20 za 1 den na autora
+- **Hlavně pro balíky:** 08
+
+| Pole | Typ | Povinné | Poznámka |
+|---|---|---|---|
+| `kind` | `library` \| `entry` | ano |  |
+| `title` | text | ano | nejvýš 100 znaků |
+| `number` | text | ano | číslo karty, v demu vymyšlené |
+| `issuer` | text | ne | nejvýš 100 znaků |
+| `validTo` | text (datetime) | ne |  |
+
+Příklad těla:
+
+```json
+{
+  "kind": "library",
+  "title": "Městská knihovna",
+  "number": "DEMO-0001"
+}
+```
+
+## průběh nabíjení · `city.beroun.market.usage`
+
+Co se stalo na sdílené nabíječce po ověření povolenky: začalo, skončilo (se spotřebou a částkou) a majitel potvrdil zaplacení. Podepisuje majitel nabíječky (v demu ji hraje virtuální nabíječka pod jeho klíčem). Platí poslední záznam k povolence.
+
+- **Klíč v kódu:** `RecordTypes.usage`
+- **Kdo smí psát:** člověk od stupně „návštěvník“; za instituci její člen
+- **Viditelnost:** neveřejné (`private`), šifrované mezi zařízeními (`encrypted`)
+- **Expirace:** výchozí 365 dní, nejvýš 365 dní
+- **Dotaz podle `subject`:** pole `offer`
+- **Hlavně pro balíky:** 06
+
+| Pole | Typ | Povinné | Poznámka |
+|---|---|---|---|
+| `offer` | text (hash) | ano |  |
+| `permit` | text (hash) | ano | povolenka, podle které se nabíjelo |
+| `holder` | text (did) | ano | řidič |
+| `status` | `started` \| `ended` \| `paid` | ano |  |
+| `startedAt` | text (datetime) | ne |  |
+| `endedAt` | text (datetime) | ne |  |
+| `energyWh` | celé číslo | ne | spotřeba ve watthodinách |
+| `amount` | celé číslo | ne | částka v haléřích |
+| `paymentCode` | text | ne | česká QR platba (SPD) na účet majitele |
+
+Příklad těla:
+
+```json
+{
+  "offer": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+  "permit": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d",
+  "holder": "did:demo:2b9d8c7e6f5a4b3c2d1e0f9a8b7c6d5e",
+  "status": "ended",
+  "startedAt": "2026-12-20T17:00:00.000Z",
+  "endedAt": "2026-12-20T20:00:00.000Z",
+  "energyWh": 12400,
+  "amount": 8680,
+  "paymentCode": "SPD*1.0*ACC:CZ6508000000192000145399*AM:86.80*CC:CZK*MSG:Nabijeni (demo)"
+}
+```
+
+## nahlášení nabídky · `city.beroun.market.report`
+
+Člověk nahlásí nabídku moderátorům. Neveřejné, čte ho jen autor nahlášení. Moderátorský pohled na hlášení patří balíkům moderace.
+
+- **Klíč v kódu:** `RecordTypes.marketReport`
+- **Kdo smí psát:** člověk od stupně „návštěvník“
+- **Viditelnost:** neveřejné (`private`)
+- **Expirace:** výchozí 90 dní, nejvýš 365 dní
+- **Limit:** 20 za 1 den na autora
+- **Dotaz podle `subject`:** pole `subject`
+- **Hlavně pro balíky:** 06, 05
+
+| Pole | Typ | Povinné | Poznámka |
+|---|---|---|---|
+| `subject` | text (hash) | ano | nahlášená nabídka |
+| `reason` | `scam` \| `dangerous` \| `business` \| `inappropriate` \| `other` | ano |  |
+| `text` | text | ne | nejvýš 500 znaků |
+
+Příklad těla:
+
+```json
+{
+  "subject": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+  "reason": "scam",
+  "text": "Chce platbu předem a nechce se potkat."
 }
 ```

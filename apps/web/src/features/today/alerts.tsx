@@ -1,0 +1,124 @@
+import { RecordTypes, type BodyOf } from '@beroun/records';
+import { Tag } from '@beroun/ui';
+import { Link } from 'react-router';
+import { useDemoState } from '../../demo/DemoState';
+import { useSharedRecords } from './live';
+import { useRealNow } from './clock';
+import styles from './alerts.module.css';
+
+export type AlertLevel = BodyOf<'alert'>['level'];
+
+export interface ActiveAlert {
+  hash: string;
+  level: AlertLevel;
+  title: string;
+  text: string;
+  area?: string;
+  issuedAt: string;
+  expiresAt: string | null;
+  instanceName: string;
+}
+
+export const LEVEL_LABELS: Record<AlertLevel, string> = {
+  info: 'Informace',
+  warning: 'Pozor',
+  danger: 'Nebezpečí',
+};
+
+const LEVEL_ORDER: Record<AlertLevel, number> = { danger: 0, warning: 1, info: 2 };
+
+/** Crisis alerts of the chosen instance that have not ended. New ones arrive live. */
+export function useActiveAlerts(): ActiveAlert[] {
+  const { instance } = useDemoState();
+  const { items } = useSharedRecords(RecordTypes.alert.type, instance, 50);
+  const now = useRealNow(15_000);
+  return items
+    .filter((item) => !item.record.expiresAt || Date.parse(item.record.expiresAt) > now)
+    .map((item) => {
+      const body = item.record.body as BodyOf<'alert'>;
+      return {
+        hash: item.hash,
+        level: body.level,
+        title: body.title,
+        text: body.text,
+        area: body.area,
+        issuedAt: item.record.createdAt,
+        expiresAt: item.record.expiresAt,
+        instanceName: item.instanceName,
+      };
+    })
+    .sort(
+      (a, b) => LEVEL_ORDER[a.level] - LEVEL_ORDER[b.level] || b.issuedAt.localeCompare(a.issuedAt),
+    );
+}
+
+/**
+ * At the top of the app, above everything: the crisis alerts that are valid now.
+ * Danger and warning are announced to screen readers at once.
+ */
+export function AlertBanner() {
+  const alerts = useActiveAlerts();
+  if (alerts.length === 0) return null;
+  const top = alerts.slice(0, 3);
+  return (
+    <section className={styles.banner} aria-label="Krizová upozornění" data-testid="alert-banner">
+      {top.map((alert) => (
+        <Link
+          key={alert.hash}
+          to="/app/upozorneni"
+          className={`${styles.item} ${styles[alert.level]}`}
+          role={alert.level === 'info' ? 'status' : 'alert'}
+          data-level={alert.level}
+        >
+          <strong>
+            {LEVEL_LABELS[alert.level]}: {alert.title}
+          </strong>
+          <span className={styles.text}>{alert.text}</span>
+        </Link>
+      ))}
+      {alerts.length > top.length ? (
+        <Link to="/app/upozorneni" className={styles.more}>
+          A dalších {alerts.length - top.length}
+        </Link>
+      ) : null}
+    </section>
+  );
+}
+
+/**
+ * For the display (package 14 mounts it): the most serious alert over the whole
+ * screen. Information is not shown this way, only warning and danger.
+ */
+export function AlertTakeover() {
+  const alert = useActiveAlerts().find((a) => a.level !== 'info');
+  if (!alert) return null;
+  return (
+    <div
+      className={`${styles.takeover} ${styles[alert.level]}`}
+      role="alert"
+      data-testid="alert-takeover"
+    >
+      <p className={styles.takeoverLevel}>{LEVEL_LABELS[alert.level]}</p>
+      <h2 className={styles.takeoverTitle}>{alert.title}</h2>
+      <p className={styles.takeoverText}>{alert.text}</p>
+      {alert.area ? <p className={styles.takeoverArea}>{alert.area}</p> : null}
+    </div>
+  );
+}
+
+export function AlertCard({ alert }: { alert: ActiveAlert }) {
+  const until = alert.expiresAt
+    ? new Date(alert.expiresAt).toLocaleString('cs-CZ', { dateStyle: 'short', timeStyle: 'short' })
+    : null;
+  return (
+    <article className={`${styles.card} ${styles[alert.level]}`} data-level={alert.level}>
+      <header className={styles.cardHead}>
+        <Tag tone={alert.level === 'info' ? 'neutral' : 'warn'}>{LEVEL_LABELS[alert.level]}</Tag>
+        {alert.area ? <span className={styles.area}>{alert.area}</span> : null}
+      </header>
+      <h3 className={styles.cardTitle}>{alert.title}</h3>
+      <p className={styles.cardText}>{alert.text}</p>
+      {until ? <p className={styles.until}>Platí do {until}</p> : null}
+    </article>
+  );
+}

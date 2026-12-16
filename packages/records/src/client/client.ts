@@ -64,12 +64,34 @@ export interface StreamFilter {
 
 const SESSION_TTL_SECONDS = 300;
 
+interface StreamListener {
+  matches: (item: RecordItem) => boolean;
+  onItem: (item: RecordItem) => void;
+  onError: ((event: Event) => void) | undefined;
+}
+
+interface StreamChannel {
+  listeners: Set<StreamListener>;
+  source: EventSource | null;
+  lastEventId: string | null;
+  retry: ReturnType<typeof setTimeout> | null;
+  closing: ReturnType<typeof setTimeout> | null;
+  closed: boolean;
+}
+
+function asSet(value: string | string[] | undefined): Set<string> | null {
+  if (value === undefined) return null;
+  const items = (Array.isArray(value) ? value : value.split(',')).map((v) => v.trim());
+  return items.filter(Boolean).length ? new Set(items.filter(Boolean)) : null;
+}
+
 function list(value: string | string[] | undefined): string | undefined {
   if (value === undefined) return undefined;
   return Array.isArray(value) ? value.join(',') : value;
 }
 
 export class RecordsClient {
+  private readonly channels = new Map<string, StreamChannel>();
   private readonly baseUrl: string;
   private readonly fetchImpl: typeof fetch;
   private readonly identityProvider: (() => Promise<ClientIdentity | null>) | undefined;
@@ -166,49 +188,118 @@ export class RecordsClient {
     onItem: (item: RecordItem) => void,
     onError?: (event: Event) => void,
   ): () => void {
-    const EventSourceImpl = this.eventSourceImpl;
-    if (!EventSourceImpl) throw new Error('Tohle prostředí nemá EventSource.');
+    if (!this.eventSourceImpl) throw new Error('Tohle prostředí nemá EventSource.');
+    const types = asSet(filter.type);
+    const instances = asSet(filter.instance);
+    const wantsPrivate = filter.private === true;
+    const listener: StreamListener = {
+      matches: (item) =>
+        (wantsPrivate || item.record.visibility === 'public') &&
+        (!types || types.has(item.record.$type)) &&
+        (!instances || instances.has(item.instance)),
+      onItem,
+      onError,
+    };
     let stopped = false;
-    let source: EventSource | null = null;
-    let lastEventId: string | null = null;
-    let retry: ReturnType<typeof setTimeout> | null = null;
-
-    const open = async () => {
-      const params = new URLSearchParams();
-      const type = list(filter.type);
-      const instance = list(filter.instance);
-      if (type) params.set('type', type);
-      if (instance) params.set('instance', instance);
-      if (lastEventId) params.set('lastEventId', lastEventId);
-      if (filter.private) {
-        const auth = (await this.authHeaders(true)).Authorization;
-        if (auth) params.set('auth', auth.slice('Signed '.length));
+    let leave: (() => void) | null = null;
+    void (async () => {
+      // One connection per page: with an identity everything goes through its
+      // signed stream (it carries public records too); without one, the public stream.
+      let who: ClientIdentity | null;
+      try {
+        who = this.identityProvider ? await this.identityProvider() : null;
+      } catch {
+        who = null;
       }
       if (stopped) return;
-      const current = new EventSourceImpl(`${this.baseUrl}/api/records/stream?${params}`, {
-        withCredentials: true,
-      });
-      source = current;
-      current.addEventListener('record', (event) => {
-        const message = event as MessageEvent<string>;
-        if (message.lastEventId) lastEventId = message.lastEventId;
-        onItem(JSON.parse(message.data) as RecordItem);
-      });
-      current.addEventListener('error', (event) => {
-        onError?.(event);
-        // Closed for good (e.g. an expired session code): open a new one.
-        if (current.readyState === 2 && !stopped) {
-          current.close();
-          retry = setTimeout(() => void open(), 3000);
-        }
-      });
-    };
-    void open();
+      leave = who
+        ? this.joinChannel(`private:${who.identity}`, true, listener)
+        : this.joinChannel('public', false, listener);
+    })();
     return () => {
       stopped = true;
-      if (retry) clearTimeout(retry);
-      source?.close();
+      leave?.();
     };
+  }
+
+  /**
+   * All subscriptions of a page share one connection. Browsers allow only about
+   * six connections to a server over HTTP/1.1, shared by all tabs, so a stream
+   * per list would block every other request. The server sends everything the
+   * viewer may see and the filter of each subscription runs here.
+   */
+  private joinChannel(key: string, isPrivate: boolean, listener: StreamListener): () => void {
+    let channel = this.channels.get(key);
+    if (!channel) {
+      const created: StreamChannel = {
+        listeners: new Set(),
+        source: null,
+        lastEventId: null,
+        retry: null,
+        closing: null,
+        closed: false,
+      };
+      channel = created;
+      this.channels.set(key, created);
+      void this.openChannel(created, isPrivate);
+    }
+    if (channel.closing) {
+      clearTimeout(channel.closing);
+      channel.closing = null;
+    }
+    channel.listeners.add(listener);
+    const joined = channel;
+    return () => {
+      joined.listeners.delete(listener);
+      if (joined.listeners.size > 0 || joined.closed || joined.closing) return;
+      // A short grace period: screens often unsubscribe and subscribe again at once.
+      joined.closing = setTimeout(() => {
+        joined.closing = null;
+        if (joined.listeners.size > 0) return;
+        joined.closed = true;
+        if (joined.retry) clearTimeout(joined.retry);
+        joined.source?.close();
+        if (this.channels.get(key) === joined) this.channels.delete(key);
+      }, 500);
+    };
+  }
+
+  private async openChannel(channel: StreamChannel, isPrivate: boolean): Promise<void> {
+    const EventSourceImpl = this.eventSourceImpl;
+    if (!EventSourceImpl || channel.closed) return;
+    const params = new URLSearchParams();
+    if (channel.lastEventId) params.set('lastEventId', channel.lastEventId);
+    if (isPrivate) {
+      try {
+        const auth = (await this.authHeaders(true)).Authorization;
+        if (auth) params.set('auth', auth.slice('Signed '.length));
+      } catch {
+        // No identity yet: try again in a moment.
+        channel.retry = setTimeout(() => void this.openChannel(channel, isPrivate), 3000);
+        return;
+      }
+    }
+    if (channel.closed) return;
+    const current = new EventSourceImpl(`${this.baseUrl}/api/records/stream?${params}`, {
+      withCredentials: true,
+    });
+    channel.source = current;
+    current.addEventListener('record', (event) => {
+      const message = event as MessageEvent<string>;
+      if (message.lastEventId) channel.lastEventId = message.lastEventId;
+      const item = JSON.parse(message.data) as RecordItem;
+      for (const listener of [...channel.listeners]) {
+        if (listener.matches(item)) listener.onItem(item);
+      }
+    });
+    current.addEventListener('error', (event) => {
+      for (const listener of [...channel.listeners]) listener.onError?.(event);
+      // Closed for good (e.g. an expired session code): open a new one.
+      if (current.readyState === 2 && !channel.closed) {
+        current.close();
+        channel.retry = setTimeout(() => void this.openChannel(channel, isPrivate), 3000);
+      }
+    });
   }
 
   /** Uploads a photo or short video. Returns its hash, to put into a record as `media`. */

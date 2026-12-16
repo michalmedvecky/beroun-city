@@ -1,6 +1,7 @@
 import { BottomNav, Header, XRayButton, type NavLinkProps } from '@beroun/ui';
 import { Link, Route, Routes, useLocation } from 'react-router';
 import { FEATURES, navFeatures } from '../../features/registry';
+import { AlertBanner } from '../../features/today/alerts';
 import { InstanceSwitcher } from '../../shell/InstanceSwitcher';
 import { Logo } from '../../shell/Logo';
 import { RoleSwitcher } from '../../shell/RoleSwitcher';
@@ -35,6 +36,7 @@ export default function AppSurface() {
   return (
     <SurfaceLayout xray={appSurfaceXRay}>
       <div className={styles.app}>
+        <AlertBanner />
         <Header
           title={<Logo name="Brána" to="/app" compact />}
           actions={

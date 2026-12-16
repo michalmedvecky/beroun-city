@@ -1,0 +1,68 @@
+.stack {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.title {
+  margin: var(--space-2) 0 0;
+  font-size: var(--font-size-xl);
+}
+
+.balance {
+  margin: 0;
+  font-size: var(--font-size-xxl);
+  font-weight: var(--font-weight-heading);
+}
+
+.muted {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: var(--font-size-sm);
+}
+
+.tabs,
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.label {
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+}
+
+.countdown {
+  margin: 0;
+  font-size: var(--font-size-xxl);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-heading);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fee {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.card {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-neutral-soft);
+}

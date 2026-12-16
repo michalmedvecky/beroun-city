@@ -49,6 +49,14 @@ export const offer = defineRecordType({
     conditions: s.optional(text(1000)),
     price: s.optional(text(100)),
     friendsOnly: s.optional(s.boolean({ description: 'filtr pro čtenáře, ne soukromí' })),
+    // Rules of a shared charger. Without it, charging is the friendly kind (no automation).
+    charger: s.optional(
+      s.object({
+        who: s.enum(['everyone', 'friends']),
+        pricePerKwh: s.integer({ minimum: 0, maximum: 100_000, description: 'haléře za kWh' }),
+      }),
+    ),
+    series: s.optional(hashRef('první nabídka řady; prodloužení je nová nabídka se stejnou řadou')),
   }),
   visibility: ['public'],
   writers: [PERSON('visitor'), INSTITUTION],
@@ -89,6 +97,7 @@ export const exchange = defineRecordType({
   body: s.object({
     offer: hashRef(),
     counterpart: did(),
+    thanks: s.optional(s.boolean({ description: 'poděkování protistraně' })),
   }),
   visibility: PRIVATE_FIRST,
   writers: [PERSON('visitor'), INSTITUTION],
@@ -152,6 +161,7 @@ export const messageEnvelope = defineRecordType({
   writers: [PERSON('visitor'), INSTITUTION, AGENT('assistant')],
   expiry: { default: 30 * DAY, max: 30 * DAY },
   rateLimit: { count: 2000, perSeconds: DAY },
+  subjectField: 'conversation',
   check: ({ body, visibility }) => {
     const expected = body.encoding === 'mls' ? 'encrypted' : 'private';
     return visibility === expected
@@ -450,6 +460,91 @@ export const club = defineRecordType({
     description: 'Fotbal pro děti od šesti let.',
     recruiting: true,
   },
+});
+
+export const enrollment = defineRecordType({
+  type: 'city.beroun.community.enrollment',
+  title: 'přihláška',
+  description:
+    'Žádost o členství ve spolku („chci se přidat“) nebo přihláška dítěte do oddílu, kroužku či na tábor. Píše rodič (přihlásit, odhlásit, zaplatit naoko) a spolek (přijmout, zamítnout). Stav určuje poslední záznam spolku a poslední záznam žadatele. Vidí ji jen žadatel, rodič a spolek.',
+  usedBy: ['10'],
+  body: s.object({
+    institution: did('spolek'),
+    applicant: did('kdo žádá: dospělý sám, nebo rodič dítěte'),
+    course: s.optional(hashRef('kroužek nebo tábor (akce); bez něj jde o oddíl jako celek')),
+    child: s.optional(did('dítě; bez něj se hlásí sám autor')),
+    status: s.enum(['applied', 'withdrawn', 'accepted', 'rejected']),
+    paid: s.optional(s.boolean({ description: 'platba je v demu naoko' })),
+    note: s.optional(text(500)),
+  }),
+  visibility: ['private'],
+  writers: [PERSON('visitor'), INSTITUTION],
+  expiry: { default: YEAR, max: YEAR },
+  subjectField: 'institution',
+  rateLimit: { count: 40, perSeconds: DAY },
+  example: {
+    institution: EX.institution,
+    applicant: EX.identity,
+    status: 'applied',
+    child: EX.identity2,
+  },
+});
+
+export const volunteerShift = defineRecordType({
+  type: 'city.beroun.community.volunteerShift',
+  title: 'nabídka dobrovolnické práce',
+  description:
+    'Berounské hodiny: instituce nebo spolek nabízí práci (co, kdy, kolik hodin). Zájemce se hlásí záznamem účasti. Hodiny se počítají až po potvrzení pořadatelem.',
+  usedBy: ['10'],
+  body: s.object({
+    title: text(200, 1),
+    text: s.optional(text(2000)),
+    startsAt: datetime(),
+    hours: s.integer({ minimum: 1, maximum: 24 }),
+    place: s.optional(text(200)),
+  }),
+  visibility: ['public'],
+  writers: [INSTITUTION],
+  expiry: { default: (body) => plusDays(body.startsAt, 30), max: 400 * DAY },
+  rateLimit: { count: 30, perSeconds: DAY },
+  example: { title: 'Úklid břehu Berounky', startsAt: EX.soon, hours: 3 },
+});
+
+export const hoursConfirmation = defineRecordType({
+  type: 'city.beroun.community.hoursConfirmation',
+  title: 'potvrzení hodin',
+  description:
+    'Pořadatel potvrdí, že dobrovolník odpracoval hodiny. Teprve tohle potvrzení je kredit na účtu. Vidí ho dobrovolník a instituce.',
+  usedBy: ['10'],
+  body: s.object({
+    shift: hashRef('nabídka práce'),
+    volunteer: did(),
+    hours: s.integer({ minimum: 1, maximum: 24 }),
+  }),
+  visibility: ['private'],
+  writers: [INSTITUTION],
+  expiry: { default: null, max: null },
+  subjectField: 'shift',
+  rateLimit: { count: 200, perSeconds: DAY },
+  example: { shift: EX.hash, volunteer: EX.identity, hours: 3 },
+});
+
+export const rewardRedemption = defineRecordType({
+  type: 'city.beroun.community.rewardRedemption',
+  title: 'výměna kreditu',
+  description:
+    'Člověk vymění hodiny za odměnu od města (vstup na bazén, do muzea). Vznikne karta s kódem. Odměna je v demu naoko.',
+  usedBy: ['10'],
+  body: s.object({
+    reward: s.string({ minLength: 1, maxLength: 40 }),
+    hours: s.integer({ minimum: 1, maximum: 100 }),
+    cardCode: s.string({ minLength: 4, maxLength: 40 }),
+  }),
+  visibility: ['private'],
+  writers: [PERSON('visitor')],
+  expiry: { default: null, max: null },
+  rateLimit: { count: 30, perSeconds: DAY },
+  example: { reward: 'bazen', hours: 5, cardCode: 'BH-4F7K-92QD' },
 });
 
 export const challenge = defineRecordType({

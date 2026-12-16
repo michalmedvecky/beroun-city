@@ -155,6 +155,7 @@ export function recordRoutes(service: RecordService): Hono {
       let closed = false;
       const unsubscribe = service.onRecord((item, audience, seq) => {
         if (!matches(item) || !service.canSee(audience, viewer)) return;
+        if (!service.filterReadable([item]).length) return;
         queue.push({ item, seq });
         wake?.();
       });

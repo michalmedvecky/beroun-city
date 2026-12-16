@@ -1,7 +1,18 @@
 import { lazy } from 'react';
 import { exampleXRay } from './example/xray';
+import { feedXRay } from './feed/xray';
 import { identityXRay } from './identity/xray';
+import { defectsXRay } from './defects/xray';
+import { alertsXRay, todayXRay, welcomeXRay } from './today/xray';
+import { walletXRay } from './wallet/xray';
+import { votingXRay } from './voting/xray';
+import { marketXRay } from './market/xray';
+import { messagesXRay } from './messages/xray';
+import { officeXRay } from './office/xray';
 import type { FeatureDefinition } from './types';
+import { clubsXRay } from './clubs/xray';
+import { calendarXRay } from './calendar/xray';
+import { badgesXRay } from './badges/xray';
 
 /**
  * The feature registry: the only place that lists features.
@@ -21,6 +32,24 @@ export const FEATURES: readonly FeatureDefinition[] = [
     xray: identityXRay,
   },
   {
+    id: 'messages',
+    title: 'Zprávy',
+    icon: '💬',
+    path: 'zpravy',
+    audience: 'everyone',
+    screen: lazy(() => import('./messages/MessagesScreen')),
+    xray: messagesXRay,
+  },
+  {
+    id: 'office',
+    title: 'Úřad',
+    icon: '🏛️',
+    path: 'urad',
+    audience: 'everyone',
+    screen: lazy(() => import('./office/OfficeScreen')),
+    xray: officeXRay,
+  },
+  {
     id: 'example',
     title: 'Ukázka',
     icon: '🧪',
@@ -29,6 +58,106 @@ export const FEATURES: readonly FeatureDefinition[] = [
     nav: true,
     screen: lazy(() => import('./example/ExampleScreen')),
     xray: exampleXRay,
+  },
+  {
+    id: 'clubs',
+    title: 'Spolky',
+    icon: '⚽',
+    path: 'spolky',
+    audience: 'everyone',
+    screen: lazy(() => import('./clubs/ClubsScreen')),
+    xray: clubsXRay,
+  },
+  {
+    id: 'calendar',
+    title: 'Kalendář',
+    icon: '📅',
+    path: 'kalendar',
+    audience: 'everyone',
+    screen: lazy(() => import('./calendar/CalendarScreen')),
+    xray: calendarXRay,
+  },
+  {
+    id: 'badges',
+    title: 'Odznaky a výzvy',
+    icon: '🏅',
+    path: 'odznaky',
+    audience: 'everyone',
+    screen: lazy(() => import('./badges/BadgesScreen')),
+    xray: badgesXRay,
+  },
+  {
+    id: 'today',
+    title: 'Dnes v Berouně',
+    icon: '☀️',
+    path: 'dnes',
+    audience: 'everyone',
+    screen: lazy(() => import('./today/TodayScreen')),
+    xray: todayXRay,
+  },
+  {
+    id: 'alerts',
+    title: 'Upozornění',
+    icon: '🚨',
+    path: 'upozorneni',
+    audience: 'everyone',
+    screen: lazy(() => import('./today/AlertsScreen')),
+    xray: alertsXRay,
+  },
+  {
+    id: 'defects',
+    title: 'Závady',
+    icon: '🚧',
+    path: 'zavady',
+    audience: 'everyone',
+    screen: lazy(() => import('./defects/DefectsScreen')),
+    xray: defectsXRay,
+  },
+  {
+    id: 'wallet',
+    title: 'Peněženka',
+    icon: '👛',
+    path: 'penezenka',
+    audience: { tiers: ['visitor', 'resident', 'citizen'] },
+    screen: lazy(() => import('./wallet/WalletScreen')),
+    xray: walletXRay,
+  },
+  {
+    id: 'welcome',
+    title: 'Vítej v Berouně',
+    icon: '👋',
+    path: 'vitej',
+    audience: 'everyone',
+    screen: lazy(() => import('./today/WelcomeScreen')),
+    xray: welcomeXRay,
+  },
+  {
+    id: 'voting',
+    title: 'Rozhodování',
+    icon: '🗳️',
+    path: 'rozhodovani',
+    audience: 'everyone',
+    screen: lazy(() => import('./voting/VotingScreen')),
+    xray: votingXRay,
+  },
+  {
+    id: 'feed',
+    title: 'Dění',
+    icon: '📰',
+    path: 'deni',
+    audience: 'everyone',
+    nav: true,
+    screen: lazy(() => import('./feed/FeedScreen')),
+    xray: feedXRay,
+  },
+  {
+    id: 'market',
+    title: 'Sousedé',
+    icon: '🤝',
+    path: 'sousede',
+    audience: 'everyone',
+    screen: lazy(() => import('./market/MarketScreen')),
+    xray: marketXRay,
   },
 ];
 
