@@ -1,5 +1,3 @@
-# syntax=docker/dockerfile:1
-#
 # One image: the server (Hono) with the built client. Database and files live on the
 # volume mounted at /data, never in the image. Imported city content is not in the
 # image either: `pnpm import:data` is run by a person and writes to the volume.
