@@ -22,6 +22,10 @@
     "import:data": "pnpm --filter @beroun/import import:data",
     "check:data": "pnpm --filter @beroun/import check-data",
     "check:guide": "pnpm --filter @beroun/import check-guide",
+    "load": "pnpm --filter @beroun/ops load",
+    "check:closed": "pnpm --filter @beroun/ops check:closed",
+    "backup": "pnpm --filter @beroun/ops backup",
+    "restore": "pnpm --filter @beroun/ops restore",
     "import:guide-photos": "pnpm --filter @beroun/import import:guide-photos"
   },
   "devDependencies": {

@@ -6,3 +6,4 @@
 export { loadDotEnv, readRecordsConfig, memoryRecordsConfig, repoRoot } from './config.js';
 export type { RecordsConfig } from './config.js';
 export { openRecordService, type RecordService } from './records/index.js';
+export { backupStamp, snapshotDatabase, pruneBackups } from './backup.js';

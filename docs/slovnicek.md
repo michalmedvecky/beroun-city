@@ -168,3 +168,7 @@ Dokumentace je česky, názvy v kódu anglicky. Tato tabulka drží jeden pojem 
 | počítadlo resetů | reset epoch | číslo, které reset zvýší; telefony podle něj poznají reset a vrátí se na začátek |
 | zabydlení postavy | persona settling | postava z přepínače dostane kámoše a uvítání od svého dvojníka ze smyšleného světa |
 | přehled rentgenu | x-ray overview | všechny popisy rentgenu pohromadě (`/app/rentgen`) |
+| zálohový archiv | backup archive | jeden soubor `.tar.gz` s databází, soubory a klíči dema, vzniká příkazem `pnpm backup` |
+| kontrola uzavřenosti | closedness check | skript, který zvenku ověří, že bez přístupového kódu nic kromě vstupní stránky není dostupné |
+| zátěžová zkouška | load test | skript, který napodobí třicet telefonů v místnosti a změří odezvu |
+| stav pro přednášejícího | presenter status | `/api/ops/status`: zdraví, chyby a denní útrata za AI |

@@ -15,6 +15,13 @@ import type { ServerConfig } from './config.js';
 import { tileOrigin } from './features/today/config.js';
 import { SERVER_FEATURES, type ServerFeature } from './features/registry.js';
 import { recordRoutes, type RecordService } from './records/index.js';
+import {
+  DEFAULT_SECURITY,
+  OpsStats,
+  accessAttempts,
+  apiProtection,
+  opsRoutes,
+} from './security.js';
 
 export const ROBOTS_TXT = 'User-agent: *\nDisallow: /\n';
 
@@ -31,6 +38,9 @@ export interface AppServices {
 
 export function createApp(config: ServerConfig, services: AppServices = {}): Hono {
   const app = new Hono();
+  const security = config.security ?? DEFAULT_SECURITY;
+  const stats = new OpsStats();
+  const attempts = accessAttempts(security);
   // The only third-party host: the map tile server, when MAP_TILE_URL is set (package 08).
   const tileHosts = [tileOrigin()].filter((host): host is string => host !== null);
   // Photos of the district guide (package 11): thumbnails from Wikimedia Commons, nothing else.
@@ -56,7 +66,25 @@ export function createApp(config: ServerConfig, services: AppServices = {}): Hon
         baseUri: ["'self'"],
         frameAncestors: ["'none'"],
       },
+      // Camera (QR scan, photos), location and microphone only for this site, nothing else.
+      permissionsPolicy: {
+        camera: ['self'],
+        geolocation: ['self'],
+        microphone: ['self'],
+        payment: [],
+        usb: [],
+      },
     }),
+  );
+
+  // Limits per address and request sizes on the whole API (package 15).
+  app.use(
+    '/api/*',
+    apiProtection(
+      security,
+      stats,
+      Math.max(config.records.maxImageBytes, config.records.maxVideoBytes),
+    ),
   );
 
   app.get('/robots.txt', (c) => c.text(ROBOTS_TXT));
@@ -67,9 +95,14 @@ export function createApp(config: ServerConfig, services: AppServices = {}): Hon
   app.get('/api/access', (c) => c.json({ granted: hasAccess(c, config.accessCode) }));
 
   app.post('/api/access', async (c) => {
+    if (attempts.blocked(c)) {
+      c.header('Retry-After', '600');
+      return c.json({ granted: false, message: 'Moc pokusů. Zkus to za deset minut.' }, 429);
+    }
     const body: unknown = await c.req.json().catch(() => null);
     const code = body && typeof body === 'object' && 'code' in body ? body.code : undefined;
     if (!isValidCode(code, config.accessCode)) {
+      attempts.fail(c);
       return c.json({ granted: false, message: 'Tenhle kód nesedí.' }, 401);
     }
     setCookie(c, ACCESS_COOKIE, accessToken(config.accessCode), {
@@ -91,6 +124,7 @@ export function createApp(config: ServerConfig, services: AppServices = {}): Hon
   app.use('/api/*', requireAccess(config.accessCode));
   if (services.records) {
     const records = services.records;
+    app.route('/api/ops', opsRoutes(security, stats, records));
     app.route('/api', recordRoutes(records));
     for (const feature of services.features ?? SERVER_FEATURES) {
       app.route(`/api/${feature.path}`, feature.routes({ config, records }));

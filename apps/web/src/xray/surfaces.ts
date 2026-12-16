@@ -25,10 +25,10 @@ export const entryXRay = defineXRay({
   real: [
     'ověření kódu na serveru, cookie jen pro server (http-only)',
     'zákaz indexování v hlavičkách, v robots.txt a v meta značce',
+    'po deseti špatných kódech z jedné adresy server na deset minut přestane odpovídat',
   ],
   simulated: [
     'jeden společný kód pro všechny pozvané, žádné osobní účty',
-    'omezení počtu pokusů o kód zatím chybí (řeší balík 15)',
   ],
 });
 

@@ -1,0 +1,23 @@
+{
+  "name": "@beroun/ops",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "load": "tsx src/load.ts",
+    "check:closed": "tsx src/closed.ts",
+    "backup": "tsx src/backup.ts",
+    "restore": "tsx src/restore.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@beroun/records": "workspace:*",
+    "@beroun/server": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "tsx": "4.23.16",
+    "vitest": "5.1.2"
+  }
+}
