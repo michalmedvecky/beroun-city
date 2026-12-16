@@ -1,7 +1,11 @@
 import { lazy } from 'react';
 import { exampleXRay } from './example/xray';
+import { feedXRay } from './feed/xray';
 import { identityXRay } from './identity/xray';
 import { votingXRay } from './voting/xray';
+import { marketXRay } from './market/xray';
+import { messagesXRay } from './messages/xray';
+import { officeXRay } from './office/xray';
 import type { FeatureDefinition } from './types';
 
 /**
@@ -22,6 +26,24 @@ export const FEATURES: readonly FeatureDefinition[] = [
     xray: identityXRay,
   },
   {
+    id: 'messages',
+    title: 'Zprávy',
+    icon: '💬',
+    path: 'zpravy',
+    audience: 'everyone',
+    screen: lazy(() => import('./messages/MessagesScreen')),
+    xray: messagesXRay,
+  },
+  {
+    id: 'office',
+    title: 'Úřad',
+    icon: '🏛️',
+    path: 'urad',
+    audience: 'everyone',
+    screen: lazy(() => import('./office/OfficeScreen')),
+    xray: officeXRay,
+  },
+  {
     id: 'example',
     title: 'Ukázka',
     icon: '🧪',
@@ -39,6 +61,25 @@ export const FEATURES: readonly FeatureDefinition[] = [
     audience: 'everyone',
     screen: lazy(() => import('./voting/VotingScreen')),
     xray: votingXRay,
+  },
+  {
+    id: 'feed',
+    title: 'Dění',
+    icon: '📰',
+    path: 'deni',
+    audience: 'everyone',
+    nav: true,
+    screen: lazy(() => import('./feed/FeedScreen')),
+    xray: feedXRay,
+  },
+  {
+    id: 'market',
+    title: 'Sousedé',
+    icon: '🤝',
+    path: 'sousede',
+    audience: 'everyone',
+    screen: lazy(() => import('./market/MarketScreen')),
+    xray: marketXRay,
   },
 ];
 

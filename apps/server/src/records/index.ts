@@ -7,7 +7,7 @@ import { loadServiceKeys } from './keys.js';
 import { RecordService } from './service.js';
 
 export { recordRoutes } from './routes.js';
-export { RecordService, type IngestHook, type Viewer } from './service.js';
+export { RecordService, type IngestContext, type IngestHook, type Viewer } from './service.js';
 export { DiskBlobStore, MemoryBlobStore, S3BlobStore, type BlobStore } from './blobs.js';
 
 export function createBlobStore(config: RecordsConfig): BlobStore {
