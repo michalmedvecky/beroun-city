@@ -1,0 +1,89 @@
+import { defineXRay } from '@beroun/ui';
+
+/*
+ * X-ray descriptions of the shell itself (package 01). Features describe themselves
+ * next to their code and register through the feature registry.
+ */
+
+const shellReal = [
+  'přepínání ploch, vzhledu, instance a role, uložené jen v tomto prohlížeči',
+  'přístup na kód: server kód ověří a bez něj nevydá nic kromě vstupní stránky',
+];
+
+export const entryXRay = defineXRay({
+  id: 'shell.entry',
+  title: 'Vstup do dema',
+  owner: '01-zaklad',
+  summary: 'Vstupní stránka uzavřeného dema. Bez kódu z pozvánky se dál nedostaneš.',
+  records:
+    'Nevzniká žádný záznam. Server po správném kódu uloží do prohlížeče cookie, která říká jen „tohle zařízení zná kód“.',
+  signer:
+    'Nikdo nic nepodepisuje. Cookie je odvozená z kódu pomocí HMAC, aby v ní nebyl kód samotný.',
+  storage:
+    'V ostrém provozu by žádný kód nebyl: platforma je otevřená každému a identitu si nese klíč zařízení.',
+  audience: 'Kód znají jen pozvaní. Vyhledávače mají zákaz indexování.',
+  real: [
+    'ověření kódu na serveru, cookie jen pro server (http-only)',
+    'zákaz indexování v hlavičkách, v robots.txt a v meta značce',
+  ],
+  simulated: [
+    'jeden společný kód pro všechny pozvané, žádné osobní účty',
+    'omezení počtu pokusů o kód zatím chybí (řeší balík 15)',
+  ],
+});
+
+export const webSurfaceXRay = defineXRay({
+  id: 'surface.web',
+  title: 'Web města',
+  owner: '01-zaklad',
+  summary: 'Plocha pro novou tvář webu města. Obsah zatím chybí, přinese ho balík 13.',
+  records: 'Zatím se nic nečte ani nevytváří. Později převzatý obsah webu města.',
+  signer: 'Nikdo. Převzatý obsah bude podepisovat konektor svým klíčem.',
+  storage: 'V ostrém provozu ve veřejném úložišti instance Beroun, odkud ho čte kdokoli.',
+  audience: 'Všichni, web je veřejný.',
+  real: shellReal,
+  simulated: ['obsah plochy: zatím jen kostra bez dat'],
+});
+
+export const appSurfaceXRay = defineXRay({
+  id: 'surface.app',
+  title: 'Aplikace',
+  owner: '01-zaklad',
+  summary: 'Rozcestí aplikace: všechny funkce z registru funkcí na jednom místě.',
+  records: 'Rozcestí samo žádný záznam nečte ani nevytváří. Každá funkce má vlastní rentgen.',
+  signer: 'Nikdo. Záznamy budou podepisovat klíče zařízení (balík 02 a 03).',
+  storage: 'Seznam funkcí je součástí aplikace, neleží v úložišti.',
+  audience: 'Kdo aplikaci otevře. Zamčené funkce čekají na vyšší stupeň ověření.',
+  real: [...shellReal, 'registr funkcí a spodní navigace, která se z něj skládá'],
+  simulated: [
+    'role v přepínači jsou zatím jen popisky bez identity (dodá balík 03)',
+    'stupeň ověření je zatím vždy „anonymní“ (dodá balík 03)',
+    'instance Králův Dvůr je zatím jen přepínač bez vlastních dat (dodá balík 02)',
+  ],
+});
+
+export const guideSurfaceXRay = defineXRay({
+  id: 'surface.guide',
+  title: 'Průvodce okresem',
+  owner: '01-zaklad',
+  summary: 'Plocha pro turistického průvodce celým okresem. Obsah přinese balík 11.',
+  records: 'Zatím se nic nečte ani nevytváří. Později místa, trasy a akce.',
+  signer: 'Nikdo. Místa a akce budou podepisovat konektory a instituce.',
+  storage: 'V ostrém provozu ve veřejném úložišti instancí v okrese.',
+  audience: 'Všichni, průvodce je veřejný.',
+  real: shellReal,
+  simulated: ['obsah plochy: zatím jen kostra bez dat'],
+});
+
+export const displaySurfaceXRay = defineXRay({
+  id: 'surface.display',
+  title: 'Displej',
+  owner: '01-zaklad',
+  summary: 'Plocha na plátno a do výkladu. Živé dění z místnosti přinese balík 14.',
+  records: 'Zatím se nic nečte. Později jen veřejné záznamy z živých změn.',
+  signer: 'Nikdo. Displej záznamy jen čte.',
+  storage: 'Displej nic neukládá, čte z veřejného proudu změn instance.',
+  audience: 'Kdokoli, kdo stojí před plátnem nebo výkladem.',
+  real: shellReal,
+  simulated: ['obsah plochy: zatím jen kostra bez dat'],
+});

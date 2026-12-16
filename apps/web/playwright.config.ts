@@ -1,0 +1,34 @@
+import { defineConfig } from '@playwright/test';
+
+const port = Number(process.env.E2E_PORT ?? 4310);
+/** Test-only code. The real code lives in the environment of the deployment. */
+export const E2E_ACCESS_CODE = 'e2e-test-code';
+
+export default defineConfig({
+  testDir: './e2e',
+  fullyParallel: true,
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 1 : 0,
+  reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
+  use: {
+    baseURL: `http://localhost:${port}`,
+    viewport: { width: 360, height: 740 },
+    isMobile: true,
+    hasTouch: true,
+    deviceScaleFactor: 2,
+    locale: 'cs-CZ',
+    serviceWorkers: 'block',
+    trace: 'off',
+    launchOptions: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE
+      ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE }
+      : {},
+  },
+  projects: [{ name: 'mobile-360', use: { browserName: 'chromium' } }],
+  // Runs the production server with the built client (pnpm build first).
+  webServer: {
+    command: 'node ../server/dist/main.js',
+    url: `http://localhost:${port}/api/health`,
+    reuseExistingServer: !process.env.CI,
+    env: { DEMO_ACCESS_CODE: E2E_ACCESS_CODE, PORT: String(port) },
+  },
+});

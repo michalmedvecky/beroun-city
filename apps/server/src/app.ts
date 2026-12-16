@@ -1,0 +1,104 @@
+import { resolve } from 'node:path';
+import { serveStatic } from '@hono/node-server/serve-static';
+import { Hono } from 'hono';
+import { deleteCookie, setCookie } from 'hono/cookie';
+import { secureHeaders } from 'hono/secure-headers';
+import {
+  ACCESS_COOKIE,
+  ACCESS_MAX_AGE_SECONDS,
+  accessToken,
+  hasAccess,
+  isValidCode,
+  requireAccess,
+} from './access.js';
+import type { ServerConfig } from './config.js';
+
+export const ROBOTS_TXT = 'User-agent: *\nDisallow: /\n';
+
+function isHttps(url: string, forwardedProto: string | undefined): boolean {
+  return new URL(url).protocol === 'https:' || forwardedProto === 'https';
+}
+
+export function createApp(config: ServerConfig): Hono {
+  const app = new Hono();
+
+  // Search engines must never index the closed demo.
+  app.use('*', async (c, next) => {
+    await next();
+    c.header('X-Robots-Tag', 'noindex, nofollow, noarchive');
+  });
+  app.use(
+    '*',
+    secureHeaders({
+      // The client loads nothing from third parties.
+      contentSecurityPolicy: {
+        defaultSrc: ["'self'"],
+        imgSrc: ["'self'", 'data:', 'blob:'],
+        styleSrc: ["'self'", "'unsafe-inline'"],
+        connectSrc: ["'self'"],
+        workerSrc: ["'self'"],
+        manifestSrc: ["'self'"],
+        objectSrc: ["'none'"],
+        baseUri: ["'self'"],
+        frameAncestors: ["'none'"],
+      },
+    }),
+  );
+
+  app.get('/robots.txt', (c) => c.text(ROBOTS_TXT));
+
+  // Health check stays open so that the hosting can probe it. It reveals nothing.
+  app.get('/api/health', (c) => c.json({ status: 'ok' }));
+
+  app.get('/api/access', (c) => c.json({ granted: hasAccess(c, config.accessCode) }));
+
+  app.post('/api/access', async (c) => {
+    const body: unknown = await c.req.json().catch(() => null);
+    const code = body && typeof body === 'object' && 'code' in body ? body.code : undefined;
+    if (!isValidCode(code, config.accessCode)) {
+      return c.json({ granted: false, message: 'Tenhle kód nesedí.' }, 401);
+    }
+    setCookie(c, ACCESS_COOKIE, accessToken(config.accessCode), {
+      httpOnly: true,
+      sameSite: 'Lax',
+      path: '/',
+      maxAge: ACCESS_MAX_AGE_SECONDS,
+      secure: isHttps(c.req.url, c.req.header('x-forwarded-proto')),
+    });
+    return c.json({ granted: true });
+  });
+
+  app.delete('/api/access', (c) => {
+    deleteCookie(c, ACCESS_COOKIE, { path: '/' });
+    return c.json({ granted: false });
+  });
+
+  // Every other API route needs the access cookie. Feature packages mount here.
+  app.use('/api/*', requireAccess(config.accessCode));
+  app.all('/api/*', (c) => c.json({ error: 'not_found' }, 404));
+
+  if (config.webDistDir) {
+    const root = config.webDistDir;
+    app.use(
+      '*',
+      serveStatic({
+        root,
+        onFound: (path, c) => {
+          const noCache = /(index\.html|sw\.js|manifest\.webmanifest)$/.test(path);
+          c.header(
+            'Cache-Control',
+            noCache
+              ? 'no-cache'
+              : path.includes('/assets/')
+                ? 'public, max-age=31536000, immutable'
+                : 'public, max-age=3600',
+          );
+        },
+      }),
+    );
+    // Single page app: unknown paths get the shell, the client decides what to show.
+    app.get('*', serveStatic({ path: resolve(root, 'index.html') }));
+  }
+
+  return app;
+}

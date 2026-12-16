@@ -51,3 +51,13 @@ Dokumentace je česky, názvy v kódu anglicky. Tato tabulka drží jeden pojem 
 | příběh | story | příspěvek na celou obrazovku, mizí za 24 hodin |
 | konektor | connector | agent, který přináší data z jiného zdroje |
 | rentgen | x-ray | režim dema, který ukazuje, co se děje pod kapotou |
+| plocha | surface | jedna ze čtyř částí klienta: web, aplikace, průvodce, displej |
+| vzhled | theme | klasický (`classic`) nebo obrázkový (`visual`), přepíná se atributem `data-theme` |
+| funkce | feature | jedna služba v aplikaci, zapsaná v registru funkcí |
+| registr funkcí | feature registry | jediný seznam funkcí, z něj vzniká navigace a rozcestí |
+| rozcestí | app home | úvodní obrazovka aplikace se všemi funkcemi |
+| přístupový kód | access code | kód pro vstup do uzavřeného dema |
+| role | role | připravená postava v demu, například senior nebo úřednice |
+| spodní list | bottom sheet | panel, který vyjede zespodu obrazovky |
+| oznámení (v rozhraní) | toast | krátká zpráva, která sama zmizí |
+| štítek (v rozhraní) | tag | malé označení v rozhraní; neplést se štítkem moderátora (label) |

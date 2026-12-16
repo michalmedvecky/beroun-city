@@ -1,0 +1,11 @@
+# Návrh, zadání a prototyp se formátují ručně.
+docs/
+zadani/
+prototypy/
+*.md
+LICENSE
+pnpm-lock.yaml
+dist/
+data/
+playwright-report/
+test-results/

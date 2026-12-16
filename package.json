@@ -1,0 +1,32 @@
+{
+  "name": "beroun-city",
+  "private": true,
+  "description": "Uzavřené neoficiální demo otevřené městské platformy",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @beroun/server --filter @beroun/web dev",
+    "build": "pnpm -r --if-present build",
+    "start": "pnpm --filter @beroun/server start",
+    "test": "pnpm -r --if-present test",
+    "test:e2e": "pnpm build && pnpm --filter @beroun/web e2e",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "seed": "pnpm --filter @beroun/seed seed",
+    "reset": "pnpm --filter @beroun/seed reset"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0"
+  }
+}
