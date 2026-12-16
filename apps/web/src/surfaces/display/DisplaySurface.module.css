@@ -1,0 +1,45 @@
+.display {
+  min-height: calc(100dvh - 40px);
+  display: flex;
+  flex-direction: column;
+  padding: clamp(16px, 4vw, 64px);
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.place {
+  flex: 1;
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.clock {
+  font-size: clamp(1.5rem, 4vw, 3.5rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+.center {
+  flex: 1;
+  display: grid;
+  place-content: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.headline {
+  margin: 0;
+  font-size: clamp(2rem, 7vw, 6rem);
+}
+
+.sub {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: clamp(1rem, 2.5vw, 2rem);
+}

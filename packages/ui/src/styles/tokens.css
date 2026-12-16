@@ -1,0 +1,114 @@
+/*
+ * Design tokens. Every colour, font, spacing and radius in the client comes from here.
+ * Two themes switch with one attribute on <html>: data-theme="classic" | "visual".
+ * Colours follow the clickable prototype in prototypy/brana-poc.
+ */
+
+:root,
+[data-theme='classic'] {
+  color-scheme: light;
+
+  --color-ink: #14213d;
+  --color-ink-muted: #51607a;
+  --color-bg: #f6f3ee;
+  --color-bg-outer: #e9e4da;
+  --color-surface: #ffffff;
+  --color-line: #e5dfd5;
+  --color-accent: #c43d22;
+  --color-accent-strong: #b23a22;
+  --color-accent-soft: #fbe9e3;
+  --color-success: #1f7a5c;
+  --color-success-soft: #e3f3ec;
+  --color-warn: #8a5a12;
+  --color-warn-soft: #fdf1d8;
+  --color-warn-ink: #6b4a0c;
+  --color-neutral-soft: #e8ebf1;
+  --color-danger: #9b2c1c;
+  --color-on-ink: #ffffff;
+  --color-on-accent: #ffffff;
+  --color-switch-off: #a9b2c2;
+  --color-backdrop: rgb(20 33 61 / 45%);
+  --color-focus: #2b5cff;
+
+  --fill-primary: var(--color-ink);
+  --fill-accent: var(--color-accent);
+  --fill-hero: linear-gradient(170deg, #14213d 0%, #23365f 60%, #d9482b 160%);
+  --color-on-hero: #ffffff;
+
+  --shadow-card: 0 1px 3px rgb(20 33 61 / 6%);
+  --shadow-raised: 0 10px 30px rgb(0 0 0 / 25%);
+
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-weight-heading: 700;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.8125rem;
+  --font-size-md: 0.9375rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.375rem;
+  --font-size-xxl: 2rem;
+  --line-height: 1.45;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --tap-size: 44px;
+  --content-max: 640px;
+  --duration: 150ms;
+}
+
+/* Obrázkový vzhled: tmavý, velké plochy, přechody. */
+[data-theme='visual'] {
+  color-scheme: dark;
+
+  --color-ink: #f3f5fb;
+  --color-ink-muted: #a3aec7;
+  --color-bg: #0d111e;
+  --color-bg-outer: #070a12;
+  --color-surface: #181e31;
+  --color-line: #2a3250;
+  --color-accent: #ff5a4d;
+  --color-accent-strong: #ff2e93;
+  --color-accent-soft: #2b2440;
+  --color-success: #5fe3b0;
+  --color-success-soft: #12382e;
+  --color-warn: #f2c55c;
+  --color-warn-soft: #3d3115;
+  --color-warn-ink: #f7dc9a;
+  --color-neutral-soft: #2a3250;
+  --color-danger: #ff8a7a;
+  --color-on-ink: #0d111e;
+  --color-on-accent: #ffffff;
+  --color-switch-off: #4a5476;
+  --color-backdrop: rgb(0 0 0 / 60%);
+  --color-focus: #8fb0ff;
+
+  --fill-primary: #ffffff;
+  --fill-accent: linear-gradient(135deg, #c93a33, #cf1f5a);
+  --fill-hero: linear-gradient(160deg, #0d111e 0%, #2b2440 55%, #ff2e93 160%);
+  --color-on-hero: #ffffff;
+
+  --shadow-card: 0 1px 3px rgb(0 0 0 / 40%);
+  --shadow-raised: 0 10px 30px rgb(0 0 0 / 60%);
+
+  --font-weight-heading: 800;
+  --font-size-xl: 1.625rem;
+
+  --radius-md: 16px;
+  --radius-lg: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration: 0ms;
+  }
+}

@@ -54,7 +54,25 @@ prototypy/      klikací prototyp jako vizuální předloha
 
 ### Příkazy
 
-Balík 01 je zavede a zapíše sem. Musí existovat `pnpm dev`, `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm seed`, `pnpm reset`.
+Spouštěj z kořene repozitáře. Potřebuješ Node 22.12 nebo novější a pnpm (verze je v `package.json`).
+
+| Příkaz | Co dělá |
+|---|---|
+| `pnpm install` | nainstaluje závislosti všech pracovních prostorů |
+| `pnpm dev` | spustí klienta (Vite, http://localhost:5173) i server (Hono, port 8787) jedním příkazem; klient posílá `/api` na server |
+| `pnpm build` | sestaví klienta do `apps/web/dist` a server do `apps/server/dist` |
+| `pnpm start` | spustí sestavený server, který obsluhuje i sestaveného klienta (http://localhost:8787) |
+| `pnpm test` | jednotkové testy (Vitest) ve všech balících |
+| `pnpm test:e2e` | sestaví vše a pustí Playwright na šířce 360 px proti sestavenému serveru |
+| `pnpm lint` | ESLint a kontrola formátu (Prettier) |
+| `pnpm format` | přeformátuje kód Prettierem |
+| `pnpm typecheck` | kontrola typů (TypeScript) ve všech balících |
+| `pnpm seed` | naplní demo výchozím stavem (zatím zástupka, dodá balík 04) |
+| `pnpm reset` | vrátí demo do výchozího stavu (zatím zástupka, dodá balík 04) |
+
+Nastavení jen v proměnných prostředí, popis v [.env.example](.env.example). Bez `DEMO_ACCESS_CODE` server nenastartuje. Playwright používá vlastní testovací kód, ne ten skutečný. Když se verze prohlížeče Playwrightu neshoduje s nainstalovaným Chromiem, nastav `PLAYWRIGHT_CHROMIUM_EXECUTABLE` na cestu k němu.
+
+Jak přidat funkci do navigace a napsat k ní rentgen, je v [README](README.md#jak-to-spustit).
 
 ## Záznamy jsou smlouva
 

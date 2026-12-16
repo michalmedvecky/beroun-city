@@ -1,0 +1,52 @@
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fill-hero);
+  color: var(--color-on-hero);
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5);
+}
+
+.logo {
+  width: 64px;
+  height: 64px;
+}
+
+.title {
+  margin: var(--space-3) 0 var(--space-2);
+  font-size: var(--font-size-xxl);
+}
+
+.lead {
+  margin: 0 0 var(--space-5);
+  font-size: var(--font-size-lg);
+  opacity: 0.9;
+}
+
+.form {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+.small {
+  margin: var(--space-4) 0 0;
+  font-size: var(--font-size-sm);
+  opacity: 0.85;
+}
+
+.xray {
+  align-self: flex-start;
+  margin-top: var(--space-4);
+}

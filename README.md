@@ -4,7 +4,7 @@ Otevřený návrh městské infrastruktury nového typu. Jedna „věc“ místo
 
 Návrh vzniká pro Beroun, ale je psaný tak, aby si ho mohlo spustit jakékoli město jako vlastní instanci.
 
-> **Stav: návrh v diskusi.** Není to oficiální projekt města Beroun. Kód zatím neexistuje, tento repozitář obsahuje sepsaný návrh a podklady. Právní stránka je zatím záměrně stranou, zajímá nás, co je technicky a lidsky možné.
+> **Stav: návrh v diskusi.** Není to oficiální projekt města Beroun. Tento repozitář obsahuje sepsaný návrh, podklady a vznikající kód uzavřeného dema. Právní stránka je zatím záměrně stranou, zajímá nás, co je technicky a lidsky možné.
 
 ## Proč
 
@@ -42,6 +42,38 @@ Návrh vzniká pro Beroun, ale je psaný tak, aby si ho mohlo spustit jakékoli 
 | [Mapa](docs/mapa/index.html) | celý návrh na jedné stránce (HTML, otevřete v prohlížeči) |
 | [Zadání](zadani/) | rozdělení dema na 15 balíků práce pro agenty, společná pravidla jsou v [AGENTS.md](AGENTS.md) |
 | [Prototyp](prototypy/) | klikací prototyp aplikace jako vizuální předloha |
+
+## Jak to spustit
+
+Demo je v začátcích: běží kostra se čtyřmi plochami, přístupem na kód, dvěma vzhledy a rentgenem. Služby přibývají po balících, viz [zadání](zadani/).
+
+Potřebuješ Node 22.12 nebo novější a pnpm.
+
+```sh
+pnpm install
+cp .env.example .env      # a nastav vlastní DEMO_ACCESS_CODE
+pnpm dev                  # klient na http://localhost:5173, server na portu 8787
+```
+
+Otevři `http://localhost:5173/app?kod=<tvůj kód>`. Kód z odkazu tě pustí dovnitř bez psaní a z adresy zmizí. Bez kódu uvidíš jen vstupní stránku.
+
+| Cesta | Plocha |
+|---|---|
+| `/` | web města |
+| `/app` | aplikace |
+| `/pruvodce` | průvodce okresem |
+| `/displej` | displej na plátno a do výkladu |
+
+Sestavení a spuštění jako v provozu: `pnpm build` a `pnpm start` (server obsluhuje i klienta na portu z `PORT`). Kontroly: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`. Všechny příkazy jsou v [AGENTS.md](AGENTS.md#příkazy).
+
+### Jak přidat funkci
+
+1. Kód funkce patří do `apps/web/src/features/<nazev>/`, serverová část do `apps/server/src/features/<nazev>/`.
+2. Vedle kódu popis rentgenu přes `defineXRay` z `@beroun/ui`: co vzniká nebo se čte, kdo podepisuje, kde by to leželo, kdo to uvidí, co je skutečné a co naoko. Neúplný popis aplikace odmítne.
+3. Jeden záznam v [apps/web/src/features/registry.ts](apps/web/src/features/registry.ts): název, ikona, cesta, komu je dostupná, obrazovka a popis rentgenu. Funkce se tím objeví na rozcestí aplikace, a když má `nav: true`, i ve spodní liště.
+4. Poslední vytvořený nebo přečtený záznam předáš rentgenu přes `useXRayReport()`.
+
+Všechny popisy rentgenu vrátí `listXRayDescriptions()` z `@beroun/ui`.
 
 ## Jak číst stav
 
