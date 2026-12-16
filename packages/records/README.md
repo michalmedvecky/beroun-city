@@ -32,6 +32,7 @@ Mimo React: `recordsClient` z `apps/web/src/records/client.ts` (instance `Record
 
 - `ctx.records.signAs({ instance: 'beroun' }, 'credential', body, { instance: 'beroun' })` podepíše záznam klíčem instance nebo agenta (`{ agent: 'moderator' }`) a přijme ho,
 - `ctx.records.addIngestHook(RecordTypes.vote.type, ({ record }) => { … })` přidá vlastní kontrolu typu; odmítnutí je `throw new RecordError('forbidden', 'Česká zpráva.', [], 403)`,
+- `ctx.records.addReadFilter(RecordTypes.vote.type, (items) => items)` schová záznamy typu ze čtení (seznam, jeden záznam i živé změny), dokud je pravidlo funkce nepustí; hook dostane i `internal` (záznam z nástrojů serveru),
 - `ctx.records.query(...)`, `get(hash, viewer)`, `effectiveTier(identity, instance)`, `memberRole(institution, identity)`, `onRecord(listener)`.
 
 **V testech:** `apps/server/src/records/testing.ts` má `testService()` s posunutelnými hodinami, `testPerson()`, `grantTier()` a `testInstitution()`.

@@ -14,6 +14,7 @@
   "dependencies": {
     "@beroun/records": "workspace:*",
     "@beroun/ui": "workspace:*",
+    "@cloudflare/blindrsa-ts": "^0.4.6",
     "jsqr": "1.4.0",
     "qrcode": "1.5.4",
     "react": "19.3.1",

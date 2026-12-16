@@ -1,6 +1,7 @@
 import { lazy } from 'react';
 import { exampleXRay } from './example/xray';
 import { identityXRay } from './identity/xray';
+import { votingXRay } from './voting/xray';
 import type { FeatureDefinition } from './types';
 
 /**
@@ -29,6 +30,15 @@ export const FEATURES: readonly FeatureDefinition[] = [
     nav: true,
     screen: lazy(() => import('./example/ExampleScreen')),
     xray: exampleXRay,
+  },
+  {
+    id: 'voting',
+    title: 'Rozhodování',
+    icon: '🗳️',
+    path: 'rozhodovani',
+    audience: 'everyone',
+    screen: lazy(() => import('./voting/VotingScreen')),
+    xray: votingXRay,
   },
 ];
 

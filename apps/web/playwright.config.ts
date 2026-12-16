@@ -37,6 +37,10 @@ export default defineConfig({
       // A fresh database in memory for every run; files and dev keys in a temp folder.
       DATABASE_FILE: ':memory:',
       DATA_DIR: join(tmpdir(), `beroun-e2e-${port}`),
+      // Voting (package 09): low thresholds and a short answer period, so the tests need only a few people.
+      VOTING_RESULTS_THRESHOLD: '3',
+      PROPOSAL_SIGNATURE_THRESHOLD: '3',
+      PROPOSAL_RESPONSE_SECONDS: '8',
     },
   },
 });

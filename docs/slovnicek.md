@@ -108,3 +108,10 @@ Dokumentace je česky, názvy v kódu anglicky. Tato tabulka drží jeden pojem 
 | revokace | revocation | záznam „klíč neplatí od okamžiku T“, v aplikaci zamknutí klíče |
 | obnova | recovery | připojení nového klíče k identitě po ztrátě mobilu |
 | zánik anonymní identity | anonymous expiry | zamčení klíčů anonymní identity, kterou nikdo dlouho nepoužil |
+| zaslepený podpis | blind signature | razítko vydavatele na lístku, který při razítkování neviděl; z lístku pak nepozná, komu ho dal |
+| potvrzenka | receipt | otisk vlastního hlasu, podle kterého ho člověk najde ve veřejném seznamu hlasů |
+| seznam hlasů | vote list | veřejný seznam všech hlasů bez jmen; kdokoli si z něj výsledek přepočítá |
+| práh | threshold | počet hlasů, od kterého se zveřejní výsledek, nebo podpisů, od kterého musí radnice odpovědět |
+| závazek | commitment | záznam „co s tím uděláme“, kterým instituce odpoví na hlasování nebo návrh |
+| dluh | debt | po termínu chybí závazek; svítí veřejně u instituce |
+| otázka týdne | weekly question | jedno malé hlasování týdně, výsledek hned od prahu |
