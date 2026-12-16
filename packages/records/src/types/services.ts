@@ -49,6 +49,14 @@ export const offer = defineRecordType({
     conditions: s.optional(text(1000)),
     price: s.optional(text(100)),
     friendsOnly: s.optional(s.boolean({ description: 'filtr pro čtenáře, ne soukromí' })),
+    // Rules of a shared charger. Without it, charging is the friendly kind (no automation).
+    charger: s.optional(
+      s.object({
+        who: s.enum(['everyone', 'friends']),
+        pricePerKwh: s.integer({ minimum: 0, maximum: 100_000, description: 'haléře za kWh' }),
+      }),
+    ),
+    series: s.optional(hashRef('první nabídka řady; prodloužení je nová nabídka se stejnou řadou')),
   }),
   visibility: ['public'],
   writers: [PERSON('visitor'), INSTITUTION],
@@ -89,6 +97,7 @@ export const exchange = defineRecordType({
   body: s.object({
     offer: hashRef(),
     counterpart: did(),
+    thanks: s.optional(s.boolean({ description: 'poděkování protistraně' })),
   }),
   visibility: PRIVATE_FIRST,
   writers: [PERSON('visitor'), INSTITUTION],
@@ -152,6 +161,7 @@ export const messageEnvelope = defineRecordType({
   writers: [PERSON('visitor'), INSTITUTION, AGENT('assistant')],
   expiry: { default: 30 * DAY, max: 30 * DAY },
   rateLimit: { count: 2000, perSeconds: DAY },
+  subjectField: 'conversation',
   check: ({ body, visibility }) => {
     const expected = body.encoding === 'mls' ? 'encrypted' : 'private';
     return visibility === expected

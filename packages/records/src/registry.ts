@@ -4,6 +4,7 @@
 import type { RecordTypeDefinition } from './define.js';
 import * as content from './types/content.js';
 import * as identity from './types/identity.js';
+import * as market from './types/market.js';
 import * as services from './types/services.js';
 import * as wallet from './types/wallet.js';
 
@@ -64,6 +65,9 @@ export const RecordTypes = {
   parkingTicket: wallet.parkingTicket,
   feePayment: wallet.feePayment,
   walletCard: wallet.walletCard,
+
+  usage: market.usage,
+  marketReport: market.marketReport,
 } as const;
 
 export type RecordTypeKey = keyof typeof RecordTypes;

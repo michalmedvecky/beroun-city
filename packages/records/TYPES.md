@@ -53,6 +53,8 @@ Každý záznam má obálku (typ, instance, autor, klíč zařízení, čas, exp
 | `parkingTicket` | `city.beroun.wallet.parkingTicket` | parkovací lístek | člověk od stupně „návštěvník“ |
 | `feePayment` | `city.beroun.wallet.feePayment` | zaplacený poplatek | člověk od stupně „bydlí v Berouně“ |
 | `walletCard` | `city.beroun.wallet.card` | průkazka | člověk od stupně „bydlí v Berouně“ |
+| `usage` | `city.beroun.market.usage` | průběh nabíjení | člověk od stupně „návštěvník“; za instituci její člen |
+| `marketReport` | `city.beroun.market.report` | nahlášení nabídky | člověk od stupně „návštěvník“ |
 
 ## identita · `city.beroun.actor.identity`
 
@@ -207,6 +209,7 @@ Rodič nastavuje, co dítě smí: jestli musí schvalovat kámoše, jestli smí 
 | `approveFriends` | ano/ne | ano | dítě smí přidat kámoše jen se schválením |
 | `allowOfferReactions` | ano/ne | ano | dítě smí reagovat na nabídky |
 | `approvedFriends` | pole: text (did) | ano |  |
+| `hideLabeled` | ano/ne | ne | příspěvky s moderátorským štítkem se dítěti skryjí úplně (výchozí), jinak jen za upozornění |
 
 Příklad těla:
 
@@ -609,6 +612,8 @@ Jeden typ pro půjčím, daruju, prodám, hledám, spolujízdu, parkování i na
 | `conditions` | text | ne | nejvýš 1000 znaků |
 | `price` | text | ne | nejvýš 100 znaků |
 | `friendsOnly` | ano/ne | ne | filtr pro čtenáře, ne soukromí |
+| `charger` | objekt | ne |  |
+| `series` | text (hash) | ne | první nabídka řady; prodloužení je nová nabídka se stejnou řadou |
 
 Příklad těla:
 
@@ -640,6 +645,7 @@ Potvrzení, že domluva proběhla. Píšou ho oba. S kým a co kdo vyměnil, je 
 |---|---|---|---|
 | `offer` | text (hash) | ano |  |
 | `counterpart` | text (did) | ano |  |
+| `thanks` | ano/ne | ne | poděkování protistraně |
 
 Příklad těla:
 
@@ -719,6 +725,7 @@ Jedna soukromá zpráva v konverzaci. Obsah nese payload: šifrovaný (encoding 
 - **Viditelnost:** neveřejné (`private`), šifrované mezi zařízeními (`encrypted`)
 - **Expirace:** výchozí 30 dní, nejvýš 30 dní
 - **Limit:** 2000 za 1 den na autora
+- **Dotaz podle `subject`:** pole `conversation`
 - **Hlavně pro balíky:** 07, 12
 
 | Pole | Typ | Povinné | Poznámka |
@@ -1431,5 +1438,72 @@ Příklad těla:
   "kind": "library",
   "title": "Městská knihovna",
   "number": "DEMO-0001"
+}
+```
+
+## průběh nabíjení · `city.beroun.market.usage`
+
+Co se stalo na sdílené nabíječce po ověření povolenky: začalo, skončilo (se spotřebou a částkou) a majitel potvrdil zaplacení. Podepisuje majitel nabíječky (v demu ji hraje virtuální nabíječka pod jeho klíčem). Platí poslední záznam k povolence.
+
+- **Klíč v kódu:** `RecordTypes.usage`
+- **Kdo smí psát:** člověk od stupně „návštěvník“; za instituci její člen
+- **Viditelnost:** neveřejné (`private`), šifrované mezi zařízeními (`encrypted`)
+- **Expirace:** výchozí 365 dní, nejvýš 365 dní
+- **Dotaz podle `subject`:** pole `offer`
+- **Hlavně pro balíky:** 06
+
+| Pole | Typ | Povinné | Poznámka |
+|---|---|---|---|
+| `offer` | text (hash) | ano |  |
+| `permit` | text (hash) | ano | povolenka, podle které se nabíjelo |
+| `holder` | text (did) | ano | řidič |
+| `status` | `started` \| `ended` \| `paid` | ano |  |
+| `startedAt` | text (datetime) | ne |  |
+| `endedAt` | text (datetime) | ne |  |
+| `energyWh` | celé číslo | ne | spotřeba ve watthodinách |
+| `amount` | celé číslo | ne | částka v haléřích |
+| `paymentCode` | text | ne | česká QR platba (SPD) na účet majitele |
+
+Příklad těla:
+
+```json
+{
+  "offer": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+  "permit": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d",
+  "holder": "did:demo:2b9d8c7e6f5a4b3c2d1e0f9a8b7c6d5e",
+  "status": "ended",
+  "startedAt": "2026-12-20T17:00:00.000Z",
+  "endedAt": "2026-12-20T20:00:00.000Z",
+  "energyWh": 12400,
+  "amount": 8680,
+  "paymentCode": "SPD*1.0*ACC:CZ6508000000192000145399*AM:86.80*CC:CZK*MSG:Nabijeni (demo)"
+}
+```
+
+## nahlášení nabídky · `city.beroun.market.report`
+
+Člověk nahlásí nabídku moderátorům. Neveřejné, čte ho jen autor nahlášení. Moderátorský pohled na hlášení patří balíkům moderace.
+
+- **Klíč v kódu:** `RecordTypes.marketReport`
+- **Kdo smí psát:** člověk od stupně „návštěvník“
+- **Viditelnost:** neveřejné (`private`)
+- **Expirace:** výchozí 90 dní, nejvýš 365 dní
+- **Limit:** 20 za 1 den na autora
+- **Dotaz podle `subject`:** pole `subject`
+- **Hlavně pro balíky:** 06, 05
+
+| Pole | Typ | Povinné | Poznámka |
+|---|---|---|---|
+| `subject` | text (hash) | ano | nahlášená nabídka |
+| `reason` | `scam` \| `dangerous` \| `business` \| `inappropriate` \| `other` | ano |  |
+| `text` | text | ne | nejvýš 500 znaků |
+
+Příklad těla:
+
+```json
+{
+  "subject": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+  "reason": "scam",
+  "text": "Chce platbu předem a nechce se potkat."
 }
 ```

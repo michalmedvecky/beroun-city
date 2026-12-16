@@ -185,6 +185,9 @@ export default function Friends() {
             {friendship.friends.map((id) => (
               <li key={id} className={styles.item}>
                 <strong>{nameOf(names, id)}</strong>
+                <Link to={`/app/zpravy/k/${encodeURIComponent(id)}`} data-testid="friend-write">
+                  Napsat zprávu
+                </Link>
               </li>
             ))}
           </ul>

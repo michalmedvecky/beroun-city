@@ -116,3 +116,26 @@ Dokumentace je česky, názvy v kódu anglicky. Tato tabulka drží jeden pojem 
 | parkovací lístek | parking ticket | neveřejný záznam o zaplaceném parkování se zónou, SPZ a časem; po vypršení sám skončí |
 | poplatek | fee payment | zaplacený místní poplatek za psa nebo odpad (v demu naoko) |
 | průkazka | wallet card | karta v peněžence s kódem k ukázání, třeba knihovna nebo vstup |
+| zaslepený podpis | blind signature | razítko vydavatele na lístku, který při razítkování neviděl; z lístku pak nepozná, komu ho dal |
+| potvrzenka | receipt | otisk vlastního hlasu, podle kterého ho člověk najde ve veřejném seznamu hlasů |
+| seznam hlasů | vote list | veřejný seznam všech hlasů bez jmen; kdokoli si z něj výsledek přepočítá |
+| práh | threshold | počet hlasů, od kterého se zveřejní výsledek, nebo podpisů, od kterého musí radnice odpovědět |
+| závazek | commitment | záznam „co s tím uděláme“, kterým instituce odpoví na hlasování nebo návrh |
+| dluh | debt | po termínu chybí závazek; svítí veřejně u instituce |
+| otázka týdne | weekly question | jedno malé hlasování týdně, výsledek hned od prahu |
+| feed | feed | seznam příspěvků a příběhů, který se skládá v telefonu podle receptu a má konec |
+| zdroj (receptu) | source | skupina autorů, od které chceš příspěvky: radnice, městské organizace, spolky, podniky, kámoši, kámoši kámošů, převzaté, turisti |
+| proč to vidím | why you see this | věta u příspěvku, která říká, podle kterého zdroje receptu se ve feedu objevil |
+| označený příspěvek | labelled post | příspěvek se štítkem moderátora: schovaný za upozornění s důvodem, ne smazaný |
+| převzetí z jiné sítě | import from another network | příspěvek se značkou #brana z propojeného účtu, vždy s uvedením původu; v demu naoko |
+| virtuální nabíječka | virtual charger | obrazovka, která v demu hraje sdílenou nabíječku: ověří povolenku a „pustí proud“ |
+| průběh nabíjení | usage | záznam o začátku, konci (spotřeba, částka) a zaplacení nabíjení |
+| QR platba | QR payment | český kód pro platbu (SPD) na účet majitele, platforma na peníze nesahá |
+| odběr | subscription | „dej vědět, když někdo poblíž nabídne…“, vyhodnocuje telefon |
+| hrubá poloha | coarse area | veřejný čtverec asi 300 × 300 m u nabídky |
+| konverzace | conversation | soukromá domluva dvou lidí nebo skupiny; zprávy mají společné číslo konverzace |
+| karta ve zprávě | message card | nabídka, QR platba nebo přesné místo vložené do konverzace |
+| dotaz na radnici | public question | veřejný dotaz na instituci s veřejnou odpovědí (výchozí cesta k úřadu) |
+| případ | case | soukromá konverzace občana s institucí se stavem otevřeno a uzavřeno |
+| pracoviště úředníka | clerk workplace | obrazovka člena instituce: fronta dotazů a případů, odpověď, předání, uzavření |
+| výměna úředníka | clerk swap | správce odebere člena instituce a přidá nového; odebraný nové zprávy nevidí |

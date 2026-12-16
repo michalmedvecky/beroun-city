@@ -84,7 +84,16 @@ export interface IngestContext {
   definition: RecordTypeDefinition;
   service: RecordService;
   now: number;
+  /** True for records written by server code and tools (seed, `signAs`), not by clients. */
+  internal: boolean;
 }
+
+/**
+ * Hides records of one type from reads (list, single record, live stream) while
+ * a rule of a feature says they must not be public yet. Gets a batch, returns
+ * the part that may be shown. Used by package 09: votes below the threshold.
+ */
+export type ReadFilter = (items: RecordItem[]) => RecordItem[];
 
 /** Extra check of a feature package. Throw `RecordError` to refuse the record. */
 export type IngestHook = (context: IngestContext) => void | Promise<void>;
@@ -135,6 +144,7 @@ export class RecordService {
   readonly blobs: BlobStore;
   readonly now: () => number;
   private readonly hooks = new Map<string, IngestHook[]>();
+  private readonly readFilters = new Map<string, ReadFilter[]>();
   private readonly listeners = new Set<RecordListener>();
   private readonly instanceById: Map<string, InstanceConfig>;
   private readonly agentByKey = new Map<string, AgentRole>();
@@ -203,6 +213,32 @@ export class RecordService {
     this.hooks.set(type, list);
   }
 
+  /** Adds a rule that hides records of one type from every read until it lets them through. */
+  addReadFilter(type: string, filter: ReadFilter): void {
+    if (!getRecordType(type)) throw new Error(`Neznámý typ záznamu: ${type}`);
+    const list = this.readFilters.get(type) ?? [];
+    list.push(filter);
+    this.readFilters.set(type, list);
+  }
+
+  /** Applies the read filters to a batch of items of any types. */
+  filterReadable(items: RecordItem[]): RecordItem[] {
+    if (this.readFilters.size === 0) return items;
+    const byType = new Map<string, RecordItem[]>();
+    for (const item of items) {
+      const list = byType.get(item.record.$type) ?? [];
+      list.push(item);
+      byType.set(item.record.$type, list);
+    }
+    const allowed = new Set<string>();
+    for (const [type, group] of byType) {
+      let rest = group;
+      for (const filter of this.readFilters.get(type) ?? []) rest = filter(rest);
+      for (const item of rest) allowed.add(item.hash);
+    }
+    return items.filter((item) => allowed.has(item.hash));
+  }
+
   /** Called for every accepted record. The listener decides who may see it. */
   onRecord(listener: RecordListener): () => void {
     this.listeners.add(listener);
@@ -246,7 +282,7 @@ export class RecordService {
     }
     const files = this.checkMedia(media);
     for (const hook of this.hooks.get(record.$type) ?? []) {
-      await hook({ record, hash, definition, service: this, now });
+      await hook({ record, hash, definition, service: this, now, internal: !!options.internal });
     }
 
     const row = this.store(record, definition, hash, now, files, genesis);
@@ -937,7 +973,7 @@ export class RecordService {
     );
     const page = rows.slice(0, limit);
     return {
-      items: page.map((row) => this.toItem(row)),
+      items: this.filterReadable(page.map((row) => this.toItem(row))),
       cursor: rows.length > limit ? String(page.at(-1)?.seq) : null,
     };
   }
@@ -971,7 +1007,8 @@ export class RecordService {
     if (row.status !== 'active') return tombstone(row.status);
     if (row.json === null) return tombstone('purged');
     if (row.expires_at !== null && row.expires_at <= now) return tombstone('expired');
-    return this.toItem(row);
+    const item = this.toItem(row);
+    return this.filterReadable([item]).length ? item : null;
   }
 
   /** Records accepted after `afterSeq`, oldest first, for resuming a live stream. */
