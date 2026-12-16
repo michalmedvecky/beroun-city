@@ -13,6 +13,7 @@ export const RecordTypes = {
   keyRevocation: identity.keyRevocation,
   credential: identity.credential,
   friendship: identity.friendship,
+  guardianSettings: identity.guardianSettings,
   institution: identity.institution,
   membership: identity.membership,
   delegation: identity.delegation,
