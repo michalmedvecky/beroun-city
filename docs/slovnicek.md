@@ -155,3 +155,6 @@ Dokumentace je česky, názvy v kódu anglicky. Tato tabulka drží jeden pojem 
 | skupina návštěvníků | visitor group | druh turisty v průvodci (rodiny, pěší, cyklisté, vodáci, senioři, historie, vlakem z Prahy), podle něj se skládá úvod, tipy a mapa |
 | hotový výlet | ready-made trip | pořadí zastávek v průvodci s délkou, náročností a dopravou, půldenní nebo celodenní |
 | ilustrace místa | place illustration | kreslený obrázek místa bez volné fotky, z balíku ui |
+| web města | city web | plocha `/`: nová tvář webu města nad převzatým obsahem a živými záznamy |
+| životní situace | life situation | krátký návod „co potřebuju vyřídit“ s odkazem na původní stránku |
+| okamžité hledání | instant search | hledání v prohlížeči, které odpovídá při psaní a snese překlepy a chybějící diakritiku |

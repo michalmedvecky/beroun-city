@@ -5,6 +5,10 @@ import { defineConfig } from '@playwright/test';
 const port = Number(process.env.E2E_PORT ?? 4310);
 /** Test-only code. The real code lives in the environment of the deployment. */
 export const E2E_ACCESS_CODE = 'e2e-test-code';
+/** Test-only key of the connector agent (32 bytes, base64url): the tests of the city web sign imported content with it. */
+export const E2E_CONNECTOR_SEED = Buffer.from('cityweb-e2e-connector-key-000001').toString(
+  'base64url',
+);
 
 export default defineConfig({
   testDir: './e2e',
@@ -34,6 +38,7 @@ export default defineConfig({
     env: {
       DEMO_ACCESS_CODE: E2E_ACCESS_CODE,
       PORT: String(port),
+      AGENT_KEY_CONNECTOR: E2E_CONNECTOR_SEED,
       // A fresh database in memory for every run; files and dev keys in a temp folder.
       DATABASE_FILE: ':memory:',
       DATA_DIR: join(tmpdir(), `beroun-e2e-${port}`),

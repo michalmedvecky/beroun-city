@@ -162,7 +162,7 @@ export function AskBear({ about }: { about?: string }) {
   const { t } = useT();
   const [open, setOpen] = useState(false);
   const feature = featureByPath('medved');
-  const query = about ? `?otazka=${encodeURIComponent(about)}` : '';
+  const query = about ? `?q=${encodeURIComponent(about)}` : '';
   return (
     <div className={styles.stack} data-testid="ask-bear">
       {feature ? (

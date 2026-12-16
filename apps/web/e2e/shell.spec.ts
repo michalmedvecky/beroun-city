@@ -6,7 +6,7 @@ test.describe('kostra', () => {
     await enterWithLink(page, '/');
     const surfaces = page.getByRole('navigation', { name: 'Plochy dema' });
 
-    await expect(page.getByRole('heading', { name: 'Web města' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Beroun', level: 1 })).toBeVisible();
     await expectNoHorizontalScroll(page);
 
     await surfaces.getByRole('link', { name: 'Aplikace' }).click();

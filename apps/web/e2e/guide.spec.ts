@@ -62,8 +62,10 @@ test('detail místa: autor a licence u fotky, ilustrace bez fotky, poblíž, med
   await expect(page.getByTestId('get-there')).toContainText('Karlštejn');
   // Without imported timetables: a link to a connection search, no crash.
   await expect(page.getByRole('link', { name: /Vyhledat spojení/ })).toBeVisible();
-  await page.getByRole('button', { name: /Zeptej se Medvěda/ }).click();
-  await expect(page.getByText('Medvěd tu ještě není')).toBeVisible();
+  await expect(page.getByRole('link', { name: /Zeptej se Medvěda/ })).toHaveAttribute(
+    'href',
+    /^\/app\/medved/,
+  );
 
   await page.goto('/pruvodce/misto/aquapark-laguna');
   await expect(page.getByTestId('place-photos').getByTestId('place-illustration')).toBeVisible();
