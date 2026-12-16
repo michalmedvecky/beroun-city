@@ -1,5 +1,5 @@
 /** Helpers shared by the seed tests. */
-import { looksLikePersonName } from '@beroun/import';
+import { looksLikePersonName, SENTINEL } from '@beroun/import';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 
@@ -11,7 +11,7 @@ export async function writeStoreForTests(file: string, items: unknown[]): Promis
   await writeFile(
     file,
     JSON.stringify({
-      _importedContent: 'PŘEVZATÝ OBSAH. Patří jen do data/, do gitu nikdy.',
+      _importedContent: SENTINEL,
       name: 'news',
       recordType: 'imported',
       fetchedAt: '2026-12-15T10:00:00.000Z',
