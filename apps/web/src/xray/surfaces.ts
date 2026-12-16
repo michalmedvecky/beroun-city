@@ -27,9 +27,7 @@ export const entryXRay = defineXRay({
     'zákaz indexování v hlavičkách, v robots.txt a v meta značce',
     'po deseti špatných kódech z jedné adresy server na deset minut přestane odpovídat',
   ],
-  simulated: [
-    'jeden společný kód pro všechny pozvané, žádné osobní účty',
-  ],
+  simulated: ['jeden společný kód pro všechny pozvané, žádné osobní účty'],
 });
 
 export const appSurfaceXRay = defineXRay({
