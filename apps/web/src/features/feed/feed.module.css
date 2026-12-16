@@ -1,0 +1,775 @@
+/* Dění. Barvy jen z proměnných vzhledu. Klasický vzhled: hlavně text, malé náhledy.
+   Obrázkový vzhled (data-theme='visual'): fotky přes celou kartu, textové příspěvky jako barevné karty. */
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.title {
+  margin: var(--space-2) 0;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-heading);
+}
+
+.titleActions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.small {
+  font-size: var(--font-size-sm);
+  color: var(--color-ink-muted);
+  margin: var(--space-1) 0;
+}
+
+.meta {
+  font-size: var(--font-size-xs);
+  color: var(--color-ink-muted);
+}
+
+.lockNote {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-warn-soft);
+  color: var(--color-warn-ink);
+  font-size: var(--font-size-sm);
+}
+
+.lockNote a {
+  color: inherit;
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------ záložky a zdroje */
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.tabs {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  flex: none;
+  min-height: var(--tap-size);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tabOn {
+  background: var(--fill-primary);
+  color: var(--color-on-ink);
+  border-color: transparent;
+}
+
+.sourceRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.sourcesButton,
+.linkButton {
+  min-height: var(--tap-size);
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.linkButton {
+  font-size: var(--font-size-sm);
+  padding-inline: var(--space-1);
+}
+
+.linkButton:disabled {
+  opacity: 0.5;
+}
+
+.sourceList {
+  list-style: none;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-size);
+}
+
+.choice input {
+  width: 22px;
+  height: 22px;
+}
+
+.parentPanel {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-line);
+}
+
+/* ------------------------------------------------------------ příspěvky */
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.list li {
+  min-width: 0;
+}
+
+.post {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.postHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4) 0;
+}
+
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-weight: 800;
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.who strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text {
+  margin: var(--space-2) var(--space-4) var(--space-2);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.tags {
+  margin: 0 var(--space-4) var(--space-1);
+  font-size: var(--font-size-sm);
+  color: var(--color-ink-muted);
+}
+
+.post > .small {
+  margin-inline: var(--space-4);
+}
+
+/* Klasický: malý náhled pod textem. */
+.mediaBox {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0 var(--space-4) var(--space-2);
+  overflow-x: auto;
+}
+
+.media {
+  display: block;
+  max-width: 100%;
+  max-height: 150px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  background: var(--color-neutral-soft);
+}
+
+.notice,
+.ownLabel {
+  margin: var(--space-3) var(--space-4);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-warn-soft);
+  color: var(--color-warn-ink);
+  font-size: var(--font-size-sm);
+}
+
+.notice p,
+.ownLabel p {
+  margin: 0 0 var(--space-2);
+}
+
+.notice .small,
+.ownLabel .small {
+  color: inherit;
+}
+
+.postFoot {
+  padding: var(--space-2) var(--space-4) var(--space-3);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.react {
+  min-height: 40px;
+  min-width: 44px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-neutral-soft);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.react:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.reactOn {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.expiry {
+  margin: var(--space-2) 0 0;
+  font-size: var(--font-size-xs);
+  color: var(--color-ink-muted);
+}
+
+.links {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.why {
+  margin: var(--space-1) 0 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-neutral-soft);
+  font-size: var(--font-size-sm);
+}
+
+.end {
+  margin: var(--space-4) 0;
+  text-align: center;
+  color: var(--color-ink-muted);
+}
+
+/* ------------------------------------------------------------ obrázkový vzhled */
+
+:global([data-theme='visual']) .withMedia {
+  position: relative;
+}
+
+:global([data-theme='visual']) .withMedia .mediaBox {
+  display: block;
+  margin: var(--space-2) 0 0;
+  overflow: hidden;
+}
+
+:global([data-theme='visual']) .withMedia .media {
+  width: 100%;
+  max-height: none;
+  aspect-ratio: 4 / 5;
+  border-radius: 0;
+}
+
+:global([data-theme='visual']) .withMedia .text {
+  position: relative;
+  margin-top: -88px;
+  padding: 56px var(--space-4) var(--space-3);
+  margin-inline: 0;
+  background: linear-gradient(transparent, var(--color-backdrop));
+  color: var(--color-on-hero);
+  font-weight: 700;
+  pointer-events: none;
+}
+
+/* Text před fotkou: v obrázkovém vzhledu je text nad fotkou jako popisek, takže ho přesuneme pod ni. */
+:global([data-theme='visual']) .withMedia {
+  display: flex;
+  flex-direction: column;
+}
+
+:global([data-theme='visual']) .withMedia > * {
+  order: 3;
+}
+
+:global([data-theme='visual']) .withMedia > .postHead {
+  order: 0;
+}
+
+:global([data-theme='visual']) .withMedia .mediaBox {
+  order: 1;
+}
+
+:global([data-theme='visual']) .withMedia .text {
+  order: 2;
+}
+
+:global([data-theme='visual']) .textOnly .text {
+  display: grid;
+  place-items: center;
+  min-height: 200px;
+  margin: var(--space-3) var(--space-3) 0;
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-lg);
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-accent) 55%, var(--color-bg)),
+    color-mix(in srgb, var(--color-accent-strong) 35%, var(--color-bg))
+  );
+  color: var(--color-ink);
+}
+
+:global([data-theme='visual']) .source_city .text {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-focus) 55%, var(--color-bg)),
+    color-mix(in srgb, var(--color-accent-strong) 30%, var(--color-bg))
+  );
+}
+
+:global([data-theme='visual']) .source_cityOrgs .text,
+:global([data-theme='visual']) .source_businesses .text {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-success) 50%, var(--color-bg)),
+    color-mix(in srgb, var(--color-focus) 35%, var(--color-bg))
+  );
+}
+
+:global([data-theme='visual']) .source_clubs .text {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-warn) 50%, var(--color-bg)),
+    color-mix(in srgb, var(--color-accent-strong) 40%, var(--color-bg))
+  );
+}
+
+:global([data-theme='visual']) .source_tourists .text,
+:global([data-theme='visual']) .source_imported .text {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-success) 40%, var(--color-bg)),
+    color-mix(in srgb, var(--color-warn) 40%, var(--color-bg))
+  );
+}
+
+:global([data-theme='visual']) .post {
+  border-radius: var(--radius-lg);
+}
+
+:global([data-theme='visual']) .react {
+  background: var(--color-bg);
+}
+
+:global([data-theme='visual']) .reactOn {
+  background: var(--fill-accent);
+  color: var(--color-on-accent);
+}
+
+/* ------------------------------------------------------------ příběhy */
+
+.storyBar {
+  display: flex;
+  gap: var(--space-3);
+  overflow-x: auto;
+  list-style: none;
+  margin: 0;
+  padding: var(--space-1) 0 var(--space-2);
+  scrollbar-width: none;
+}
+
+.storyBar::-webkit-scrollbar {
+  display: none;
+}
+
+.storyCircle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  width: 70px;
+  border: 0;
+  background: none;
+  color: var(--color-ink-muted);
+  font: inherit;
+  font-size: var(--font-size-xs);
+  cursor: pointer;
+}
+
+.storyRing {
+  display: block;
+  width: 62px;
+  height: 62px;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--fill-accent);
+}
+
+.storySeen .storyRing {
+  background: var(--color-line);
+}
+
+.storyFace {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--color-bg);
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: var(--font-size-lg);
+  font-weight: 800;
+}
+
+.storyName {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.storyView {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-bg-outer);
+  color: var(--color-on-hero);
+}
+
+.storyView::backdrop {
+  background: var(--color-backdrop);
+}
+
+.storySlide {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--content-max);
+  height: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  color: var(--color-on-hero);
+}
+
+.bg_accent {
+  background: var(--fill-accent);
+}
+
+.bg_river {
+  background: var(--fill-hero);
+}
+
+.bg_forest {
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--color-success) 45%, var(--color-bg)),
+    color-mix(in srgb, var(--color-focus) 25%, var(--color-bg))
+  );
+  color: var(--color-ink);
+}
+
+.bg_sun {
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--color-warn) 50%, var(--color-bg)),
+    color-mix(in srgb, var(--color-accent) 30%, var(--color-bg))
+  );
+  color: var(--color-ink);
+}
+
+.segments {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: var(--space-3) var(--space-3) 0;
+  position: relative;
+  z-index: 3;
+}
+
+.segment {
+  flex: 1;
+  height: 3px;
+  border-radius: 9px;
+  background: var(--color-backdrop);
+  overflow: hidden;
+}
+
+.segment i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--color-on-hero);
+}
+
+.segDone {
+  width: 100% !important;
+}
+
+.segStill {
+  width: 50% !important;
+}
+
+.segRun {
+  animation: segfill 5s linear forwards;
+}
+
+@keyframes segfill {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .segRun {
+    animation: none;
+    width: 50%;
+  }
+}
+
+.storyTop {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+}
+
+.storyTop strong {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.storyCount {
+  font-size: var(--font-size-xs);
+  opacity: 0.85;
+}
+
+.storyBtn {
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-on-hero);
+  border-radius: var(--radius-pill);
+  background: var(--color-backdrop);
+  color: var(--color-on-hero);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+
+.storyCenter {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+}
+
+.storyMedia {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.storyText {
+  position: relative;
+  z-index: 2;
+  margin: auto var(--space-5);
+  font-size: var(--font-size-xl);
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+.storyCaption {
+  margin: auto 0 0;
+  padding: 72px var(--space-5) var(--space-6);
+  text-align: left;
+  background: linear-gradient(transparent, var(--color-backdrop));
+}
+
+.storyNav {
+  position: absolute;
+  inset: 110px 0 60px;
+  z-index: 2;
+  display: flex;
+}
+
+.storyPrev,
+.storyNext {
+  flex: 1;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.storyPrev {
+  flex: 0 0 35%;
+}
+
+.storyDelete {
+  position: absolute;
+  z-index: 3;
+  right: var(--space-3);
+  bottom: 48px;
+}
+
+.storyFoot {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: var(--space-3);
+  margin: 0;
+  text-align: center;
+  font-size: var(--font-size-xs);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------ formuláře */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+
+.textarea,
+.select,
+.file {
+  width: 100%;
+  min-height: var(--tap-size);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.textarea {
+  resize: vertical;
+}
+
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.segmented legend {
+  padding: 0;
+  margin-bottom: var(--space-1);
+}
+
+.segmented label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-size);
+}
+
+.segmented input {
+  width: 22px;
+  height: 22px;
+}

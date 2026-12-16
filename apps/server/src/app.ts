@@ -12,6 +12,7 @@ import {
   requireAccess,
 } from './access.js';
 import type { ServerConfig } from './config.js';
+import { tileOrigin } from './features/today/config.js';
 import { SERVER_FEATURES, type ServerFeature } from './features/registry.js';
 import { recordRoutes, type RecordService } from './records/index.js';
 
@@ -30,6 +31,8 @@ export interface AppServices {
 
 export function createApp(config: ServerConfig, services: AppServices = {}): Hono {
   const app = new Hono();
+  // The only third-party host: the map tile server, when MAP_TILE_URL is set (package 08).
+  const tileHosts = [tileOrigin()].filter((host): host is string => host !== null);
 
   // Search engines must never index the closed demo.
   app.use('*', async (c, next) => {
@@ -42,9 +45,9 @@ export function createApp(config: ServerConfig, services: AppServices = {}): Hon
       // The client loads nothing from third parties.
       contentSecurityPolicy: {
         defaultSrc: ["'self'"],
-        imgSrc: ["'self'", 'data:', 'blob:'],
+        imgSrc: ["'self'", 'data:', 'blob:', ...tileHosts],
         styleSrc: ["'self'", "'unsafe-inline'"],
-        connectSrc: ["'self'"],
+        connectSrc: ["'self'", ...tileHosts],
         workerSrc: ["'self'"],
         manifestSrc: ["'self'"],
         objectSrc: ["'none'"],

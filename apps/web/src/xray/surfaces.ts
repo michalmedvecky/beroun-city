@@ -50,7 +50,8 @@ export const appSurfaceXRay = defineXRay({
   title: 'Aplikace',
   owner: '01-zaklad',
   summary: 'Rozcestí aplikace: všechny funkce z registru funkcí na jednom místě.',
-  records: 'Rozcestí samo žádný záznam nečte ani nevytváří. Každá funkce má vlastní rentgen.',
+  records:
+    'Rozcestí samo žádný záznam nevytváří. Nahoře skládá ranní přehled „Dnes v Berouně“ z veřejných záznamů (jak, to říká rentgen funkce Dnes v Berouně) a nad vším ukazuje krizová upozornění. Každá funkce má vlastní rentgen.',
   signer: 'Nikdo. Záznamy podepisují klíče zařízení: tvůj, nebo postavy z přepínače rolí.',
   storage: 'Seznam funkcí je součástí aplikace, neleží v úložišti.',
   audience: 'Kdo aplikaci otevře. Zamčené funkce čekají na vyšší stupeň ověření.',

@@ -2,6 +2,7 @@ import { XRayButton } from '@beroun/ui';
 import { useEffect, useState } from 'react';
 import { useDemoState } from '../../demo/DemoState';
 import { instanceById } from '../../demo/instances';
+import { AlertTakeover } from '../../features/today/alerts';
 import { SurfaceLayout } from '../../shell/SurfaceLayout';
 import { displaySurfaceXRay } from '../../xray/surfaces';
 import styles from './DisplaySurface.module.css';
@@ -21,6 +22,7 @@ export default function DisplaySurface() {
   const clock = useClock();
   return (
     <SurfaceLayout xray={displaySurfaceXRay}>
+      <AlertTakeover />
       <main className={styles.display}>
         <div className={styles.top}>
           <h1 className={styles.place}>{instanceById(instance).name}</h1>
