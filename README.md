@@ -40,6 +40,8 @@ Návrh vzniká pro Beroun, ale je psaný tak, aby si ho mohlo spustit jakékoli 
 | [Slovníček](docs/slovnicek.md) | české pojmy a jejich anglické protějšky pro kód |
 | [Průzkumy](docs/pruzkum/) | rešerše technologií a veřejných dat o Berounsku |
 | [Mapa](docs/mapa/index.html) | celý návrh na jedné stránce (HTML, otevřete v prohlížeči) |
+| [Zadání](zadani/) | rozdělení dema na 15 balíků práce pro agenty, společná pravidla jsou v [AGENTS.md](AGENTS.md) |
+| [Prototyp](prototypy/) | klikací prototyp aplikace jako vizuální předloha |
 
 ## Jak číst stav
 
