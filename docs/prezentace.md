@@ -143,6 +143,6 @@ Pozor: bez HTTPS některé telefony nepovolí upozornění do telefonu a instala
 
 ### Video
 
-Nahraný průchod scénářem leží mimo git, odkaz je v pull requestu balíku 14. Když nepůjde nic, pusť video a komentuj ho podle scénáře výše.
+Nahraný průchod scénářem leží mimo git (dvě videa: plátno a telefon), kde přesně, je v pull requestu balíku 14. Před prezentací si je zkopíruj na notebook. Když nepůjde nic, pusť je vedle sebe a komentuj podle scénáře výše.
 
-Nové video nahraješ takto: spusť demo, otevři displej a ovládání vedle sebe a nahrávej obrazovku nástrojem svého systému. Pro automatický záznam z prohlížeče jde pustit Playwright s `video: 'on'` nad testem `apps/web/e2e/presentation.spec.ts`; videa uloží do `apps/web/test-results`, které není v gitu.
+Nové video nahraješ takto: spusť demo, otevři displej a vedle něj telefon (nebo okno prohlížeče úzké 360 px) a nahrávej obrazovku nástrojem svého systému, zatímco hraješ scénář. Je to lepší než automatický záznam, protože uslyšíš vlastní komentář.

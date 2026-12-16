@@ -174,34 +174,44 @@ function toEvent(records: RecordService, row: Row): DisplayEvent | null {
   return null;
 }
 
-/** Events after `afterSeq`, oldest first. Without `afterSeq` the latest few. */
+/** The newest sequence number in the database. */
+export function lastSeq(records: RecordService): number {
+  return (
+    records.db.get<{ last: number | null }>('SELECT MAX(seq) AS last FROM records', {})?.last ?? 0
+  );
+}
+
+/**
+ * Events after `afterSeq`, oldest first. Without `afterSeq` the latest few.
+ * Records up to `sinceSeq` (the starting world after a reset or a start of the
+ * server) are not events of the room and stay out.
+ */
 export function displayEvents(
   records: RecordService,
   afterSeq: number | null,
   limit = 40,
+  sinceSeq = 0,
 ): { events: DisplayEvent[]; last: number } {
   const types = Object.keys(TYPES);
   const params: Record<string, string | number> = { limit };
   types.forEach((type, i) => (params[`t${i}`] = type));
   const typeList = types.map((_, i) => `:t${i}`).join(', ');
-  const { last } = records.db.get<{ last: number | null }>(
-    'SELECT MAX(seq) AS last FROM records',
-    {},
-  ) ?? { last: 0 };
+  const last = lastSeq(records);
   let rows: Row[];
   if (afterSeq === null) {
     rows = records.db
       .all<Row>(
         `SELECT seq, type, instance, author, acting_for, visibility, received_at, status, json
-           FROM records WHERE type IN (${typeList}) ORDER BY seq DESC LIMIT :limit`,
-        { ...params, limit: limit * 3 },
+           FROM records WHERE type IN (${typeList}) AND seq > :since
+           ORDER BY seq DESC LIMIT :limit`,
+        { ...params, limit: limit * 3, since: sinceSeq },
       )
       .reverse();
   } else {
     rows = records.db.all<Row>(
       `SELECT seq, type, instance, author, acting_for, visibility, received_at, status, json
          FROM records WHERE type IN (${typeList}) AND seq > :after ORDER BY seq ASC LIMIT :limit`,
-      { ...params, after: afterSeq },
+      { ...params, after: Math.max(afterSeq, sinceSeq) },
     );
   }
   const events = rows
@@ -209,6 +219,6 @@ export function displayEvents(
     .filter((event): event is DisplayEvent => event !== null);
   return {
     events: afterSeq === null ? events.slice(-12) : events,
-    last: afterSeq === null || rows.length < limit ? (last ?? 0) : (rows.at(-1)?.seq ?? afterSeq),
+    last: afterSeq === null || rows.length < limit ? last : (rows.at(-1)?.seq ?? afterSeq),
   };
 }

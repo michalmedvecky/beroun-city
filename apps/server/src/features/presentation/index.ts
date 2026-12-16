@@ -20,7 +20,7 @@ import type { Context, Hono, MiddlewareHandler } from 'hono';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import type { ServerContext } from '../registry.js';
 import { bad, forbidden, jsonBody, newApi, requireViewer, str } from '../identity/http.js';
-import { displayEvents } from './display.js';
+import { displayEvents, lastSeq } from './display.js';
 import { installOperatorGate, operatorStatus, renewOperator, revokeOperator } from './operator.js';
 import { isResetting, resetNow } from './reset.js';
 import { settlePersona } from './settle.js';
@@ -82,6 +82,8 @@ export function presentationRoutes(
   const store = new PresentationStore(records);
   const startedAt = Date.now();
   installOperatorGate(records, isResetting);
+  // The display shows what happens in the room, not the world it starts with.
+  let roomSince = lastSeq(records);
   // A restart keeps the presenter's choices for the voting thresholds and time.
   const initial = store.get();
   if (initial.lowThresholds) setLowThresholds(true);
@@ -118,7 +120,7 @@ export function presentationRoutes(
     const raw = c.req.query('after');
     const after = raw && /^\d{1,15}$/.test(raw) ? Number(raw) : null;
     c.header('Cache-Control', 'no-store');
-    return c.json(displayEvents(records, after));
+    return c.json(displayEvents(records, after, 40, roomSince));
   });
 
   api.get('/display/stats', (c) => {
@@ -277,7 +279,11 @@ export function presentationRoutes(
     return c.json(store.update({ clockSpeed: speed }));
   });
 
-  api.post('/control/reset', requirePresenter, async (c) => c.json(await resetNow(records, store)));
+  api.post('/control/reset', requirePresenter, async (c) => {
+    const result = await resetNow(records, store);
+    roomSince = lastSeq(records);
+    return c.json(result);
+  });
 
   api.post('/control/operator', requirePresenter, async (c) => {
     const body = await jsonBody(c);
