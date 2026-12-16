@@ -21,6 +21,7 @@ import { generateDeviceKey, signerFromKeyPair } from '@beroun/records';
 import { roleById, OWN_ROLE } from '../demo/roles';
 import type { Tier } from '../demo/audience';
 import { identityCall } from './api';
+import { settlePersona } from '../features/presentation/settle';
 
 /** Identities and their profiles live in the main instance; tiers are per instance. */
 export const HOME_INSTANCE = 'beroun';
@@ -123,6 +124,8 @@ export async function prepareSlot(slot: string, roleId: string): Promise<ClientI
       guardian = (await prepareSlot(slotOf(role.guardianRole), role.guardianRole)).identity;
     }
     await identityCall(who, 'POST', '/personas/setup', { persona: role.id, guardian });
+    // Friends and a welcome from the fictional world, in the background (package 14).
+    void settlePersona(who, role.id, HOME_INSTANCE).catch(() => undefined);
   }
   return who;
 }

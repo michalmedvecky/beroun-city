@@ -220,7 +220,7 @@ describe('record API', () => {
       agents: unknown[];
     };
     expect(instances.instances.map((i) => i.id)).toEqual(['beroun', 'kralovy-dvur']);
-    expect(instances.agents).toHaveLength(4);
+    expect(instances.agents).toHaveLength(5);
     const identity = (await (await call(`/api/identities/${ann.identity}`)).json()) as {
       tiers: Record<string, { tier: string }>;
     };

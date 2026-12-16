@@ -138,7 +138,7 @@ export const workplaceXRay = defineXRay({
     'server odmítne hlasování bez termínu odpovědi, s nižším stupněm než „bydlí v obci“ a druhou otázku týdne ve stejné době',
   ],
   simulated: [
-    'je to jen jednoduchá obrazovka dema, ne skutečné pracoviště úředníka (to patří balíku o úřadu)',
+    'je to jen jednoduchá obrazovka dema, ne skutečné pracoviště úředníka (to je v Úřadu, kde hlasování zatím není)',
     'regionální hlasování by vyhlašovali členové obcí společně, v demu ho vyhlásí jedna instituce s oprávněním pro víc obcí',
     'zkrácené lhůty „na ukázku“ (pár vteřin) jsou jen pro předvedení',
   ],

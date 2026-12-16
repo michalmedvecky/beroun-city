@@ -63,18 +63,19 @@ export function AlertBanner() {
   return (
     <section className={styles.banner} aria-label="Krizová upozornění" data-testid="alert-banner">
       {top.map((alert) => (
-        <Link
-          key={alert.hash}
-          to="/app/upozorneni"
-          className={`${styles.item} ${styles[alert.level]}`}
-          role={alert.level === 'info' ? 'status' : 'alert'}
-          data-level={alert.level}
-        >
-          <strong>
-            {LEVEL_LABELS[alert.level]}: {alert.title}
-          </strong>
-          <span className={styles.text}>{alert.text}</span>
-        </Link>
+        // The live region wraps the link: a role on the link itself would hide that it is a link.
+        <div key={alert.hash} role={alert.level === 'info' ? 'status' : 'alert'}>
+          <Link
+            to="/app/upozorneni"
+            className={`${styles.item} ${styles[alert.level]}`}
+            data-level={alert.level}
+          >
+            <strong>
+              {LEVEL_LABELS[alert.level]}: {alert.title}
+            </strong>
+            <span className={styles.text}>{alert.text}</span>
+          </Link>
+        </div>
       ))}
       {alerts.length > top.length ? (
         <Link to="/app/upozorneni" className={styles.more}>
@@ -89,8 +90,10 @@ export function AlertBanner() {
  * For the display (package 14 mounts it): the most serious alert over the whole
  * screen. Information is not shown this way, only warning and danger.
  */
-export function AlertTakeover() {
-  const alert = useActiveAlerts().find((a) => a.level !== 'info');
+export function AlertTakeover({ minLevel = 'warning' }: { minLevel?: 'warning' | 'danger' } = {}) {
+  const alert = useActiveAlerts().find((a) =>
+    minLevel === 'danger' ? a.level === 'danger' : a.level !== 'info',
+  );
   if (!alert) return null;
   return (
     <div

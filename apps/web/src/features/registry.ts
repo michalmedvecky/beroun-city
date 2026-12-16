@@ -15,6 +15,7 @@ import { calendarXRay } from './calendar/xray';
 import { badgesXRay } from './badges/xray';
 import { assistantXRay } from './assistant/xray';
 import { moderatorXRay } from './moderator/xray';
+import { federationXRay, trustXRay, xrayOverviewXRay } from './presentation/xray';
 
 /**
  * The feature registry: the only place that lists features.
@@ -39,6 +40,7 @@ export const FEATURES: readonly FeatureDefinition[] = [
     icon: '💬',
     path: 'zpravy',
     audience: 'everyone',
+    nav: true,
     screen: lazy(() => import('./messages/MessagesScreen')),
     xray: messagesXRay,
   },
@@ -57,7 +59,6 @@ export const FEATURES: readonly FeatureDefinition[] = [
     icon: '🧪',
     path: 'ukazka',
     audience: 'everyone',
-    nav: true,
     screen: lazy(() => import('./example/ExampleScreen')),
     xray: exampleXRay,
   },
@@ -158,6 +159,7 @@ export const FEATURES: readonly FeatureDefinition[] = [
     icon: '🤝',
     path: 'sousede',
     audience: 'everyone',
+    nav: true,
     screen: lazy(() => import('./market/MarketScreen')),
     xray: marketXRay,
   },
@@ -179,6 +181,33 @@ export const FEATURES: readonly FeatureDefinition[] = [
     audience: 'everyone',
     screen: lazy(() => import('./moderator/ModerationScreen')),
     xray: moderatorXRay,
+  },
+  {
+    id: 'federation',
+    title: 'Dvě města',
+    icon: '🏘️',
+    path: 'federace',
+    audience: 'everyone',
+    screen: lazy(() => import('./presentation/FederationScreen')),
+    xray: federationXRay,
+  },
+  {
+    id: 'trust',
+    title: 'Kdo to drží',
+    icon: '🔑',
+    path: 'kdo-to-drzi',
+    audience: 'everyone',
+    screen: lazy(() => import('./presentation/TrustScreen')),
+    xray: trustXRay,
+  },
+  {
+    id: 'xray-overview',
+    title: 'Jak to funguje',
+    icon: '🩻',
+    path: 'rentgen',
+    audience: 'everyone',
+    screen: lazy(() => import('./presentation/XRayOverviewScreen')),
+    xray: xrayOverviewXRay,
   },
 ];
 

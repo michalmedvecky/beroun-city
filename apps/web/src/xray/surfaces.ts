@@ -46,7 +46,7 @@ export const appSurfaceXRay = defineXRay({
   simulated: [
     'role v přepínači jsou skutečné identity s vlastními klíči, ale stupeň a členství si berou na požádání bez jakéhokoli ověření (viz rentgen funkce Já a ověření)',
     'ověření bankou, státem a úřadem je naoko, stupeň si vybíráš sám',
-    'instance Králův Dvůr je zatím jen přepínač bez vlastních dat (dodá balík 02)',
+    'Králův Dvůr je druhá instance na stejném serveru dema; v ostrém provozu by běžela samostatně u jiného provozovatele',
   ],
 });
 
@@ -76,7 +76,7 @@ export const guideSurfaceXRay = defineXRay({
     'otevírací doby a ceny tu nejsou, jen odkaz na provozovatele; obsazenost a aktuální stav míst průvodce nezná',
     'délka výletu je odhad ze vzdušné čáry, doba je odhad autora; čárkovaná čára na mapě není trasa',
     'u míst bez ověřené polohy z Commons je poloha přibližná a je to u nich napsané',
-    'tlačítko Zeptej se Medvěda je jen vstup, odpovědi dodá balík 12',
+    'Zeptej se Medvěda otevře asistenta v aplikaci; bez klíče OpenAI odpovídá jen připravenými odpověďmi',
     'němčina je připravená jen v přepínači, texty zatím nejsou',
     'odkaz ke sdílení otevře jen toho, kdo zná přístupový kód dema',
   ],
@@ -85,12 +85,26 @@ export const guideSurfaceXRay = defineXRay({
 export const displaySurfaceXRay = defineXRay({
   id: 'surface.display',
   title: 'Displej',
-  owner: '01-zaklad',
-  summary: 'Plocha na plátno a do výkladu. Živé dění z místnosti přinese balík 14.',
-  records: 'Zatím se nic nečte. Později jen veřejné záznamy z živých změn.',
-  signer: 'Nikdo. Displej záznamy jen čte.',
-  storage: 'Displej nic neukládá, čte z veřejného proudu změn instance.',
-  audience: 'Kdokoli, kdo stojí před plátnem nebo výkladem.',
-  real: shellReal,
-  simulated: ['obsah plochy: zatím jen kostra bez dat'],
+  owner: '14-displej-a-prezentace',
+  summary:
+    'Plocha na plátno a do výkladu. Ve výkladu se sama střídá (dnešní akce, odjezdy, otázka týdne, upozornění), při prezentaci ukazuje QR kód do dema a živé dění z místnosti. Scény přepíná přednášející, krizové upozornění přebije všechno.',
+  records:
+    'Displej nic nevytváří. Čte veřejné záznamy (akce, závady, upozornění, hlasování) a seznam událostí ze serveru (/api/presentation/display/events), který server skládá jen z veřejných částí záznamů: přezdívka, název, místo. Ze soukromé zprávy pozná jen to, že vznikla. Hlas ukazuje jen jako počet vydaných lístků.',
+  signer:
+    'Nikdo. Displej záznamy jen čte. Události podepsali jejich autoři v telefonech, upozornění město.',
+  storage:
+    'V ostrém provozu by displej četl veřejný proud změn instance, stejně jako kterýkoli jiný klient. Nic si neukládá.',
+  audience:
+    'Kdokoli před plátnem nebo výkladem. Proto jen veřejné věci: přezdívky ano, obsah soukromých zpráv, jména adresátů a neveřejné záznamy nikdy.',
+  real: [
+    'živé události z telefonů v místnosti, do dvou vteřin (displej se ptá serveru každou vteřinu a kousek)',
+    'soukromá zpráva se na displej dostane jen jako „někdo poslal zprávu“: obsah ani jména server do seznamu událostí vůbec nedá',
+    'počet telefonů uvnitř: zařízení s otevřeným demem za poslední dvě minuty (náhodné číslo prohlížeče, ne identita)',
+    'QR kód vede do dema; s přístupovým kódem jen tehdy, když je displej otevřený v prohlížeči přednášejícího',
+    'mapa závad a krizové upozornění přes celou plochu z veřejných záznamů',
+  ],
+  simulated: [
+    'v demu se displej na události ptá serveru každou vteřinu, v ostrém provozu by poslouchal veřejný proud změn',
+    'kamera výlohy, dotyková obrazovka a vzdálená správa displejů tu nejsou',
+  ],
 });

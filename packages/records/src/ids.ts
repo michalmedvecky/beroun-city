@@ -33,7 +33,7 @@ export function isTier(value: unknown): value is Tier {
 }
 
 /** Agents with their own keys. Each may write only its own record types. */
-export const AGENT_ROLES = ['moderator', 'connector', 'assistant', 'issuer'] as const;
+export const AGENT_ROLES = ['moderator', 'connector', 'assistant', 'issuer', 'operator'] as const;
 export type AgentRole = (typeof AGENT_ROLES)[number];
 
 export const AGENT_LABELS: Record<AgentRole, string> = {
@@ -41,6 +41,7 @@ export const AGENT_LABELS: Record<AgentRole, string> = {
   connector: 'konektor',
   assistant: 'Medvěd (asistent)',
   issuer: 'vydavatel hlasovacích lístků',
+  operator: 'provozovatel',
 };
 
 /** Member roles in an institution (docs/02-identita.md). `removed` ends membership. */

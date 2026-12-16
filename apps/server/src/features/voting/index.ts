@@ -11,6 +11,7 @@ import { installHooks } from './hooks.js';
 import { loadPoll, resultsGate, voteCountOf } from './model.js';
 import { votingRoutes } from './routes.js';
 import { VOTING_SCHEMA } from './store.js';
+import { registerVotingConfig } from '../presentation/tunables.js';
 
 export { readVotingConfig, DEFAULT_VOTING_CONFIG, type VotingConfig } from './config.js';
 export { resultsGate, computeResults, debtState } from './model.js';
@@ -44,6 +45,8 @@ export function votingFeatureRoutes(
   config: VotingConfig = readVotingConfig(),
 ): Hono {
   ctx.records.db.db.exec(VOTING_SCHEMA);
+  // The presenter may lower thresholds and speed up time while the demo runs (package 14).
+  registerVotingConfig(config);
   installHooks(ctx);
   installVoteReadFilter(ctx, config);
   return votingRoutes(ctx, config);

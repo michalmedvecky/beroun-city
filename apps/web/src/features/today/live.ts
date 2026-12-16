@@ -12,6 +12,8 @@ import { recordsClient } from '../../records/client';
 
 type Listener = (item: RecordItem) => void;
 
+const RETRACTION = 'city.beroun.record.retraction';
+
 interface Shared {
   listeners: Set<Listener>;
   stop: (() => void) | null;
@@ -78,6 +80,15 @@ export function useSharedRecords(
       .catch((e: unknown) => active && update([], e instanceof Error ? e.message : String(e)));
     const stop = listenShared(instance, false, (item) => {
       if (item.record.$type === type) update([item]);
+      // A retracted record disappears at once (e.g. an alert called off, package 14).
+      if (item.record.$type === RETRACTION) {
+        const subject = (item.record.body as { subject?: string }).subject;
+        setState((current) =>
+          current.scope === scope && current.items.some((i) => i.hash === subject)
+            ? { ...current, items: current.items.filter((i) => i.hash !== subject) }
+            : current,
+        );
+      }
     });
     return () => {
       active = false;

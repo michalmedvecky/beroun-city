@@ -25,7 +25,7 @@ export const clubsXRay = defineXRay({
   ],
   simulated: [
     'platba za kroužek je naoko: tlačítko jen zapíše, že rodič „zaplatil“, žádné peníze nejdou',
-    'údaje o dětech nejsou šifrované: server je vidí (a smí je číst jen kvůli vynucení viditelnosti). Šifrování mezi zařízeními přijde s balíkem Zprávy',
+    'údaje o dětech nejsou šifrované: server je vidí (a smí je číst jen kvůli vynucení viditelnosti). Šifrování mezi zařízeními v demu není nikde, ani u zpráv',
   ],
 });
 
@@ -64,7 +64,7 @@ export const clubPageXRay = defineXRay({
   ],
   simulated: [
     'platba je naoko: tlačítko „Zaplatit (naoko)“ nic neplatí a spolek nic nedostane',
-    'příspěvky spolku tu jsou jen jednoduchý seznam; plný feed s moderací přináší balík Dění',
+    'příspěvky spolku tu jsou jen jednoduchý seznam; plný feed se štítky moderátora je v Dění',
     'údaje o dětech nejsou šifrované, server je vidí',
   ],
 });

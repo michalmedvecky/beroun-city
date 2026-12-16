@@ -202,7 +202,7 @@ export const delegation = defineRecordType({
   type: 'city.beroun.trust.delegation',
   title: 'pověření',
   description:
-    'Instance pověřuje agenta (moderátor, konektor, asistent, vydavatel lístků) jeho klíčem na omezenou dobu. Server vydá pověření při startu pro každý klíč agenta.',
+    'Instance pověřuje agenta (moderátor, konektor, asistent, vydavatel lístků) nebo provozovatele jeho klíčem na omezenou dobu. Server vydá pověření při startu pro každý klíč agenta. Bez platného pověření provozovatele instance nepřijímá zápisy (balík 14); odvolání je smazání pověření autorem (retraction).',
   usedBy: ['12', '14'],
   body: s.object({
     agent: did(),

@@ -287,7 +287,7 @@ Příklad těla:
 
 ## pověření · `city.beroun.trust.delegation`
 
-Instance pověřuje agenta (moderátor, konektor, asistent, vydavatel lístků) jeho klíčem na omezenou dobu. Server vydá pověření při startu pro každý klíč agenta.
+Instance pověřuje agenta (moderátor, konektor, asistent, vydavatel lístků) nebo provozovatele jeho klíčem na omezenou dobu. Server vydá pověření při startu pro každý klíč agenta. Bez platného pověření provozovatele instance nepřijímá zápisy (balík 14); odvolání je smazání pověření autorem (retraction).
 
 - **Klíč v kódu:** `RecordTypes.delegation`
 - **Kdo smí psát:** instance klíčem města
@@ -299,7 +299,7 @@ Instance pověřuje agenta (moderátor, konektor, asistent, vydavatel lístků) 
 | Pole | Typ | Povinné | Poznámka |
 |---|---|---|---|
 | `agent` | text (did) | ano |  |
-| `role` | `moderator` \| `connector` \| `assistant` \| `issuer` | ano |  |
+| `role` | `moderator` \| `connector` \| `assistant` \| `issuer` \| `operator` | ano |  |
 | `key` | text (did) | ano |  |
 | `validUntil` | text (datetime) | ano |  |
 
