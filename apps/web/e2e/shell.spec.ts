@@ -93,7 +93,7 @@ test.describe('kostra', () => {
     await expect(panel.getByText('Ahoj, Berouně!', { exact: true })).toBeVisible();
 
     await panel.getByText('Surová data', { exact: true }).click();
-    await expect(panel.getByTestId('xray-raw')).toContainText('"type": "demo.example"');
+    await expect(panel.getByTestId('xray-raw')).toContainText('"$type": "city.beroun.demo.note"');
 
     await page.keyboard.press('Escape');
     await expect(panel).toBeHidden();

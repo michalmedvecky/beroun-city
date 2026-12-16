@@ -1,3 +1,5 @@
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { defineConfig } from '@playwright/test';
 
 const port = Number(process.env.E2E_PORT ?? 4310);
@@ -29,6 +31,12 @@ export default defineConfig({
     command: 'node ../server/dist/main.js',
     url: `http://localhost:${port}/api/health`,
     reuseExistingServer: !process.env.CI,
-    env: { DEMO_ACCESS_CODE: E2E_ACCESS_CODE, PORT: String(port) },
+    env: {
+      DEMO_ACCESS_CODE: E2E_ACCESS_CODE,
+      PORT: String(port),
+      // A fresh database in memory for every run; files and dev keys in a temp folder.
+      DATABASE_FILE: ':memory:',
+      DATA_DIR: join(tmpdir(), `beroun-e2e-${port}`),
+    },
   },
 });

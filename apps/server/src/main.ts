@@ -1,12 +1,21 @@
 import { serve } from '@hono/node-server';
 import { createApp } from './app.js';
 import { loadDotEnv, readConfig } from './config.js';
+import { openRecordService, startRecordJobs } from './records/index.js';
 
 loadDotEnv();
 const config = readConfig();
-const app = createApp(config);
+const records = await openRecordService(config.records);
+const stopJobs = startRecordJobs(records);
+const app = createApp(config, { records });
 
-serve({ fetch: app.fetch, port: config.port }, (info) => {
+if (records.keys.generated.length) {
+  console.log(
+    `Klíče ${records.keys.generated.join(', ')} nejsou v prostředí, používám vygenerované v ${config.records.dataDir}/keys.json. Pro nasazení je nastav v proměnných prostředí.`,
+  );
+}
+
+const server = serve({ fetch: app.fetch, port: config.port }, (info) => {
   console.log(`Server běží na http://localhost:${info.port}`);
   if (!config.webDistDir) {
     console.log(
@@ -14,3 +23,15 @@ serve({ fetch: app.fetch, port: config.port }, (info) => {
     );
   }
 });
+
+function shutdown() {
+  stopJobs();
+  server.close();
+  // Open SSE connections would keep the process alive.
+  setTimeout(() => {
+    records.close();
+    process.exit(0);
+  }, 500).unref();
+}
+process.on('SIGINT', shutdown);
+process.on('SIGTERM', shutdown);

@@ -1,36 +1,33 @@
-import { BottomSheet, Button, Card, Field, Switch, Tag, useToast, useXRayReport } from '@beroun/ui';
+import { RecordTypes } from '@beroun/records';
+import { BottomSheet, Button, Card, Field, Switch, Tag, useToast } from '@beroun/ui';
 import { useState } from 'react';
-import { useDemoState } from '../../demo/DemoState';
-import { instanceById } from '../../demo/instances';
-import { roleById } from '../../demo/roles';
+import { useLiveRecords, useRecords } from '../../records/useRecords';
 import styles from './ExampleScreen.module.css';
 
-/** Example feature: shows the base components and hands an object to the x-ray. */
+/**
+ * Example feature: shows the base components and the whole path of a record.
+ * A model for other packages: `useRecords().create` signs and sends,
+ * `useLiveRecords` reads and follows live changes.
+ */
 export default function ExampleScreen() {
-  const { instance, roleId } = useDemoState();
   const toast = useToast();
-  const reportToXRay = useXRayReport();
+  const { create, instance } = useRecords();
+  const notes = useLiveRecords({ type: RecordTypes.note.type, instance, limit: 10 });
   const [text, setText] = useState('Ahoj, Berouně!');
   const [loud, setLoud] = useState(false);
+  const [busy, setBusy] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
 
-  function createExample() {
-    const now = new Date();
-    reportToXRay({
-      action: 'created',
-      type: 'demo.example',
-      record: {
-        type: 'demo.example',
-        instance: instanceById(instance).name,
-        author: roleById(roleId).label,
-        createdAt: now.toISOString(),
-        expiresAt: new Date(now.getTime() + 24 * 60 * 60 * 1000).toISOString(),
-        visibility: 'public',
-        body: { text: loud ? text.toUpperCase() : text },
-        signature: null,
-      },
-    });
-    toast.show('Ukázkový záznam je hotový. Otevři rentgen.');
+  async function createExample() {
+    setBusy(true);
+    try {
+      await create('note', { text: loud ? text.toUpperCase() : text });
+      toast.show('Záznam je podepsaný a odeslaný. Otevři rentgen.');
+    } catch (error) {
+      toast.show(error instanceof Error ? error.message : 'Odeslání se nepovedlo.');
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -45,12 +42,30 @@ export default function ExampleScreen() {
           label="Text ukázky"
           value={text}
           onChange={(event) => setText(event.target.value)}
-          hint="Nikam se neodešle."
+          hint="Podepíše se klíčem tohoto zařízení a uvidí ho všichni v demu. Zmizí za den."
         />
         <Switch label="Velkými písmeny" checked={loud} onChange={setLoud} />
-        <Button variant="accent" block onClick={createExample}>
+        <Button variant="accent" block onClick={createExample} disabled={busy || !text.trim()}>
           Vytvořit ukázkový záznam
         </Button>
+      </Card>
+
+      <Card title="Živě z dema">
+        {notes.error ? <p className={styles.lead}>{notes.error}</p> : null}
+        {notes.items.length === 0 ? (
+          <p className={styles.lead}>Zatím tu nic není. Vytvoř první záznam.</p>
+        ) : (
+          <ul className={styles.list} data-testid="live-notes" aria-live="polite">
+            {notes.items.map((item) => (
+              <li key={item.hash}>
+                <span>{(item.record.body as { text: string }).text}</span>{' '}
+                <span className={styles.meta}>
+                  {item.instanceName} · {new Date(item.receivedAt).toLocaleTimeString('cs-CZ')}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
       </Card>
 
       <Card title="Štítky">

@@ -71,7 +71,8 @@ Sestavení a spuštění jako v provozu: `pnpm build` a `pnpm start` (server obs
 1. Kód funkce patří do `apps/web/src/features/<nazev>/`, serverová část do `apps/server/src/features/<nazev>/`.
 2. Vedle kódu popis rentgenu přes `defineXRay` z `@beroun/ui`: co vzniká nebo se čte, kdo podepisuje, kde by to leželo, kdo to uvidí, co je skutečné a co naoko. Neúplný popis aplikace odmítne.
 3. Jeden záznam v [apps/web/src/features/registry.ts](apps/web/src/features/registry.ts): název, ikona, cesta, komu je dostupná, obrazovka a popis rentgenu. Funkce se tím objeví na rozcestí aplikace, a když má `nav: true`, i ve spodní liště.
-4. Poslední vytvořený nebo přečtený záznam předáš rentgenu přes `useXRayReport()`.
+4. Záznamy vytváříš a čteš přes `useRecords()` a `useLiveRecords()` z `apps/web/src/records/useRecords.ts`. Vytvořený záznam dostane rentgen sám, přečtený mu předáš přes `useXRayReport()`.
+5. Serverová část je jeden záznam v [apps/server/src/features/registry.ts](apps/server/src/features/registry.ts) a dostane službu záznamů. Jak záznamy vypadají a jak je server přijímá, je v [packages/records/README.md](packages/records/README.md), všechny typy v [packages/records/TYPES.md](packages/records/TYPES.md).
 
 Všechny popisy rentgenu vrátí `listXRayDescriptions()` z `@beroun/ui`.
 

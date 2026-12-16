@@ -3,22 +3,27 @@ import { defineXRay } from '@beroun/ui';
 export const exampleXRay = defineXRay({
   id: 'feature.example',
   title: 'Ukázka',
-  owner: '01-zaklad',
+  owner: '02-zaznamy-a-server',
   summary:
-    'Ukázková funkce základu. Předvádí sdílené komponenty v obou vzhledech a to, jak funkce předá rentgenu poslední záznam.',
+    'Ukázková funkce. Předvádí sdílené komponenty v obou vzhledech a celou cestu záznamu: podpis v telefonu, ověření na serveru a živé změny u ostatních.',
   records:
-    'Tlačítko „Vytvořit ukázkový záznam“ sestaví objekt ve tvaru podobném záznamu. Není to skutečný záznam podle schématu, ta přinese balík 02.',
-  signer: 'Nikdo. Ukázkový objekt se nepodepisuje, podpis klíčem zařízení přinese balík 02.',
+    'Tlačítko „Vytvořit ukázkový záznam“ vytvoří skutečný záznam typu city.beroun.demo.note (ukázkový záznam) podle schématu z packages/records. Seznam „Živě z dema“ čte stejné záznamy ze serveru a nové dostává hned přes Server-Sent Events.',
+  signer:
+    'Klíč tohoto zařízení (Ed25519 ve WebCrypto, nejde z prohlížeče vytáhnout). Při prvním použití vznikne klíč a k němu anonymní identita. Server podpis ověří a záznam se změněným obsahem odmítne.',
   storage:
-    'Nikam se neukládá, žije jen v paměti této stránky. Skutečné záznamy by ležely v úložišti instance.',
-  audience: 'Jen ty, na této obrazovce.',
+    'V ostrém provozu ve schránce v úložištích platformy, jeho otisk v podepsaném seznamu instance. V demu v databázi SQLite na serveru dema a otisk v minutovém seznamu. Za den záznam zmizí ze čtení, po další lhůtě se smaže a zůstane jen otisk.',
+  audience: 'Všichni, kdo jsou v demu ve stejné instanci. Záznam je veřejný.',
   real: [
-    'registr funkcí: tahle funkce je v navigaci díky jednomu záznamu v registru',
-    'předání posledního objektu rentgenu a jeho zobrazení čitelně i jako surová data',
-    'oba vzhledy na všech základních komponentách',
+    'podpis klíčem zařízení v prohlížeči a ověření podpisu na serveru',
+    'kontrola schématu stejnou definicí v prohlížeči i na serveru',
+    'živé změny: druhý telefon záznam uvidí do pár vteřin',
+    'minutový podepsaný seznam otisků a expirace se smazáním',
+    'registr funkcí a oba vzhledy na všech základních komponentách',
   ],
   simulated: [
-    'ukázkový objekt není podepsaný ani odeslaný na server',
-    'autor a instance v objektu jsou jen popisky z přepínačů',
+    'identita je jen anonymní identita tohoto prohlížeče; role z přepínače záznam nepodepisují (to přinese balík 03)',
+    'klíč instance, který podepisuje seznam, je jeden klíč v proměnné prostředí, ne klíč rozdělený mezi držitele',
+    'záznam leží v jedné databázi, ne ve dvou ze tří úložišť; seznam nikdo nezávislý nespolupodepisuje (svědci naoko)',
+    'identifikátor identity did:demo:… není zapsaný v žádném skutečném adresáři',
   ],
 });

@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ACCESS_COOKIE, accessToken } from './access.js';
 import { createApp } from './app.js';
+import { memoryRecordsConfig } from './config.js';
 
 const accessCode = 'test-code-123';
 
@@ -15,7 +16,12 @@ function makeDist(): string {
   return dir;
 }
 
-const app = createApp({ accessCode, port: 0, webDistDir: makeDist() });
+const app = createApp({
+  accessCode,
+  port: 0,
+  webDistDir: makeDist(),
+  records: memoryRecordsConfig(),
+});
 const cookie = `${ACCESS_COOKIE}=${accessToken(accessCode)}`;
 
 describe('server', () => {

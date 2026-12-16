@@ -4,9 +4,19 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./client": "./src/client/index.ts"
   },
   "scripts": {
-    "typecheck": "tsc -p tsconfig.json"
-  }
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "overview": "tsx scripts/overview.ts"
+  },
+  "devDependencies": {
+    "@atproto/lexicon": "0.7.24",
+    "@types/node": "26.6.12",
+    "tsx": "4.23.16",
+    "vitest": "5.1.2"
+  },
+  "description": "Schémata záznamů, podpis a ověření, klient API"
 }

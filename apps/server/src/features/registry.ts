@@ -1,0 +1,28 @@
+import type { Hono } from 'hono';
+import type { ServerConfig } from '../config.js';
+import type { RecordService } from '../records/index.js';
+
+/** What a server feature gets: the record service and the configuration. */
+export interface ServerContext {
+  config: ServerConfig;
+  records: RecordService;
+}
+
+/**
+ * A server feature of a work package. Its routes are mounted at `/api/<path>`
+ * behind the access code. Register checks of record types with
+ * `ctx.records.addIngestHook(type, hook)` inside `routes`.
+ */
+export interface ServerFeature {
+  /** Stable id, English, e.g. `posts`. Code lives in `features/<id>/`. */
+  id: string;
+  /** Path under /api, e.g. `posts` gives /api/posts/... Must not be `records` or `files`. */
+  path: string;
+  routes: (ctx: ServerContext) => Hono;
+}
+
+/**
+ * The server feature registry: one entry per feature package.
+ * Example: `{ id: 'votes', path: 'votes', routes: votesRoutes }`.
+ */
+export const SERVER_FEATURES: readonly ServerFeature[] = [];
