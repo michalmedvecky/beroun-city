@@ -84,6 +84,8 @@ export interface IngestContext {
   definition: RecordTypeDefinition;
   service: RecordService;
   now: number;
+  /** Written by server code or a tool (seed, reset), not sent by a client. */
+  internal: boolean;
 }
 
 /** Extra check of a feature package. Throw `RecordError` to refuse the record. */
@@ -246,7 +248,14 @@ export class RecordService {
     }
     const files = this.checkMedia(media);
     for (const hook of this.hooks.get(record.$type) ?? []) {
-      await hook({ record, hash, definition, service: this, now });
+      await hook({
+        record,
+        hash,
+        definition,
+        service: this,
+        now,
+        internal: options.internal === true,
+      });
     }
 
     const row = this.store(record, definition, hash, now, files, genesis);

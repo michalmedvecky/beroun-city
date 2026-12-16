@@ -4,6 +4,7 @@
 import type { RecordTypeDefinition } from './define.js';
 import * as content from './types/content.js';
 import * as identity from './types/identity.js';
+import * as market from './types/market.js';
 import * as services from './types/services.js';
 
 /** Every record type, keyed by short name. `RecordTypes.post.type === 'city.beroun.feed.post'`. */
@@ -59,6 +60,8 @@ export const RecordTypes = {
   imported: content.imported,
 
   note: content.note,
+  usage: market.usage,
+  marketReport: market.marketReport,
 } as const;
 
 export type RecordTypeKey = keyof typeof RecordTypes;

@@ -108,3 +108,8 @@ Dokumentace je česky, názvy v kódu anglicky. Tato tabulka drží jeden pojem 
 | revokace | revocation | záznam „klíč neplatí od okamžiku T“, v aplikaci zamknutí klíče |
 | obnova | recovery | připojení nového klíče k identitě po ztrátě mobilu |
 | zánik anonymní identity | anonymous expiry | zamčení klíčů anonymní identity, kterou nikdo dlouho nepoužil |
+| virtuální nabíječka | virtual charger | obrazovka, která v demu hraje sdílenou nabíječku: ověří povolenku a „pustí proud“ |
+| průběh nabíjení | usage | záznam o začátku, konci (spotřeba, částka) a zaplacení nabíjení |
+| QR platba | QR payment | český kód pro platbu (SPD) na účet majitele, platforma na peníze nesahá |
+| odběr | subscription | „dej vědět, když někdo poblíž nabídne…“, vyhodnocuje telefon |
+| hrubá poloha | coarse area | veřejný čtverec asi 300 × 300 m u nabídky |
