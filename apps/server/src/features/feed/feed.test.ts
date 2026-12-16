@@ -5,6 +5,8 @@ import { memoryRecordsConfig } from '../../config.js';
 import { grantTier, testInstitution, testPerson, testService } from '../../records/testing.js';
 import { feedRoutes, type FeedContextResponse } from './index.js';
 import { matchRule } from './moderation-stub.js';
+import { moderatorRoutes } from '../moderator/index.js';
+import { wordListClassifier } from '../moderator/classify.js';
 
 async function setup() {
   const { service } = await testService();
@@ -12,7 +14,10 @@ async function setup() {
     config: { accessCode: 'x', port: 0, webDistDir: null, records: memoryRecordsConfig() },
     records: service,
   };
-  const app = new Hono().route('/api/feed', feedRoutes(ctx));
+  const app = new Hono()
+    .route('/api/feed', feedRoutes(ctx))
+    // Labels come from the moderator of package 12; without a key it uses this word list.
+    .route('/api/moderator', moderatorRoutes(ctx, { classifier: wordListClassifier() }));
   return { service, app };
 }
 
@@ -33,10 +38,14 @@ describe('zástupka moderátora', () => {
     const story = await service.ingest(await person.sign('story', { text: 'idiot' }));
     await new Promise((resolve) => setTimeout(resolve, 50));
     const labels = service.query({ types: [RecordTypes.label.type] }, null).items;
-    const subjects = labels.map((l) => (l.record.body as BodyOf<'label'>).subject);
-    expect(subjects).toContain(bad.item.hash);
-    expect(subjects).toContain(story.item.hash);
-    expect(subjects).not.toContain(good.item.hash);
+    const valueOf = (hash: string) =>
+      labels.find((l) => (l.record.body as BodyOf<'label'>).subject === hash)?.record.body as
+        | BodyOf<'label'>
+        | undefined;
+    expect(valueOf(bad.item.hash)?.value).toBe('insult');
+    expect(valueOf(story.item.hash)?.value).toBe('insult');
+    // A clean post gets "ok" (the reader's app shows nothing for it).
+    expect(valueOf(good.item.hash)?.value).toBe('ok');
     const label = labels.find((l) => (l.record.body as BodyOf<'label'>).subject === bad.item.hash);
     expect(label?.record.author).toBe('did:demo:agent:moderator');
     expect((label?.record.body as BodyOf<'label'>).reason).toBeTruthy();

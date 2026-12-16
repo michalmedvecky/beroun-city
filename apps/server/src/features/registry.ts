@@ -12,6 +12,9 @@ import { feedRoutes } from './feed/index.js';
 import { marketRoutes } from './market/index.js';
 import { messagesRoutes } from './messages/index.js';
 import { officeRoutes } from './office/index.js';
+import { assistantRoutes } from './assistant/index.js';
+import { mcpRoutes } from './assistant/mcp.js';
+import { moderatorRoutes } from './moderator/index.js';
 
 /** What a server feature gets: the record service and the configuration. */
 export interface ServerContext {
@@ -48,4 +51,7 @@ export const SERVER_FEATURES: readonly ServerFeature[] = [
   { id: 'today', path: 'today', routes: (ctx) => todayRoutes(ctx) },
   { id: 'feed', path: 'feed', routes: (ctx) => feedRoutes(ctx) },
   { id: 'market', path: 'market', routes: (ctx) => marketRoutes(ctx) },
+  { id: 'assistant', path: 'assistant', routes: (ctx) => assistantRoutes(ctx) },
+  { id: 'moderator', path: 'moderator', routes: (ctx) => moderatorRoutes(ctx) },
+  { id: 'mcp', path: 'mcp', routes: (ctx) => mcpRoutes(ctx) },
 ];

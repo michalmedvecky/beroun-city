@@ -15,7 +15,6 @@ import { Hono } from 'hono';
 import type { ServerContext } from '../registry.js';
 import { effectiveFriends, friendsOf } from '../identity/index.js';
 import { institutionsOf } from '../identity/state.js';
-import { installModerationStub } from './moderation-stub.js';
 
 export { matchRule } from './moderation-stub.js';
 
@@ -28,7 +27,8 @@ export interface FeedContextResponse {
 
 export function feedRoutes(ctx: ServerContext): Hono {
   const records = ctx.records;
-  if (process.env.FEED_MODERATION_STUB !== 'false') installModerationStub(records);
+  // Labels come from the moderator agent (package 12, features/moderator). Its word
+  // list fallback is this stand-in's `matchRule`; FEED_MODERATION_STUB=false turns it off.
 
   const api = new Hono();
   api.get('/context', (c) => {

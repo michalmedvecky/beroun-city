@@ -7,7 +7,7 @@
  * the check "only participants write into a conversation" and the setting of
  * how long messages live (so the demo can show the deletion quickly).
  */
-import { RecordError, RecordTypes, type BodyOf } from '@beroun/records';
+import { agentDid, RecordError, RecordTypes, type BodyOf } from '@beroun/records';
 import type { Hono } from 'hono';
 import type { RecordRow } from '../../records/db.js';
 import type { RecordService } from '../../records/index.js';
@@ -49,6 +49,22 @@ export function conversationRoot(records: RecordService, conversation: string): 
   );
 }
 
+/**
+ * Was Medvěd (agent `assistant`) invited into the conversation? Read with his
+ * own reader rights: only messages that name him in `audience` count (package 12).
+ */
+export function assistantInvited(records: RecordService, conversation: string): boolean {
+  const viewer = { identity: agentDid('assistant'), institutions: [] };
+  const { items } = records.query(
+    { types: [RecordTypes.messageEnvelope.type], subject: conversation, limit: 200 },
+    viewer,
+  );
+  return items.some((item) => {
+    const body = item.record.body as BodyOf<'messageEnvelope'>;
+    return body.encoding === 'plain' && /"kind":"medved-invited"/.test(body.payload);
+  });
+}
+
 export function installMessageHooks(records: RecordService): void {
   records.addIngestHook(RecordTypes.messageEnvelope.type, ({ record }) => {
     const body = record.body as BodyOf<'messageEnvelope'>;
@@ -59,6 +75,12 @@ export function installMessageHooks(records: RecordService): void {
         [],
         403,
       );
+    }
+    if (record.author === agentDid('assistant')) {
+      if (!assistantInvited(records, body.conversation)) {
+        throw new RecordError('forbidden', 'Medvěd smí psát jen do konverzace, kam ho někdo pozval.');
+      }
+      return;
     }
     const root = conversationRoot(records, body.conversation);
     if (body.conversation.startsWith('case:') && !root) {
