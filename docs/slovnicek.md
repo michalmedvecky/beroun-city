@@ -97,3 +97,7 @@ Dokumentace je česky, názvy v kódu anglicky. Tato tabulka drží jeden pojem 
 | podpis návrhu | proposal signature | veřejná podpora návrhu občanů |
 | závazek | commitment | „co s tím uděláme“ k hlasování nebo návrhu |
 | ukázkový záznam | note | záznam ukázkové funkce, vzor pro ostatní balíky |
+| smyšlený obyvatel | fictional resident | člověk z dema, který neexistuje; jeho jméno je zjevně vymyšlené a nese značku „(smyšlená postava)“ |
+| výchozí stav | seed state | demo po `pnpm seed` nebo `pnpm reset`: smyšlený svět, zástupky a převzatý obsah |
+| zástupka převzatého obsahu | import placeholder | smyšlená položka na místě obsahu webu města, který se ještě nepřevzal; je výslovně označená |
+| import | import | jednorázové převzetí obsahu webu města a otevřených dat do `data/` |

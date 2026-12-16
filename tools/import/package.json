@@ -3,12 +3,26 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
   "scripts": {
-    "import": "tsx src/import.ts",
-    "typecheck": "tsc -p tsconfig.json"
+    "import:data": "tsx src/cli.ts",
+    "check-data": "tsx src/check-data.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@beroun/records": "workspace:*",
+    "@beroun/server": "workspace:*",
+    "cheerio": "1.2.0",
+    "fast-xml-parser": "5.12.1",
+    "fflate": "0.8.4",
+    "playwright-core": "1.66.0"
   },
   "devDependencies": {
     "@types/node": "26.6.12",
-    "tsx": "4.23.16"
+    "tsx": "4.23.16",
+    "vitest": "5.1.2"
   }
 }

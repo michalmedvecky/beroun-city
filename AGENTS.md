@@ -67,8 +67,10 @@ Spouštěj z kořene repozitáře. Potřebuješ Node 22.12 nebo novější a pnp
 | `pnpm lint` | ESLint a kontrola formátu (Prettier) |
 | `pnpm format` | přeformátuje kód Prettierem |
 | `pnpm typecheck` | kontrola typů (TypeScript) ve všech balících |
-| `pnpm seed` | naplní demo výchozím stavem (zatím zástupka, dodá balík 04) |
-| `pnpm reset` | vrátí demo do výchozího stavu (zatím zástupka, dodá balík 04) |
+| `pnpm seed` | naplní prázdnou databázi smyšleným světem, zástupkami a převzatým obsahem z `data/` ([tools/seed](tools/seed/README.md)) |
+| `pnpm reset` | vrátí databázi a soubory do výchozího stavu, převzatý obsah v `data/` nechá být |
+| `pnpm import:data` | jednorázově převezme obsah webu města a otevřená data do `data/` ([tools/import](tools/import/README.md)); spouští člověk ručně |
+| `pnpm check:data` | selže, když se převzatý obsah dostal do gitu |
 
 Nastavení jen v proměnných prostředí, popis v [.env.example](.env.example). Bez `DEMO_ACCESS_CODE` server nenastartuje. Playwright používá vlastní testovací kód, ne ten skutečný. Když se verze prohlížeče Playwrightu neshoduje s nainstalovaným Chromiem, nastav `PLAYWRIGHT_CHROMIUM_EXECUTABLE` na cestu k němu.
 

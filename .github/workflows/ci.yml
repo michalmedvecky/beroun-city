@@ -26,6 +26,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
+      - name: Převzatý obsah není v gitu
+        run: pnpm check:data
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build

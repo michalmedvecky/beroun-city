@@ -1,6 +1,7 @@
 import type { Hono } from 'hono';
 import type { ServerConfig } from '../config.js';
 import type { RecordService } from '../records/index.js';
+import { DEMO_DATA_FEATURES } from './demo-data/index.js';
 
 /** What a server feature gets: the record service and the configuration. */
 export interface ServerContext {
@@ -25,4 +26,4 @@ export interface ServerFeature {
  * The server feature registry: one entry per feature package.
  * Example: `{ id: 'votes', path: 'votes', routes: votesRoutes }`.
  */
-export const SERVER_FEATURES: readonly ServerFeature[] = [];
+export const SERVER_FEATURES: readonly ServerFeature[] = [...DEMO_DATA_FEATURES];
