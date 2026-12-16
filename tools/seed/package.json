@@ -3,13 +3,23 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
   "scripts": {
     "seed": "tsx src/seed.ts",
     "reset": "tsx src/reset.ts",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@beroun/import": "workspace:*",
+    "@beroun/records": "workspace:*",
+    "@beroun/server": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "26.6.12",
-    "tsx": "4.23.16"
+    "tsx": "4.23.16",
+    "vitest": "5.1.2"
   }
 }

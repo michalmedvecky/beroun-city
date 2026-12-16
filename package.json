@@ -18,7 +18,9 @@
     "format": "prettier --write .",
     "typecheck": "pnpm -r --if-present typecheck",
     "seed": "pnpm --filter @beroun/seed seed",
-    "reset": "pnpm --filter @beroun/seed reset"
+    "reset": "pnpm --filter @beroun/seed reset",
+    "import:data": "pnpm --filter @beroun/import import:data",
+    "check:data": "pnpm --filter @beroun/import check-data"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

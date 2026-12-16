@@ -52,7 +52,7 @@ export const PERSONAS: readonly PersonaDefinition[] = [
     method: 'bank',
     institution: {
       body: {
-        name: 'Oddíl mladých fotbalistů (ukázkový)',
+        name: 'SK Pokusný Beroun',
         kind: 'club',
         description: 'Smyšlený oddíl pro ukázku trenérů a rodičů.',
       },
@@ -67,7 +67,7 @@ export const PERSONAS: readonly PersonaDefinition[] = [
     method: 'office',
     institution: {
       body: {
-        name: 'Pekárna U Brány (ukázková)',
+        name: 'Pekárna U Smyšleného Rohlíku',
         kind: 'business',
         description: 'Smyšlená pekárna pro ukázku podniků.',
       },
