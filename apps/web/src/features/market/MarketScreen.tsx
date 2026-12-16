@@ -4,6 +4,7 @@ import { useAutoPermits } from './autoPermits';
 import Businesses, { MyCard } from './Businesses';
 import Charger from './Charger';
 import Home from './Home';
+import { useMessagingBridge } from './messagingBridge';
 import Mine from './Mine';
 import NewOffer from './NewOffer';
 import OfferDetail from './OfferDetail';
@@ -28,6 +29,7 @@ import {
  * shared charger by the owner's rules (see autoPermits.ts).
  */
 export default function MarketScreen() {
+  useMessagingBridge();
   const { refusals } = useAutoPermits();
   return (
     <Routes>

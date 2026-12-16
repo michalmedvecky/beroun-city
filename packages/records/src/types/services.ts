@@ -161,6 +161,7 @@ export const messageEnvelope = defineRecordType({
   writers: [PERSON('visitor'), INSTITUTION, AGENT('assistant')],
   expiry: { default: 30 * DAY, max: 30 * DAY },
   rateLimit: { count: 2000, perSeconds: DAY },
+  subjectField: 'conversation',
   check: ({ body, visibility }) => {
     const expected = body.encoding === 'mls' ? 'encrypted' : 'private';
     return visibility === expected

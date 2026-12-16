@@ -4,6 +4,8 @@ import type { RecordService } from '../records/index.js';
 import { DEMO_DATA_FEATURES } from './demo-data/index.js';
 import { identityRoutes } from './identity/index.js';
 import { marketRoutes } from './market/index.js';
+import { messagesRoutes } from './messages/index.js';
+import { officeRoutes } from './office/index.js';
 
 /** What a server feature gets: the record service and the configuration. */
 export interface ServerContext {
@@ -30,6 +32,8 @@ export interface ServerFeature {
  */
 export const SERVER_FEATURES: readonly ServerFeature[] = [
   { id: 'identity', path: 'identity', routes: (ctx) => identityRoutes(ctx) },
+  { id: 'messages', path: 'messages', routes: (ctx) => messagesRoutes(ctx) },
+  { id: 'office', path: 'office', routes: (ctx) => officeRoutes(ctx) },
   ...DEMO_DATA_FEATURES,
   { id: 'market', path: 'market', routes: (ctx) => marketRoutes(ctx) },
 ];

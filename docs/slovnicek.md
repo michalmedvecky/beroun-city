@@ -113,3 +113,9 @@ Dokumentace je česky, názvy v kódu anglicky. Tato tabulka drží jeden pojem 
 | QR platba | QR payment | český kód pro platbu (SPD) na účet majitele, platforma na peníze nesahá |
 | odběr | subscription | „dej vědět, když někdo poblíž nabídne…“, vyhodnocuje telefon |
 | hrubá poloha | coarse area | veřejný čtverec asi 300 × 300 m u nabídky |
+| konverzace | conversation | soukromá domluva dvou lidí nebo skupiny; zprávy mají společné číslo konverzace |
+| karta ve zprávě | message card | nabídka, QR platba nebo přesné místo vložené do konverzace |
+| dotaz na radnici | public question | veřejný dotaz na instituci s veřejnou odpovědí (výchozí cesta k úřadu) |
+| případ | case | soukromá konverzace občana s institucí se stavem otevřeno a uzavřeno |
+| pracoviště úředníka | clerk workplace | obrazovka člena instituce: fronta dotazů a případů, odpověď, předání, uzavření |
+| výměna úředníka | clerk swap | správce odebere člena instituce a přidá nového; odebraný nové zprávy nevidí |

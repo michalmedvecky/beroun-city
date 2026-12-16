@@ -721,6 +721,7 @@ Jedna soukromá zpráva v konverzaci. Obsah nese payload: šifrovaný (encoding 
 - **Viditelnost:** neveřejné (`private`), šifrované mezi zařízeními (`encrypted`)
 - **Expirace:** výchozí 30 dní, nejvýš 30 dní
 - **Limit:** 2000 za 1 den na autora
+- **Dotaz podle `subject`:** pole `conversation`
 - **Hlavně pro balíky:** 07, 12
 
 | Pole | Typ | Povinné | Poznámka |
