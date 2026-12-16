@@ -5,6 +5,8 @@ pnpm seed    # naplní prázdnou databázi
 pnpm reset   # vrátí databázi a soubory do výchozího stavu a naplní znovu
 ```
 
+Během prezentace se resetuje z běžícího serveru tlačítkem v `/displej/ovladani` (balík 14): server volá tentýž `resetDemo` ve vlastním procesu, takže při něm běží i kontroly všech funkcí (ingest hooky) a připojené telefony se samy vrátí na začátek.
+
 Funguje i bez jakéhokoli převzatého obsahu. Příkazy otevírají databázi z `DATA_DIR` a `DATABASE_FILE` (výchozí `data/records.sqlite`) ve vlastním procesu. Server při tom radši zastav, nebo ho po resetu restartuj: živé změny ostatním prohlížečům z jiného procesu nedojdou.
 
 ## Co vznikne
@@ -12,7 +14,7 @@ Funguje i bez jakéhokoli převzatého obsahu. Příkazy otevírají databázi z
 - **80 smyšlených lidí** (62 v Berouně, 18 v Králově Dvoře), všech stupňů a věku, s identitou, potvrzením stupně od instance, dětmi se zákonným zástupcem, členstvím a kámošstvím (zapisují oba, s podepsaným kódem). Sedm z nich jsou postavy pro přepínač rolí (`persona`: `teenager`, `parent`, `senior`, `tourist`, `clerk`, `coach`, `business`).
 - **22 institucí**: Městský úřad a šest odborů, knihovna, muzeum, MKC (skutečné názvy, smyšlení členové), škola, tři spolky a pět podniků (úplně smyšlené a řečené v popisu), v Králově Dvoře úřad, spolek a hospoda.
 - **Vzájemné uznání** Berouna a Králova Dvora (`recognition`): občan Berouna je v Králově Dvoře návštěvník a obráceně.
-- **Obsah** pro každou službu, na kterou existuje typ záznamu: příspěvky, příběhy, reakce, recepty, štítek moderátora s odvoláním, nabídky (půjčím, daruju, prodám, hledám, spolujízda, parkování, nabíjení), výměny, rezervace a povolenky, soukromé zprávy, veřejné dotazy s odpověďmi, případy, hlášení závad se stavem, krizová upozornění, akce včetně vymyšleného svozu odpadu po ulicích, účast, spolky, výzvy a odznaky, hlasování (otázka týdne, participativní a mládežnický rozpočet, hlasy bez vazby na člověka), návrhy občanů s podpisy, „co s tím uděláme“ (a jedno chybějící, tedy dluh).
+- **Obsah** pro každou službu, na kterou existuje typ záznamu: příspěvky, příběhy, reakce, recepty, štítek moderátora s odvoláním, nabídky (půjčím, daruju, prodám, hledám, spolujízda, parkování, nabíjení), výměny, rezervace a povolenky, soukromé zprávy, veřejné dotazy s odpověďmi, případy, hlášení závad se stavem, krizová upozornění, akce včetně vymyšleného svozu odpadu po ulicích, účast („jdu taky“ neveřejně pro kámoše), spolky, přihlášky do spolků a dítěte do oddílu, Berounské hodiny (nabídky práce, přihlášky, potvrzené hodiny, jedna výměna za odměnu), výzvy a odznaky (vydává je instituce pořadatele), hlasování (otázka týdne, participativní a mládežnický rozpočet, hlasy bez vazby na člověka), návrhy občanů s podpisy, „co s tím uděláme“ (a jedno chybějící, tedy dluh).
 - **Zástupky obsahu webu města** pro druhy, které v `data/` nejsou, výslovně označené „smyšlená ukázka“, s adresou na `example.org`.
 - **Ilustrace** pro obrázkový vzhled kreslí seed sám (PNG), žádné fotografie.
 

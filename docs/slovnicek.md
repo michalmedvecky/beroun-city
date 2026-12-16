@@ -158,3 +158,13 @@ Dokumentace je česky, názvy v kódu anglicky. Tato tabulka drží jeden pojem 
 | web města | city web | plocha `/`: nová tvář webu města nad převzatým obsahem a živými záznamy |
 | životní situace | life situation | krátký návod „co potřebuju vyřídit“ s odkazem na původní stránku |
 | okamžité hledání | instant search | hledání v prohlížeči, které odpovídá při psaní a snese překlepy a chybějící diakritiku |
+| displej | display | plocha na plátno a do výkladu, jen čte veřejné záznamy |
+| scéna | scene | co displej právě ukazuje (výklad, místnost, dvě města, kdo to drží, Medvěd) |
+| výklad | showcase | scéna displeje, která se sama střídá: akce, odjezdy, otázka týdne, upozornění |
+| živé dění | display event | událost z místnosti na displeji, složená jen z veřejných částí záznamů |
+| přednášející | presenter | kdo vede prezentaci; ovládá displej a demo vlastním kódem |
+| ovládání prezentace | presenter controls | skrytá stránka přednášejícího `/displej/ovladani` |
+| kontrola před prezentací | preflight | stránka se stavem všeho, na čem demo stojí |
+| počítadlo resetů | reset epoch | číslo, které reset zvýší; telefony podle něj poznají reset a vrátí se na začátek |
+| zabydlení postavy | persona settling | postava z přepínače dostane kámoše a uvítání od svého dvojníka ze smyšleného světa |
+| přehled rentgenu | x-ray overview | všechny popisy rentgenu pohromadě (`/app/rentgen`) |

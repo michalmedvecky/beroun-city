@@ -208,9 +208,7 @@ test.describe('web města', () => {
         await page.goto(path);
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
         await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
-        const result = await new AxeBuilder({ page })
-          .exclude('[data-testid="alert-banner"]')
-          .analyze();
+        const result = await new AxeBuilder({ page }).analyze();
         const bad = result.violations.filter(
           (v) => v.impact === 'serious' || v.impact === 'critical',
         );
