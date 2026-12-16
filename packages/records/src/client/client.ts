@@ -152,29 +152,63 @@ export class RecordsClient {
   }
 
   /**
-   * Live changes over Server-Sent Events. Calls `onItem` for every new public
-   * record that matches. Returns a function that stops the subscription.
-   * EventSource reconnects by itself and resumes from the last event id.
+   * Live changes over Server-Sent Events. Calls `onItem` for every new record
+   * that matches. Returns a function that stops the subscription.
+   * EventSource reconnects by itself and the server resumes from the last event id.
+   *
+   * Public records by default. With `private: true` the stream also carries
+   * non-public records for the current identity; EventSource cannot send
+   * headers, so a short signed session code goes into the URL and the client
+   * reconnects with a fresh one when the server closes the stream.
    */
   subscribe(
-    filter: StreamFilter,
+    filter: StreamFilter & { private?: boolean },
     onItem: (item: RecordItem) => void,
     onError?: (event: Event) => void,
   ): () => void {
-    if (!this.eventSourceImpl) throw new Error('Tohle prostředí nemá EventSource.');
-    const params = new URLSearchParams();
-    const type = list(filter.type);
-    const instance = list(filter.instance);
-    if (type) params.set('type', type);
-    if (instance) params.set('instance', instance);
-    const source = new this.eventSourceImpl(`${this.baseUrl}/api/records/stream?${params}`, {
-      withCredentials: true,
-    });
-    source.addEventListener('record', (event) => {
-      onItem(JSON.parse((event as MessageEvent<string>).data) as RecordItem);
-    });
-    if (onError) source.addEventListener('error', onError);
-    return () => source.close();
+    const EventSourceImpl = this.eventSourceImpl;
+    if (!EventSourceImpl) throw new Error('Tohle prostředí nemá EventSource.');
+    let stopped = false;
+    let source: EventSource | null = null;
+    let lastEventId: string | null = null;
+    let retry: ReturnType<typeof setTimeout> | null = null;
+
+    const open = async () => {
+      const params = new URLSearchParams();
+      const type = list(filter.type);
+      const instance = list(filter.instance);
+      if (type) params.set('type', type);
+      if (instance) params.set('instance', instance);
+      if (lastEventId) params.set('lastEventId', lastEventId);
+      if (filter.private) {
+        const auth = (await this.authHeaders(true)).Authorization;
+        if (auth) params.set('auth', auth.slice('Signed '.length));
+      }
+      if (stopped) return;
+      const current = new EventSourceImpl(`${this.baseUrl}/api/records/stream?${params}`, {
+        withCredentials: true,
+      });
+      source = current;
+      current.addEventListener('record', (event) => {
+        const message = event as MessageEvent<string>;
+        if (message.lastEventId) lastEventId = message.lastEventId;
+        onItem(JSON.parse(message.data) as RecordItem);
+      });
+      current.addEventListener('error', (event) => {
+        onError?.(event);
+        // Closed for good (e.g. an expired session code): open a new one.
+        if (current.readyState === 2 && !stopped) {
+          current.close();
+          retry = setTimeout(() => void open(), 3000);
+        }
+      });
+    };
+    void open();
+    return () => {
+      stopped = true;
+      if (retry) clearTimeout(retry);
+      source?.close();
+    };
   }
 
   /** Uploads a photo or short video. Returns its hash, to put into a record as `media`. */

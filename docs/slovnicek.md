@@ -61,3 +61,39 @@ Dokumentace je česky, názvy v kódu anglicky. Tato tabulka drží jeden pojem 
 | spodní list | bottom sheet | panel, který vyjede zespodu obrazovky |
 | oznámení (v rozhraní) | toast | krátká zpráva, která sama zmizí |
 | štítek (v rozhraní) | tag | malé označení v rozhraní; neplést se štítkem moderátora (label) |
+| obálka záznamu | envelope | pole, která nese každý záznam: typ, instance, autor, klíč, čas, expirace, viditelnost, podpis |
+| tělo záznamu | body | obsah záznamu podle schématu jeho typu |
+| typ záznamu | record type | druh záznamu pojmenovaný obrácenou doménou, například `city.beroun.feed.post` |
+| kanonická podoba | canonical form | přesné bajty záznamu, které se podepisují a z nichž je otisk |
+| lexikon | lexicon | schéma ve formátu AT Protocolu, do kterého jdou naše typy převést |
+| viditelnost | visibility | veřejné (`public`), šifrované (`encrypted`), neveřejné (`private`) |
+| okruh čtenářů | audience | kdo smí číst neveřejný záznam kromě autora |
+| agent | agent | program s vlastním klíčem, který smí psát jen své typy: moderátor, konektor, Medvěd, vydavatel lístků |
+| podepsaný kód | signed code | krátký podepsaný obsah pro QR kód nebo přihlášení, s platností |
+| přihlášení ke čtení | session code | krátce platný podepsaný kód, kterým se identita prokáže při čtení neveřejných záznamů |
+| smazání autorem | retraction | záznam, kterým autor vyvolá expiraci svého záznamu hned |
+| odvolání | appeal | žádost autora, aby štítek posoudil člověk |
+| náhrobek | tombstone | co server vrátí místo záznamu, který expiroval, byl smazán nebo stažen |
+| živé změny | live stream | proud nových záznamů přes Server-Sent Events |
+| soubor | file / media | fotka nebo video uložené pod svým otiskem |
+| úložiště souborů | blob store | disk nebo S3, kam jdou fotky a videa |
+| kontrola při příjmu | ingest hook | dodatečná kontrola typu, kterou přidává balík funkce |
+| registr serverových funkcí | server feature registry | jediný seznam serverových částí funkcí |
+| členství | membership | člen instituce a jeho role |
+| správce | admin | role v instituci, která jmenuje členy |
+| akce | event | událost v kalendáři |
+| účast | attendance | „jdu taky“ nebo docházka |
+| spolek | club | instituce spolku a jeho veřejná stránka |
+| hlášení závady | defect | závada ve městě s místem |
+| stav závady | defect status | nahlášeno, převzato, vyřešeno |
+| krizové upozornění | alert | upozornění města s úrovní a koncem platnosti |
+| místo | place | bod na mapě |
+| převzatý obsah | imported content | položka z webu města nebo otevřených dat se zdrojem |
+| rezervace | reservation | žádost o termín u nabídky |
+| obálka zprávy | message envelope | jedna soukromá zpráva v konverzaci |
+| odpověď | answer | veřejná odpověď instituce |
+| vydání lístku | ballot issuance | záznam, že si identita vyzvedla lístek |
+| hlas | vote | odevzdaný hlas bez vazby na člověka |
+| podpis návrhu | proposal signature | veřejná podpora návrhu občanů |
+| závazek | commitment | „co s tím uděláme“ k hlasování nebo návrhu |
+| ukázkový záznam | note | záznam ukázkové funkce, vzor pro ostatní balíky |
