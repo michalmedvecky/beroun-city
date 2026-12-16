@@ -1,0 +1,117 @@
+.banner {
+  display: grid;
+  gap: 1px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.item {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-2) var(--space-4);
+  color: var(--color-ink);
+  text-decoration: none;
+  font-size: var(--font-size-sm);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.item:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: -3px;
+}
+
+.text {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.info {
+  background: var(--color-neutral-soft);
+}
+
+.warning {
+  background: var(--color-warn-soft);
+  color: var(--color-warn-ink);
+}
+
+.danger {
+  background: var(--color-danger);
+  color: var(--color-on-accent);
+}
+
+.more {
+  padding: var(--space-1) var(--space-4);
+  background: var(--color-surface);
+  color: var(--color-ink-muted);
+  font-size: var(--font-size-xs);
+}
+
+.card {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.area {
+  font-size: var(--font-size-sm);
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.cardText {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.until {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  opacity: 0.85;
+}
+
+.takeover {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  align-content: center;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  text-align: center;
+}
+
+.takeoverLevel {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.takeoverTitle {
+  margin: 0;
+  font-size: clamp(2rem, 8vw, 5rem);
+}
+
+.takeoverText {
+  margin: 0;
+  font-size: clamp(1.25rem, 3.5vw, 2.5rem);
+}
+
+.takeoverArea {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}

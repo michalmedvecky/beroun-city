@@ -1,6 +1,9 @@
 import { lazy } from 'react';
 import { exampleXRay } from './example/xray';
 import { identityXRay } from './identity/xray';
+import { defectsXRay } from './defects/xray';
+import { alertsXRay, todayXRay, welcomeXRay } from './today/xray';
+import { walletXRay } from './wallet/xray';
 import type { FeatureDefinition } from './types';
 
 /**
@@ -29,6 +32,51 @@ export const FEATURES: readonly FeatureDefinition[] = [
     nav: true,
     screen: lazy(() => import('./example/ExampleScreen')),
     xray: exampleXRay,
+  },
+  {
+    id: 'today',
+    title: 'Dnes v Berouně',
+    icon: '☀️',
+    path: 'dnes',
+    audience: 'everyone',
+    screen: lazy(() => import('./today/TodayScreen')),
+    xray: todayXRay,
+  },
+  {
+    id: 'alerts',
+    title: 'Upozornění',
+    icon: '🚨',
+    path: 'upozorneni',
+    audience: 'everyone',
+    screen: lazy(() => import('./today/AlertsScreen')),
+    xray: alertsXRay,
+  },
+  {
+    id: 'defects',
+    title: 'Závady',
+    icon: '🚧',
+    path: 'zavady',
+    audience: 'everyone',
+    screen: lazy(() => import('./defects/DefectsScreen')),
+    xray: defectsXRay,
+  },
+  {
+    id: 'wallet',
+    title: 'Peněženka',
+    icon: '👛',
+    path: 'penezenka',
+    audience: { tiers: ['visitor', 'resident', 'citizen'] },
+    screen: lazy(() => import('./wallet/WalletScreen')),
+    xray: walletXRay,
+  },
+  {
+    id: 'welcome',
+    title: 'Vítej v Berouně',
+    icon: '👋',
+    path: 'vitej',
+    audience: 'everyone',
+    screen: lazy(() => import('./today/WelcomeScreen')),
+    xray: welcomeXRay,
   },
 ];
 

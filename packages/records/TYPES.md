@@ -50,6 +50,9 @@ Každý záznam má obálku (typ, instance, autor, klíč zařízení, čas, exp
 | `place` | `city.beroun.geo.place` | místo | agent konektor; instance klíčem města; za instituci její člen |
 | `imported` | `city.beroun.content.imported` | převzatý obsah | agent konektor |
 | `note` | `city.beroun.demo.note` | ukázkový záznam | člověk (i anonymní) |
+| `parkingTicket` | `city.beroun.wallet.parkingTicket` | parkovací lístek | člověk od stupně „návštěvník“ |
+| `feePayment` | `city.beroun.wallet.feePayment` | zaplacený poplatek | člověk od stupně „bydlí v Berouně“ |
+| `walletCard` | `city.beroun.wallet.card` | průkazka | člověk od stupně „bydlí v Berouně“ |
 
 ## identita · `city.beroun.actor.identity`
 
@@ -1339,5 +1342,94 @@ Příklad těla:
 ```json
 {
   "text": "Ahoj, Berouně!"
+}
+```
+
+## parkovací lístek · `city.beroun.wallet.parkingTicket`
+
+Lístek na parkování ve městě: zóna, SPZ, od kdy do kdy a cena. Prodloužení je nový lístek, který odkazuje na předchozí. V demu se neplatí skutečně.
+
+- **Klíč v kódu:** `RecordTypes.parkingTicket`
+- **Kdo smí psát:** člověk od stupně „návštěvník“
+- **Viditelnost:** neveřejné (`private`)
+- **Expirace:** výchozí podle obsahu, nejvýš 90 dní
+- **Limit:** 60 za 1 den na autora
+- **Hlavně pro balíky:** 08
+
+| Pole | Typ | Povinné | Poznámka |
+|---|---|---|---|
+| `zone` | text | ano |  |
+| `plate` | text | ano |  |
+| `startsAt` | text (datetime) | ano |  |
+| `endsAt` | text (datetime) | ano |  |
+| `amount` | celé číslo | ano | cena v Kč, v demu naoko |
+| `extends` | text (hash) | ne | lístek, který toto prodlužuje |
+
+Příklad těla:
+
+```json
+{
+  "zone": "A",
+  "plate": "1AB 2345",
+  "startsAt": "2026-12-20T17:00:00.000Z",
+  "endsAt": "2026-12-20T20:00:00.000Z",
+  "amount": 60
+}
+```
+
+## zaplacený poplatek · `city.beroun.wallet.feePayment`
+
+Zaplacený místní poplatek (pes, odpad) za období. V demu se neplatí skutečně, záznam jen ukazuje, že tlačítko „zaplatit“ proběhlo.
+
+- **Klíč v kódu:** `RecordTypes.feePayment`
+- **Kdo smí psát:** člověk od stupně „bydlí v Berouně“
+- **Viditelnost:** neveřejné (`private`)
+- **Expirace:** výchozí 1095 dní, nejvýš 1095 dní
+- **Limit:** 30 za 1 den na autora
+- **Hlavně pro balíky:** 08
+
+| Pole | Typ | Povinné | Poznámka |
+|---|---|---|---|
+| `fee` | `dog` \| `waste` | ano |  |
+| `period` | text | ano | například rok 2026 |
+| `amount` | celé číslo | ano | částka v Kč, v demu naoko |
+| `note` | text | ne | nejvýš 200 znaků |
+
+Příklad těla:
+
+```json
+{
+  "fee": "dog",
+  "period": "2026",
+  "amount": 200
+}
+```
+
+## průkazka · `city.beroun.wallet.card`
+
+Karta v peněžence: průkazka do knihovny nebo vstup. Kód k ukázání vzniká v telefonu. V demu kartu nevydává knihovna ani provozovatel, přidáš si ji sám.
+
+- **Klíč v kódu:** `RecordTypes.walletCard`
+- **Kdo smí psát:** člověk od stupně „bydlí v Berouně“
+- **Viditelnost:** neveřejné (`private`)
+- **Expirace:** výchozí 365 dní, nejvýš 1825 dní
+- **Limit:** 20 za 1 den na autora
+- **Hlavně pro balíky:** 08
+
+| Pole | Typ | Povinné | Poznámka |
+|---|---|---|---|
+| `kind` | `library` \| `entry` | ano |  |
+| `title` | text | ano | nejvýš 100 znaků |
+| `number` | text | ano | číslo karty, v demu vymyšlené |
+| `issuer` | text | ne | nejvýš 100 znaků |
+| `validTo` | text (datetime) | ne |  |
+
+Příklad těla:
+
+```json
+{
+  "kind": "library",
+  "title": "Městská knihovna",
+  "number": "DEMO-0001"
 }
 ```

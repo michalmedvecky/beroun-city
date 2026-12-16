@@ -108,3 +108,11 @@ Dokumentace je česky, názvy v kódu anglicky. Tato tabulka drží jeden pojem 
 | revokace | revocation | záznam „klíč neplatí od okamžiku T“, v aplikaci zamknutí klíče |
 | obnova | recovery | připojení nového klíče k identitě po ztrátě mobilu |
 | zánik anonymní identity | anonymous expiry | zamčení klíčů anonymní identity, kterou nikdo dlouho nepoužil |
+| ranní přehled | morning overview | úvodní obrazovka aplikace „Dnes v Berouně“: svoz, uzavírky, doprava, akce dne, otázka týdne |
+| moje ulice | my street | ulice, podle které se skládá přehled; uložená jen v zařízení |
+| krizové upozornění | alert | záznam města o informaci, pozoru nebo nebezpečí s koncem platnosti; ukáže se nahoře nad vším |
+| závada | defect | hlášení problému ve městě s přesným místem závady, fotkou a stavem nahlášeno, převzato, vyřešeno |
+| taky mi to vadí | me too | reakce, kterou se člověk přidá k nahlášené závadě |
+| parkovací lístek | parking ticket | neveřejný záznam o zaplaceném parkování se zónou, SPZ a časem; po vypršení sám skončí |
+| poplatek | fee payment | zaplacený místní poplatek za psa nebo odpad (v demu naoko) |
+| průkazka | wallet card | karta v peněžence s kódem k ukázání, třeba knihovna nebo vstup |
