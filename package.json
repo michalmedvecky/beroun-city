@@ -20,7 +20,9 @@
     "seed": "pnpm --filter @beroun/seed seed",
     "reset": "pnpm --filter @beroun/seed reset",
     "import:data": "pnpm --filter @beroun/import import:data",
-    "check:data": "pnpm --filter @beroun/import check-data"
+    "check:data": "pnpm --filter @beroun/import check-data",
+    "check:guide": "pnpm --filter @beroun/import check-guide",
+    "import:guide-photos": "pnpm --filter @beroun/import import:guide-photos"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

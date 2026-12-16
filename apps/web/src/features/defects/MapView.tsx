@@ -10,7 +10,12 @@ export interface MapPin {
   /** Microdegrees. */
   lat: number;
   lon: number;
-  state: DefectState;
+  /** Defects: the state gives the colour. Other users (package 11) pass `tone` instead. */
+  state?: DefectState;
+  /** Name of a CSS variable for the pin colour, e.g. `--color-success`. Wins over `state`. */
+  tone?: string;
+  /** Accessible name of the pin in the flat map. Default: "Závada, <state>". */
+  label?: string;
 }
 
 export interface MapPoint {
@@ -27,6 +32,12 @@ export interface MapViewProps {
   onPick?: (point: MapPoint) => void;
   onSelect?: (id: string) => void;
   label: string;
+  /** Start zoom of the GL map (default 13.5). */
+  zoom?: number;
+  /** Size of the flat map in microdegrees (default: the town). */
+  span?: { lat: number; lon: number };
+  /** A line to draw (the stops of a trip), in microdegrees. */
+  line?: readonly MapPoint[];
 }
 
 const toLngLat = (p: MapPoint): [number, number] => [p.lon / 1e6, p.lat / 1e6];
@@ -124,6 +135,8 @@ function GlMap({
   onPick,
   onSelect,
   label,
+  zoom,
+  line,
   config,
   onMode,
   onTilesFailed,
@@ -136,7 +149,7 @@ function GlMap({
 }) {
   const container = useRef<HTMLDivElement>(null);
   const handlers = useRef({ onPick, onSelect });
-  const latest = useRef({ pins, selectedId, pick });
+  const latest = useRef({ pins, selectedId, pick, line });
   const apply = useRef<(() => void) | null>(null);
   useEffect(() => {
     handlers.current = { onPick, onSelect };
@@ -187,7 +200,7 @@ function GlMap({
             ],
           },
           center: toLngLat(start.current),
-          zoom: 13.5,
+          zoom: zoom ?? 13.5,
           maxZoom: config.map.maxZoom,
           attributionControl: false,
           dragRotate: false,
@@ -204,12 +217,30 @@ function GlMap({
 
         const featureOf = (pin: MapPin) => ({
           type: 'Feature' as const,
-          properties: { id: pin.id, state: pin.state, selected: false },
+          properties: {
+            id: pin.id,
+            state: pin.state ?? 'reported',
+            selected: false,
+            color: pin.tone ? cssColor(pin.tone) : null,
+          },
           geometry: { type: 'Point' as const, coordinates: toLngLat(pin) },
         });
 
         const render = () => {
-          const { pins: current, selectedId: sel, pick: picked } = latest.current;
+          const { pins: current, selectedId: sel, pick: picked, line: path } = latest.current;
+          const lineSource = map.getSource('line') as GeoJSONSource | undefined;
+          lineSource?.setData({
+            type: 'FeatureCollection',
+            features: path?.length
+              ? [
+                  {
+                    type: 'Feature',
+                    properties: {},
+                    geometry: { type: 'LineString', coordinates: path.map(toLngLat) },
+                  },
+                ]
+              : [],
+          });
           const pinSource = map.getSource('pins') as GeoJSONSource | undefined;
           pinSource?.setData({
             type: 'FeatureCollection',
@@ -238,14 +269,19 @@ function GlMap({
           if (!map.getLayer('pins')) return;
           map.setPaintProperty('background', 'background-color', cssColor('--color-neutral-soft'));
           map.setPaintProperty('pins', 'circle-color', [
-            'match',
-            ['get', 'state'],
-            'resolved',
-            cssColor('--color-success'),
-            'accepted',
-            cssColor('--color-warn'),
-            cssColor('--color-danger'),
+            'coalesce',
+            ['get', 'color'],
+            [
+              'match',
+              ['get', 'state'],
+              'resolved',
+              cssColor('--color-success'),
+              'accepted',
+              cssColor('--color-warn'),
+              cssColor('--color-danger'),
+            ],
           ]);
+          map.setPaintProperty('line', 'line-color', cssColor('--color-accent'));
           map.setPaintProperty('pins', 'circle-stroke-color', cssColor('--color-surface'));
           map.setPaintProperty('pins-selected', 'circle-stroke-color', cssColor('--color-ink'));
           map.setPaintProperty('pick', 'circle-color', cssColor('--color-accent'));
@@ -256,6 +292,17 @@ function GlMap({
           map.addSource('pins', {
             type: 'geojson',
             data: { type: 'FeatureCollection', features: [] },
+          });
+          map.addSource('line', {
+            type: 'geojson',
+            data: { type: 'FeatureCollection', features: [] },
+          });
+          map.addLayer({
+            id: 'line',
+            type: 'line',
+            source: 'line',
+            layout: { 'line-cap': 'round', 'line-join': 'round' },
+            paint: { 'line-width': 4, 'line-dasharray': [2, 1.5] },
           });
           map.addSource('pick', {
             type: 'geojson',
@@ -305,7 +352,10 @@ function GlMap({
           if (sourceId === 'tiles') onTilesFailed();
         });
 
-        const themeObserver = new MutationObserver(paint);
+        const themeObserver = new MutationObserver(() => {
+          paint();
+          render();
+        });
         themeObserver.observe(document.documentElement, {
           attributes: true,
           attributeFilter: ['data-theme'],
@@ -329,9 +379,9 @@ function GlMap({
   }, [config]);
 
   useEffect(() => {
-    latest.current = { pins, selectedId, pick };
+    latest.current = { pins, selectedId, pick, line };
     apply.current?.();
-  }, [pins, selectedId, pick]);
+  }, [pins, selectedId, pick, line]);
 
   return (
     <div
@@ -350,12 +400,24 @@ function GlMap({
 const SPAN = { lat: 36_000, lon: 60_000 };
 
 /** A flat map without tiles: pins as buttons on a plain background. Works without WebGL. */
-function PlainMap({ pins, selectedId, pick, center, onPick, onSelect, label }: MapViewProps) {
+function PlainMap({
+  pins,
+  selectedId,
+  pick,
+  center,
+  onPick,
+  onSelect,
+  label,
+  span,
+  line,
+}: MapViewProps) {
   const middle = center ?? TOWN_CENTER;
-  const place = (p: MapPoint) => ({
-    left: `${Math.min(97, Math.max(3, 50 + ((p.lon - middle.lon) / SPAN.lon) * 100))}%`,
-    top: `${Math.min(97, Math.max(3, 50 - ((p.lat - middle.lat) / SPAN.lat) * 100))}%`,
+  const size = span ?? SPAN;
+  const percent = (p: MapPoint) => ({
+    x: Math.min(97, Math.max(3, 50 + ((p.lon - middle.lon) / size.lon) * 100)),
+    y: Math.min(97, Math.max(3, 50 - ((p.lat - middle.lat) / size.lat) * 100)),
   });
+  const place = (p: MapPoint) => ({ left: `${percent(p).x}%`, top: `${percent(p).y}%` });
   return (
     <div
       className={styles.plain}
@@ -366,18 +428,33 @@ function PlainMap({ pins, selectedId, pick, center, onPick, onSelect, label }: M
         if (!onPick || event.target !== event.currentTarget) return;
         const rect = event.currentTarget.getBoundingClientRect();
         onPick({
-          lat: Math.round(middle.lat - ((event.clientY - rect.top) / rect.height - 0.5) * SPAN.lat),
-          lon: Math.round(middle.lon + ((event.clientX - rect.left) / rect.width - 0.5) * SPAN.lon),
+          lat: Math.round(middle.lat - ((event.clientY - rect.top) / rect.height - 0.5) * size.lat),
+          lon: Math.round(middle.lon + ((event.clientX - rect.left) / rect.width - 0.5) * size.lon),
         });
       }}
     >
+      {line && line.length > 1 ? (
+        <svg
+          className={styles.line}
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <polyline
+            points={line
+              .map((p) => percent(p))
+              .map((p) => `${p.x},${p.y}`)
+              .join(' ')}
+          />
+        </svg>
+      ) : null}
       {pins.map((pin) => (
         <button
           key={pin.id}
           type="button"
-          className={`${styles.pin} ${styles[pin.state]} ${pin.id === selectedId ? styles.selected : ''}`}
-          style={place(pin)}
-          aria-label={`Závada, ${pin.state}`}
+          className={`${styles.pin} ${pin.state ? styles[pin.state] : ''} ${pin.id === selectedId ? styles.selected : ''}`}
+          style={pin.tone ? { ...place(pin), background: `var(${pin.tone})` } : place(pin)}
+          aria-label={pin.label ?? `Závada, ${pin.state ?? ''}`}
           onClick={(event) => {
             event.stopPropagation();
             onSelect?.(pin.id);

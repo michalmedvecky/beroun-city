@@ -1,6 +1,7 @@
 export { Button, type ButtonProps, type ButtonVariant } from './components/Button';
 export { Card, type CardProps } from './components/Card';
 export { Tag, type TagTone } from './components/Tag';
+export { PlaceIllustration, type PlaceIllustrationProps } from './components/PlaceIllustration';
 export { Field, type FieldProps } from './components/Field';
 export { Switch, type SwitchProps } from './components/Switch';
 export { BottomSheet, type BottomSheetProps } from './components/BottomSheet';

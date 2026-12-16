@@ -152,3 +152,6 @@ Dokumentace je česky, názvy v kódu anglicky. Tato tabulka drží jeden pojem 
 | fronta moderátora | moderation queue | příspěvky, které čekají na posouzení moderátorem, třeba když API nejde |
 | pravidla platformy | platform rules | veřejný seznam toho, co a proč moderátor označí |
 | server MCP | MCP server | rozhraní, přes které jiní AI asistenti čtou veřejná data dema; nic nezapisuje |
+| skupina návštěvníků | visitor group | druh turisty v průvodci (rodiny, pěší, cyklisté, vodáci, senioři, historie, vlakem z Prahy), podle něj se skládá úvod, tipy a mapa |
+| hotový výlet | ready-made trip | pořadí zastávek v průvodci s délkou, náročností a dopravou, půldenní nebo celodenní |
+| ilustrace místa | place illustration | kreslený obrázek místa bez volné fotky, z balíku ui |

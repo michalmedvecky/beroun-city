@@ -66,14 +66,33 @@ export const appSurfaceXRay = defineXRay({
 export const guideSurfaceXRay = defineXRay({
   id: 'surface.guide',
   title: 'Průvodce okresem',
-  owner: '01-zaklad',
-  summary: 'Plocha pro turistického průvodce celým okresem. Obsah přinese balík 11.',
-  records: 'Zatím se nic nečte ani nevytváří. Později místa, trasy a akce.',
-  signer: 'Nikdo. Místa a akce budou podepisovat konektory a instituce.',
-  storage: 'V ostrém provozu ve veřejném úložišti instancí v okrese.',
-  audience: 'Všichni, průvodce je veřejný.',
-  real: shellReal,
-  simulated: ['obsah plochy: zatím jen kostra bez dat'],
+  owner: '11-pruvodce',
+  summary:
+    'Turistický průvodce celým okresem Beroun: 45 míst, hotové výlety pro sedm skupin návštěvníků, mapa, spojení, uložení a sdílení. Bez účtu a bez registrace.',
+  records:
+    'Nevzniká žádný záznam a podpis. Místa, výlety a texty jsou součástí aplikace (soubory places.json a trips.json), čte se jen kalendář akcí (city.beroun.community.event), výzvy s odznaky (city.beroun.community.challenge) a jízdní řády z otevřených dat PID, když je balík 04 načetl.',
+  signer:
+    'Nikdo nic nepodepisuje. Čtené akce a výzvy podepsali jejich autoři. Texty průvodce jsou vlastní, napsané pro demo, ne převzaté z cizích webů.',
+  storage:
+    'Uložená místa, uložené výlety, zvolená skupina a jazyk jsou jen v tomhle zařízení (localStorage), ne na serveru. V ostrém provozu by místa ležela jako veřejné záznamy (city.beroun.geo.place) v úložišti instancí v okrese.',
+  audience:
+    'Všichni, průvodce je veřejný a nikdy nechce registraci. Dema se týká jen přístupový kód celého dema.',
+  real: [
+    'všech 45 míst s poznámkou o zdroji; souřadnice z Wikimedia Commons, kde je Commons uvádí',
+    'fotky z Wikimedia Commons jen s volnou licencí, u každé autor, licence a odkaz na soubor (hlídá je skript pnpm check:guide)',
+    'spojení veřejnou dopravou z jízdních řádů PID, pokud je balík 04 načetl; jinak odkaz na vyhledání spojení',
+    'akce v okolí z kalendáře a odznaky z výzev balíku 10',
+    'uložení do zařízení a sdílení odkazem; uložený výlet jde otevřít bez signálu',
+    'mapa v MapLibre s podkladem OpenStreetMap, když ho server zná (MAP_TILE_URL); bez něj piny na prázdném pozadí',
+  ],
+  simulated: [
+    'otevírací doby a ceny tu nejsou, jen odkaz na provozovatele; obsazenost a aktuální stav míst průvodce nezná',
+    'délka výletu je odhad ze vzdušné čáry, doba je odhad autora; čárkovaná čára na mapě není trasa',
+    'u míst bez ověřené polohy z Commons je poloha přibližná a je to u nich napsané',
+    'tlačítko Zeptej se Medvěda je jen vstup, odpovědi dodá balík 12',
+    'němčina je připravená jen v přepínači, texty zatím nejsou',
+    'odkaz ke sdílení otevře jen toho, kdo zná přístupový kód dema',
+  ],
 });
 
 export const displaySurfaceXRay = defineXRay({

@@ -42,6 +42,18 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         // Web push of package 08 (alerts and the morning overview).
         importScripts: ['push-sw.js'],
+        // Photos of the district guide (package 11): seen once, then they work offline too.
+        runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/thumb\//,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'guide-photos',
+              expiration: { maxEntries: 150, maxAgeSeconds: 60 * 60 * 24 * 60 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+        ],
       },
     }),
   ],
