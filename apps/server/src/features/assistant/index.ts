@@ -29,7 +29,11 @@ export { STORED_ANSWERS, matchStored } from './stored.js';
 const indexes = new WeakMap<RecordService, Map<string, SourceIndex>>();
 
 /** The search index of public material of one instance (shared with the MCP server). */
-export function sourceIndex(records: RecordService, dataDir: string | null, instance: string): SourceIndex {
+export function sourceIndex(
+  records: RecordService,
+  dataDir: string | null,
+  instance: string,
+): SourceIndex {
   let byInstance = indexes.get(records);
   if (!byInstance) {
     const map = new Map<string, SourceIndex>();
@@ -83,7 +87,8 @@ export function assistantRoutes(ctx: ServerContext, options: AssistantOptions = 
     typeof value === 'string' && known.has(value) ? value : 'beroun';
 
   // In conversations: the engine of the conversation's instance.
-  for (const instance of known) installConversationResponder(records, engineFor(instance), instance);
+  for (const instance of known)
+    installConversationResponder(records, engineFor(instance), instance);
 
   const api = newApi();
 
@@ -104,10 +109,14 @@ export function assistantRoutes(ctx: ServerContext, options: AssistantOptions = 
   api.post('/ask', async (c) => {
     const body: unknown = await c.req.json().catch(() => null);
     const question =
-      body && typeof body === 'object' && typeof (body as { question?: unknown }).question === 'string'
+      body &&
+      typeof body === 'object' &&
+      typeof (body as { question?: unknown }).question === 'string'
         ? (body as { question: string }).question
         : '';
-    const instance = instanceOf(body && typeof body === 'object' ? (body as { instance?: unknown }).instance : undefined);
+    const instance = instanceOf(
+      body && typeof body === 'object' ? (body as { instance?: unknown }).instance : undefined,
+    );
     let identity = 'unsigned';
     const header = c.req.header('authorization');
     if (header?.startsWith('Signed ')) {

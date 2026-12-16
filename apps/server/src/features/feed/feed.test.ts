@@ -40,8 +40,7 @@ describe('zástupka moderátora', () => {
     const labels = service.query({ types: [RecordTypes.label.type] }, null).items;
     const valueOf = (hash: string) =>
       labels.find((l) => (l.record.body as BodyOf<'label'>).subject === hash)?.record.body as
-        | BodyOf<'label'>
-        | undefined;
+        BodyOf<'label'> | undefined;
     expect(valueOf(bad.item.hash)?.value).toBe('insult');
     expect(valueOf(story.item.hash)?.value).toBe('insult');
     // A clean post gets "ok" (the reader's app shows nothing for it).

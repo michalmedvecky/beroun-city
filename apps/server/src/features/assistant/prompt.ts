@@ -52,5 +52,10 @@ export function citedSources(text: string, count: number): number[] {
 }
 
 export function isMark(text: string, mark: string): boolean {
-  return text.trim().replace(/[.!\s]+$/, '').toUpperCase() === mark;
+  return (
+    text
+      .trim()
+      .replace(/[.!\s]+$/, '')
+      .toUpperCase() === mark
+  );
 }

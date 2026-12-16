@@ -10,10 +10,7 @@
 
 /** Lower case without diacritics: "Žluťoučký" -> "zlutoucky". */
 export function fold(text: string): string {
-  return text
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase();
+  return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 }
 
 /** Words that carry no meaning for search (folded). */
@@ -27,7 +24,8 @@ const STOP_WORDS = new Set(
     ' proc proto protoze prvni s se si sice sve svych svym svymi ta tak take takze tam te tedy' +
     ' tema ten tento teto tim timto to tohle toho tohoto tom tomto tomu tu tuto ty tyto u uz' +
     ' v ve vam vas vase vsak vy z za zda ze zde mi mam chci chtel chtela muzu muzes rict' +
-    ' prosim dekuji diky ahoj medvede medved otazka kolik kdy koho komu kudy odkud jaka jaky jake'
+    ' prosim dekuji diky ahoj medvede medved otazka kolik kdy koho komu kudy odkud jaka jaky jake' +
+    ' mesto mesta meste mestem mestu'
   ).split(' '),
 );
 
@@ -41,8 +39,31 @@ function endsWith(word: string, suffixes: readonly string[]): boolean {
 }
 
 const CASE_3 = [
-  'ech', 'ich', 'ích', 'ého', 'ěmi', 'emi', 'ému', 'ěte', 'ete', 'ěti', 'eti', 'ího', 'iho',
-  'ími', 'ímu', 'imu', 'ách', 'ata', 'aty', 'ých', 'ama', 'ami', 'ové', 'ovi', 'ými',
+  'ech',
+  'ich',
+  'ích',
+  'ého',
+  'ěmi',
+  'emi',
+  'ému',
+  'ěte',
+  'ete',
+  'ěti',
+  'eti',
+  'ího',
+  'iho',
+  'ími',
+  'ímu',
+  'imu',
+  'ách',
+  'ata',
+  'aty',
+  'ých',
+  'ama',
+  'ami',
+  'ové',
+  'ovi',
+  'ými',
 ];
 const CASE_2 = ['em', 'es', 'ém', 'ím', 'ům', 'at', 'ám', 'os', 'us', 'ým', 'mi', 'ou'];
 const VOWELS = 'aeiouůyáéíýě';

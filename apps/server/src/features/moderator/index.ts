@@ -62,7 +62,10 @@ interface QueueRow {
   last_error: string | null;
 }
 
-export function chooseClassifier(records: RecordService, env: NodeJS.ProcessEnv = process.env): Classifier {
+export function chooseClassifier(
+  records: RecordService,
+  env: NodeJS.ProcessEnv = process.env,
+): Classifier {
   const { client, config, budget } = aiServices(records, env);
   if (client) return openAiClassifier(client, config, budget);
   if (env.FEED_MODERATION_STUB !== 'false') return wordListClassifier();
@@ -71,7 +74,9 @@ export function chooseClassifier(records: RecordService, env: NodeJS.ProcessEnv 
 
 function textOf(item: RecordItem): string {
   const body = item.record.body as { text?: string; tags?: string[]; context?: string };
-  return [body.text, body.context, body.tags?.map((t) => `#${t}`).join(' ')].filter(Boolean).join('\n');
+  return [body.text, body.context, body.tags?.map((t) => `#${t}`).join(' ')]
+    .filter(Boolean)
+    .join('\n');
 }
 
 export class Moderator {
@@ -133,7 +138,11 @@ export class Moderator {
           const pause = Math.min(5 * 60_000, 5_000 * 2 ** row.attempts);
           this.records.db.run(
             'UPDATE moderator_queue SET attempts = attempts + 1, next_at = :next, last_error = :error WHERE hash = :hash',
-            { hash: row.hash, next: this.records.now() + pause, error: outcome.error.slice(0, 300) },
+            {
+              hash: row.hash,
+              next: this.records.now() + pause,
+              error: outcome.error.slice(0, 300),
+            },
           );
           continue;
         }
@@ -205,14 +214,29 @@ export function installLabelHook(records: RecordService): void {
 
 export interface AppealView {
   appeal: { hash: string; text: string; createdAt: string; author: string };
-  label: { hash: string; value: string; reason: string | null; model: string | null; byAgent: boolean };
+  label: {
+    hash: string;
+    value: string;
+    reason: string | null;
+    model: string | null;
+    byAgent: boolean;
+  };
   subject: { hash: string; type: string; text: string; author: string } | null;
-  decision: { hash: string; value: string; reason: string | null; cancels: boolean; createdAt: string } | null;
+  decision: {
+    hash: string;
+    value: string;
+    reason: string | null;
+    cancels: boolean;
+    createdAt: string;
+  } | null;
 }
 
 /** Appeals of an instance with their label, the post and the decision of a person, newest first. */
 export function appealsOf(records: RecordService, instance: string): AppealView[] {
-  const appeals = records.query({ types: [RecordTypes.appeal.type], instances: [instance], limit: 200 }, null).items;
+  const appeals = records.query(
+    { types: [RecordTypes.appeal.type], instances: [instance], limit: 200 },
+    null,
+  ).items;
   const out: AppealView[] = [];
   for (const appeal of appeals) {
     const body = appeal.record.body as BodyOf<'appeal'>;
@@ -232,7 +256,12 @@ export function appealsOf(records: RecordService, instance: string): AppealView[
     const decision = later[0];
     const decisionBody = decision?.record.body as BodyOf<'label'> | undefined;
     out.push({
-      appeal: { hash: appeal.hash, text: body.text, createdAt: appeal.record.createdAt, author: appeal.record.author },
+      appeal: {
+        hash: appeal.hash,
+        text: body.text,
+        createdAt: appeal.record.createdAt,
+        author: appeal.record.author,
+      },
       label: {
         hash: label.hash,
         value: labelBody.value,
@@ -289,6 +318,8 @@ export function moderatorRoutes(ctx: ServerContext, options: ModeratorOptions = 
     }),
   );
   api.get('/status', (c) => c.json({ mode: classifier.mode, queue: moderator.waiting() }));
-  api.get('/appeals', (c) => c.json({ appeals: appealsOf(records, c.req.query('instance') ?? 'beroun') }));
+  api.get('/appeals', (c) =>
+    c.json({ appeals: appealsOf(records, c.req.query('instance') ?? 'beroun') }),
+  );
   return api;
 }

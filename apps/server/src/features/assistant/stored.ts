@@ -35,14 +35,20 @@ const PID_TRAINS: StoredSource = {
   url: 'https://pid.cz/jizdni-rady-podle-linek/zeleznice/',
 };
 const MUSEUM: StoredSource = { title: 'Muzeum Českého krasu', url: 'http://muzeum-beroun.cz/' };
-const INFOCENTRE: StoredSource = { title: 'Infocentrum Beroun', url: 'https://infocentrumberoun.cz/' };
+const INFOCENTRE: StoredSource = {
+  title: 'Infocentrum Beroun',
+  url: 'https://infocentrumberoun.cz/',
+};
 const DISTRICT: StoredSource = {
   title: 'Wikipedie: Beroun District (seznam obcí)',
   url: 'https://en.wikipedia.org/wiki/Beroun_District',
 };
 const RESEARCH_NOTE = ' Stav podle průzkumu veřejných dat k 15. 12. 2026, ověř si to u zdroje.';
 
-const app = (title: string, path: string): StoredSource => ({ title: `Aplikace dema: ${title}`, url: path });
+const app = (title: string, path: string): StoredSource => ({
+  title: `Aplikace dema: ${title}`,
+  url: path,
+});
 
 export const STORED_ANSWERS: readonly StoredAnswer[] = [
   {
@@ -84,7 +90,12 @@ export const STORED_ANSWERS: readonly StoredAnswer[] = [
   {
     id: 'train-lines',
     question: 'Jaké vlaky jezdí z Berouna?',
-    also: ['vlakové linky Beroun', 'vlak do Rakovníka', 'vlak do Strakonic', 'vlak do Českých Budějovic'],
+    also: [
+      'vlakové linky Beroun',
+      'vlak do Rakovníka',
+      'vlak do Strakonic',
+      'vlak do Českých Budějovic',
+    ],
     answer:
       'Z Berouna jezdí linky S6, S7 a S70, dál S60 do Strakonic, S75 do Rakovníka a rychlík R26 mezi Prahou a Českými Budějovicemi.' +
       RESEARCH_NOTE,
@@ -127,7 +138,8 @@ export const STORED_ANSWERS: readonly StoredAnswer[] = [
     question: 'Co je Geopark Barrandien u muzea?',
     also: ['venkovní expozice muzea', 'geopark Beroun'],
     answer:
-      'Je to venkovní expozice Muzea Českého krasu o geologii. Otevřená je od dubna do října.' + RESEARCH_NOTE,
+      'Je to venkovní expozice Muzea Českého krasu o geologii. Otevřená je od dubna do října.' +
+      RESEARCH_NOTE,
     sources: [MUSEUM],
   },
   {
@@ -144,7 +156,8 @@ export const STORED_ANSWERS: readonly StoredAnswer[] = [
     question: 'Kde najdu aktuality města?',
     also: ['novinky z města', 'RSS města Beroun'],
     answer:
-      'Aktuality jsou na webu města a jdou odebírat přes RSS. V demu je najdeš v Dnes v Berouně.' + RESEARCH_NOTE,
+      'Aktuality jsou na webu města a jdou odebírat přes RSS. V demu je najdeš v Dnes v Berouně.' +
+      RESEARCH_NOTE,
     sources: [
       { title: 'Web města Beroun: RSS aktualit', url: 'https://www.mesto-beroun.cz/api/rss/' },
       app('Dnes v Berouně', '/app/dnes'),
@@ -155,7 +168,8 @@ export const STORED_ANSWERS: readonly StoredAnswer[] = [
     question: 'Kde najdu usnesení rady a zastupitelstva?',
     also: ['rozhodnutí rady města', 'zápisy zastupitelstva'],
     answer:
-      'Usnesení rady a zastupitelstva jsou na webu města jako PDF, dají se filtrovat podle orgánu.' + RESEARCH_NOTE,
+      'Usnesení rady a zastupitelstva jsou na webu města jako PDF, dají se filtrovat podle orgánu.' +
+      RESEARCH_NOTE,
     sources: [
       {
         title: 'Web města Beroun: usnesení',
@@ -176,7 +190,9 @@ export const STORED_ANSWERS: readonly StoredAnswer[] = [
     id: 'district-count',
     question: 'Kolik obcí má okres Beroun?',
     also: ['obce okresu Beroun'],
-    answer: 'Okres Beroun má 85 obcí, mezi nimi Beroun, Hořovice, Králův Dvůr, Zdice a Žebrák.' + RESEARCH_NOTE,
+    answer:
+      'Okres Beroun má 85 obcí, mezi nimi Beroun, Hořovice, Králův Dvůr, Zdice a Žebrák.' +
+      RESEARCH_NOTE,
     sources: [DISTRICT],
   },
   {

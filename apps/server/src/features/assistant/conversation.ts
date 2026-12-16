@@ -64,7 +64,13 @@ export function conversationOf(records: RecordService, conversation: string): Re
   let cursor: number | undefined;
   for (let i = 0; i < 20; i += 1) {
     const page = records.query(
-      { types: [RecordTypes.messageEnvelope.type], subject: conversation, limit: 200, cursor, order: 'oldest' },
+      {
+        types: [RecordTypes.messageEnvelope.type],
+        subject: conversation,
+        limit: 200,
+        cursor,
+        order: 'oldest',
+      },
       viewer,
     );
     items.push(...page.items);
@@ -129,7 +135,10 @@ export function installConversationResponder(
     // Not invited: Medvěd does not look at the message at all.
     if (!audience.members.includes(ASSISTANT_DID)) return;
     void handle(item).catch((error: unknown) =>
-      console.error('Medvěd v konverzaci neodpověděl:', error instanceof Error ? error.message : error),
+      console.error(
+        'Medvěd v konverzaci neodpověděl:',
+        error instanceof Error ? error.message : error,
+      ),
     );
   });
 }

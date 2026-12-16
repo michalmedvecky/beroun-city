@@ -123,8 +123,12 @@ export async function startFakeOpenAi(): Promise<FakeOpenAi> {
               {
                 flagged: result.flagged,
                 categories,
-                category_scores: Object.fromEntries(CATEGORIES.map((c) => [c, categories[c] ? 0.9 : 0.01])),
-                category_applied_input_types: Object.fromEntries(CATEGORIES.map((c) => [c, ['text']])),
+                category_scores: Object.fromEntries(
+                  CATEGORIES.map((c) => [c, categories[c] ? 0.9 : 0.01]),
+                ),
+                category_applied_input_types: Object.fromEntries(
+                  CATEGORIES.map((c) => [c, ['text']]),
+                ),
               },
             ],
           }),
@@ -139,7 +143,11 @@ export async function startFakeOpenAi(): Promise<FakeOpenAi> {
       const reply = fake.respond(request);
       if (reply.status) {
         res.writeHead(reply.status, { 'content-type': 'application/json' });
-        res.end(JSON.stringify({ error: { message: reply.error ?? 'Fake outage', type: 'server_error' } }));
+        res.end(
+          JSON.stringify({
+            error: { message: reply.error ?? 'Fake outage', type: 'server_error' },
+          }),
+        );
         return;
       }
       const text = reply.text ?? '';
@@ -151,10 +159,22 @@ export async function startFakeOpenAi(): Promise<FakeOpenAi> {
         const pieces = reply.pieces ?? text.match(/[\s\S]{1,12}/g) ?? [];
         let seq = 0;
         const send = (data: Record<string, unknown>) =>
-          res.write(`event: ${String(data.type)}\ndata: ${JSON.stringify({ ...data, sequence_number: seq++ })}\n\n`);
-        send({ type: 'response.created', response: { ...responseObject(model, '', 0, 0), status: 'in_progress' } });
+          res.write(
+            `event: ${String(data.type)}\ndata: ${JSON.stringify({ ...data, sequence_number: seq++ })}\n\n`,
+          );
+        send({
+          type: 'response.created',
+          response: { ...responseObject(model, '', 0, 0), status: 'in_progress' },
+        });
         for (const delta of pieces) {
-          send({ type: 'response.output_text.delta', item_id: 'msg_fake', output_index: 0, content_index: 0, delta, logprobs: [] });
+          send({
+            type: 'response.output_text.delta',
+            item_id: 'msg_fake',
+            output_index: 0,
+            content_index: 0,
+            delta,
+            logprobs: [],
+          });
         }
         send({ type: 'response.completed', response: responseObject(model, text, input, output) });
         res.end();

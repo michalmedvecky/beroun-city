@@ -96,7 +96,9 @@ export function buildMcpServer(records: RecordService, dataDir: string | null): 
       const events = collectEventItems(records, instance ?? 'beroun')
         .filter((e) => {
           const t = Date.parse(e.startsAt);
-          return t >= start - 6 * 3600_000 && t <= end && (!needle || fold(e.title).includes(needle));
+          return (
+            t >= start - 6 * 3600_000 && t <= end && (!needle || fold(e.title).includes(needle))
+          );
         })
         .sort((a, b) => a.startsAt.localeCompare(b.startsAt))
         .slice(0, 50);
@@ -108,7 +110,8 @@ export function buildMcpServer(records: RecordService, dataDir: string | null): 
     'find_places',
     {
       title: 'Místa',
-      description: 'Places (sights, playgrounds, trails, chargers) with municipality and source. Místa na mapě.',
+      description:
+        'Places (sights, playgrounds, trails, chargers) with municipality and source. Místa na mapě.',
       inputSchema: z.object({
         text: z.string().max(100).optional().describe('Hledat v názvu a popisu'),
         municipality: z.string().max(100).optional().describe('Obec'),
@@ -135,15 +138,28 @@ export function buildMcpServer(records: RecordService, dataDir: string | null): 
       title: 'Odjezdy',
       description:
         'Departures from a stop near Beroun: a live snapshot when imported (Golemio), otherwise the timetable (PID GTFS, CC BY 4.0). Odjezdy ze zastávky.',
-      inputSchema: z.object({ stop: z.string().min(2).max(100).describe('Začátek názvu zastávky, např. Beroun') }),
+      inputSchema: z.object({
+        stop: z.string().min(2).max(100).describe('Začátek názvu zastávky, např. Beroun'),
+      }),
       annotations: readOnly,
     },
     async ({ stop }) => {
       const needle = fold(stop);
-      const live = readOpen<{ source?: unknown; fetchedAt?: string; items?: { stop: string }[] }>(dataDir, 'live-departures');
-      const liveItems = (live?.items ?? []).filter((d) => fold(d.stop).startsWith(needle)).slice(0, 30);
+      const live = readOpen<{ source?: unknown; fetchedAt?: string; items?: { stop: string }[] }>(
+        dataDir,
+        'live-departures',
+      );
+      const liveItems = (live?.items ?? [])
+        .filter((d) => fold(d.stop).startsWith(needle))
+        .slice(0, 30);
       if (liveItems.length) {
-        return json({ note: NOTE, kind: 'live-snapshot', source: live?.source, fetchedAt: live?.fetchedAt, departures: liveItems });
+        return json({
+          note: NOTE,
+          kind: 'live-snapshot',
+          source: live?.source,
+          fetchedAt: live?.fetchedAt,
+          departures: liveItems,
+        });
       }
       const timetable = readOpen<{
         source?: unknown;
@@ -156,16 +172,33 @@ export function buildMcpServer(records: RecordService, dataDir: string | null): 
       }>(dataDir, 'transport');
       const t = timetable?.items?.[0];
       if (!t) {
-        return json({ note: NOTE, kind: 'none', message: 'Jízdní řády nejsou v tomhle demu načtené (pnpm import:data transport).' });
+        return json({
+          note: NOTE,
+          kind: 'none',
+          message: 'Jízdní řády nejsou v tomhle demu načtené (pnpm import:data transport).',
+        });
       }
-      const stops = new Map(t.stops.filter((s) => fold(s.name).startsWith(needle)).map((s) => [s.id, s.name]));
+      const stops = new Map(
+        t.stops.filter((s) => fold(s.name).startsWith(needle)).map((s) => [s.id, s.name]),
+      );
       const routes = new Map(t.routes.map((r) => [r.id, r.shortName]));
       const departures = t.departures
         .filter((d) => stops.has(d.stopId))
         .sort((a, b) => a.time.localeCompare(b.time))
         .slice(0, 60)
-        .map((d) => ({ stop: stops.get(d.stopId), line: routes.get(d.routeId), headsign: d.headsign, time: d.time }));
-      return json({ note: NOTE, kind: 'timetable', source: timetable?.source, fetchedAt: timetable?.fetchedAt, departures });
+        .map((d) => ({
+          stop: stops.get(d.stopId),
+          line: routes.get(d.routeId),
+          headsign: d.headsign,
+          time: d.time,
+        }));
+      return json({
+        note: NOTE,
+        kind: 'timetable',
+        source: timetable?.source,
+        fetchedAt: timetable?.fetchedAt,
+        departures,
+      });
     },
   );
 
@@ -173,7 +206,8 @@ export function buildMcpServer(records: RecordService, dataDir: string | null): 
     'public_questions',
     {
       title: 'Veřejné dotazy na radnici',
-      description: 'Public questions to the town hall and their public answers. Veřejné dotazy a odpovědi.',
+      description:
+        'Public questions to the town hall and their public answers. Veřejné dotazy a odpovědi.',
       inputSchema: z.object({ text: z.string().max(100).optional(), instance: instanceArg }),
       annotations: readOnly,
     },
@@ -181,7 +215,10 @@ export function buildMcpServer(records: RecordService, dataDir: string | null): 
       const needle = text ? fold(text) : '';
       const id = instance ?? 'beroun';
       const answers = new Map<string, string[]>();
-      for (const a of records.query({ types: [RecordTypes.answer.type], instances: [id], limit: 200 }, null).items) {
+      for (const a of records.query(
+        { types: [RecordTypes.answer.type], instances: [id], limit: 200 },
+        null,
+      ).items) {
         const body = a.record.body as BodyOf<'answer'>;
         answers.set(body.subject, [...(answers.get(body.subject) ?? []), body.text]);
       }
@@ -217,7 +254,9 @@ function collectEventItems(records: RecordService, instance: string) {
         startsAt: body.startsAt,
         endsAt: body.endsAt ?? null,
         place: body.place?.name ?? null,
-        source: body.source ? { name: body.source.name, url: body.source.url } : { name: 'Kalendář dema', url: '/app/kalendar' },
+        source: body.source
+          ? { name: body.source.name, url: body.source.url }
+          : { name: 'Kalendář dema', url: '/app/kalendar' },
       };
     });
 }

@@ -78,7 +78,10 @@ export function installMessageHooks(records: RecordService): void {
     }
     if (record.author === agentDid('assistant')) {
       if (!assistantInvited(records, body.conversation)) {
-        throw new RecordError('forbidden', 'Medvěd smí psát jen do konverzace, kam ho někdo pozval.');
+        throw new RecordError(
+          'forbidden',
+          'Medvěd smí psát jen do konverzace, kam ho někdo pozval.',
+        );
       }
       return;
     }

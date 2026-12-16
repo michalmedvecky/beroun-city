@@ -145,3 +145,10 @@ Dokumentace je česky, názvy v kódu anglicky. Tato tabulka drží jeden pojem 
 | případ | case | soukromá konverzace občana s institucí se stavem otevřeno a uzavřeno |
 | pracoviště úředníka | clerk workplace | obrazovka člena instituce: fronta dotazů a případů, odpověď, předání, uzavření |
 | výměna úředníka | clerk swap | správce odebere člena instituce a přidá nového; odebraný nové zprávy nevidí |
+| Medvěd | assistant | asistent, který odpovídá textem i hlasem jen z veřejného obsahu a vždy s odkazem na zdroj |
+| připravená odpověď | stored answer | předem napsaná odpověď Medvěda na častou otázku; použije se bez klíče, po stropu útraty nebo při výpadku API |
+| předání na radnici | handoff | když Medvěd neví, nabídne předvyplněný veřejný dotaz na radnici |
+| strop útraty | daily budget | kolik smí demo za den utratit za AI; po něm se API nevolá |
+| fronta moderátora | moderation queue | příspěvky, které čekají na posouzení moderátorem, třeba když API nejde |
+| pravidla platformy | platform rules | veřejný seznam toho, co a proč moderátor označí |
+| server MCP | MCP server | rozhraní, přes které jiní AI asistenti čtou veřejná data dema; nic nezapisuje |

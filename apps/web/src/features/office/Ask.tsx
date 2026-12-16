@@ -84,8 +84,10 @@ export default function Ask() {
   const identity = useIdentity();
   const { create } = useRecords();
   const navigate = useNavigate();
-  const [title, setTitle] = useState('');
-  const [text, setText] = useState('');
+  // Pre-filled from Medvěd when he does not know (package 12): ?dotaz=…&text=…
+  const [prefill] = useSearchParams();
+  const [title, setTitle] = useState(() => (prefill.get('dotaz') ?? '').slice(0, 200));
+  const [text, setText] = useState(() => (prefill.get('text') ?? '').slice(0, 3000));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const choice = useDepartmentChoice(`${title} ${text}`);

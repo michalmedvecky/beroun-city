@@ -11,7 +11,7 @@
  * when one fits, and the result says so.
  */
 import { AiError, type AiClient } from './ai.js';
-import { Budget, estimateTokens } from './budget.js';
+import { estimateTokens, type Budget } from './budget.js';
 import type { AiConfig } from './config.js';
 import {
   INSTRUCTIONS,
@@ -213,7 +213,11 @@ export class AssistantEngine {
     let response;
     try {
       response = await this.client.stream(
-        { instructions: sent.instructions, input: sent.input, maxOutputTokens: sent.maxOutputTokens },
+        {
+          instructions: sent.instructions,
+          input: sent.input,
+          maxOutputTokens: sent.maxOutputTokens,
+        },
         (delta) => {
           if (flowing) {
             emit({ type: 'delta', text: delta });
@@ -258,6 +262,12 @@ export class AssistantEngine {
         related: this.toSources(hits.slice(0, 3)),
       };
     }
-    return { ...common, mode: 'live', text, sources: this.toSources(hits, cited), handoff: common.handoff };
+    return {
+      ...common,
+      mode: 'live',
+      text,
+      sources: this.toSources(hits, cited),
+      handoff: common.handoff,
+    };
   }
 }

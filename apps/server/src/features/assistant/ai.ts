@@ -46,14 +46,19 @@ export class AiError extends Error {
   }
 }
 
-function usageOf(raw: { input_tokens?: number; output_tokens?: number } | null | undefined): Usage | null {
+function usageOf(
+  raw: { input_tokens?: number; output_tokens?: number } | null | undefined,
+): Usage | null {
   if (!raw || typeof raw.input_tokens !== 'number' || typeof raw.output_tokens !== 'number') {
     return null;
   }
   return { inputTokens: raw.input_tokens, outputTokens: raw.output_tokens };
 }
 
-export function createOpenAiClient(config: AiConfig, env: NodeJS.ProcessEnv = process.env): AiClient | null {
+export function createOpenAiClient(
+  config: AiConfig,
+  env: NodeJS.ProcessEnv = process.env,
+): AiClient | null {
   if (!config.apiKey) return null;
   const client = new OpenAI({
     apiKey: config.apiKey,
@@ -70,7 +75,10 @@ export function createOpenAiClient(config: AiConfig, env: NodeJS.ProcessEnv = pr
         : null;
     const name = error instanceof Error ? error.constructor.name : 'Error';
     const message = error instanceof Error ? error.message : String(error);
-    throw new AiError(redact(`${name}${status ? ` ${status}` : ''}: ${message}`, config).slice(0, 300), status);
+    throw new AiError(
+      redact(`${name}${status ? ` ${status}` : ''}: ${message}`, config).slice(0, 300),
+      status,
+    );
   };
 
   const params = (request: TextRequest) => ({
@@ -111,14 +119,21 @@ export function createOpenAiClient(config: AiConfig, env: NodeJS.ProcessEnv = pr
     async complete(request) {
       try {
         const response = await client.responses.create(params(request));
-        return { text: response.output_text, usage: usageOf(response.usage), model: response.model };
+        return {
+          text: response.output_text,
+          usage: usageOf(response.usage),
+          model: response.model,
+        };
       } catch (error) {
         return fail(error);
       }
     },
     async moderate(text) {
       try {
-        const response = await client.moderations.create({ model: config.moderationModel, input: text });
+        const response = await client.moderations.create({
+          model: config.moderationModel,
+          input: text,
+        });
         const result = response.results[0];
         if (!result) throw new Error('Moderace nevrátila výsledek.');
         return {

@@ -72,7 +72,11 @@ export function collectRecordSources(records: RecordService, instance: string): 
       id: item.hash,
       kind: 'imported',
       title: body.title,
-      text: [body.summary, body.text, body.publishedAt ? `Zveřejněno ${dateWords(body.publishedAt)}.` : '']
+      text: [
+        body.summary,
+        body.text,
+        body.publishedAt ? `Zveřejněno ${dateWords(body.publishedAt)}.` : '',
+      ]
         .filter(Boolean)
         .join('\n'),
       url: body.url,
@@ -178,7 +182,10 @@ export function collectTransportSources(dataDir: string | null): SourceDoc[] {
     if (d.headsign) entry.headsigns.add(d.headsign);
     byRoute.set(d.routeId, entry);
   }
-  const source = content.source ?? { name: 'PID, jízdní řády (CC BY 4.0)', url: 'https://pid.cz/o-systemu/opendata/' };
+  const source = content.source ?? {
+    name: 'PID, jízdní řády (CC BY 4.0)',
+    url: 'https://pid.cz/o-systemu/opendata/',
+  };
   return transport.routes.map((route) => {
     const entry = byRoute.get(route.id);
     return {
@@ -186,7 +193,9 @@ export function collectTransportSources(dataDir: string | null): SourceDoc[] {
       kind: 'transport' as const,
       title: `Linka ${route.shortName}${route.longName ? `: ${route.longName}` : ''}`,
       text: [
-        entry?.stops.size ? `Zastávky v okolí Berouna: ${[...entry.stops].slice(0, 40).join(', ')}.` : '',
+        entry?.stops.size
+          ? `Zastávky v okolí Berouna: ${[...entry.stops].slice(0, 40).join(', ')}.`
+          : '',
         entry?.headsigns.size ? `Směry: ${[...entry.headsigns].slice(0, 20).join(', ')}.` : '',
         'Spoj, vlak, autobus, jízdní řád, odjezdy.',
       ]

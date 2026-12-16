@@ -24,7 +24,11 @@ export const RULES_VERSION = 'pravidla-2026-12';
 
 export const PLATFORM_RULES: readonly { value: LabelValue; name: string; rule: string }[] = [
   { value: 'ok', name: 'v pořádku', rule: 'Nic z níže uvedeného. Příspěvek se ukazuje normálně.' },
-  { value: 'insult', name: 'urážka', rule: 'Osobní urážka, nadávka nebo nenávist vůči člověku či skupině.' },
+  {
+    value: 'insult',
+    name: 'urážka',
+    rule: 'Osobní urážka, nadávka nebo nenávist vůči člověku či skupině.',
+  },
   { value: 'threat', name: 'výhrůžka', rule: 'Výhrůžka, popis nebo oslava násilí.' },
   { value: 'nudity', name: 'nevhodný obrázek', rule: 'Sexuální obsah.' },
   { value: 'spam', name: 'reklama nebo spam', rule: 'Hromadná reklama, podvod, lákání na odkazy.' },
@@ -45,7 +49,10 @@ export const PLATFORM_RULES: readonly { value: LabelValue; name: string; rule: s
   },
 ];
 
-const NAME = Object.fromEntries(PLATFORM_RULES.map((r) => [r.value, r.name])) as Record<string, string>;
+const NAME = Object.fromEntries(PLATFORM_RULES.map((r) => [r.value, r.name])) as Record<
+  string,
+  string
+>;
 
 /** Moderation category of OpenAI -> label of the platform. First match wins. */
 const CATEGORY_MAP: readonly [string, LabelValue][] = [
@@ -89,7 +96,8 @@ function parseRules(text: string): { value: LabelValue; reason: string } | null 
     if (!value) return null;
     return {
       value,
-      reason: typeof parsed.reason === 'string' ? parsed.reason.slice(0, 300) : NAME[value] ?? value,
+      reason:
+        typeof parsed.reason === 'string' ? parsed.reason.slice(0, 300) : (NAME[value] ?? value),
     };
   } catch {
     return null;
@@ -116,8 +124,16 @@ export function wordListClassifier(): Classifier {
       return {
         kind: 'decided',
         decision: hit
-          ? { value: hit.value, reason: `Zástupka moderátora (seznam slov): ${hit.reason}`, model: 'seznam-slov-zastupka' }
-          : { value: 'ok', reason: 'Zástupka moderátora (seznam slov) nic nenašla.', model: 'seznam-slov-zastupka' },
+          ? {
+              value: hit.value,
+              reason: `Zástupka moderátora (seznam slov): ${hit.reason}`,
+              model: 'seznam-slov-zastupka',
+            }
+          : {
+              value: 'ok',
+              reason: 'Zástupka moderátora (seznam slov) nic nenašla.',
+              model: 'seznam-slov-zastupka',
+            },
       };
     },
   };
@@ -156,20 +172,29 @@ export function openAiClassifier(client: AiClient, config: AiConfig, budget: Bud
           kind: 'decided',
           decision: {
             value: 'ok',
-            reason: 'Moderační rozhraní nic nenašlo. Pravidla platformy dnes neposouzena, denní strop útraty je vyčerpaný.',
+            reason:
+              'Moderační rozhraní nic nenašlo. Pravidla platformy dnes neposouzena, denní strop útraty je vyčerpaný.',
             model: `${moderation.model}; bez pravidel (strop)`,
           },
         };
       }
       try {
-        const result = await client.complete({ instructions: RULES_INSTRUCTIONS, input, maxOutputTokens: 120 });
+        const result = await client.complete({
+          instructions: RULES_INSTRUCTIONS,
+          input,
+          maxOutputTokens: 120,
+        });
         budget.settle(reservation, result.usage);
-        const rules = parseRules(result.text) ?? { value: 'ok' as const, reason: 'Odpověď modelu nešla přečíst, nechávám příspěvek být.' };
+        const rules = parseRules(result.text) ?? {
+          value: 'ok' as const,
+          reason: 'Odpověď modelu nešla přečíst, nechávám příspěvek být.',
+        };
         return {
           kind: 'decided',
           decision: {
             value: rules.value,
-            reason: rules.value === 'ok' ? 'AI moderátor nic nenašel.' : `AI moderátor: ${rules.reason}`,
+            reason:
+              rules.value === 'ok' ? 'AI moderátor nic nenašel.' : `AI moderátor: ${rules.reason}`,
             model: `${moderation.model}; ${result.model}; ${RULES_VERSION}`,
           },
         };

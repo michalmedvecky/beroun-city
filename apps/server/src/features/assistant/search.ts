@@ -16,14 +16,14 @@ export interface SearchHit {
   doc: SourceDoc;
   /** Part of the text that matches the question best. */
   excerpt: string;
-  /** Share of distinct question stems found in the document, 0..1. */
+  /** Share of the question's words found in the document, weighted by rarity, 0..1. */
   coverage: number;
   score: number;
 }
 
 export interface SearchOptions {
   limit?: number;
-  /** Minimal coverage of the question's words. Default 0.5. */
+  /** Minimal weighted coverage of the question's words. Default 0.4. */
   minCoverage?: number;
   /** Characters of one excerpt. Default 700. */
   excerptChars?: number;
@@ -115,7 +115,7 @@ export class SourceIndex {
 
   search(question: string, options: SearchOptions = {}): SearchHit[] {
     const limit = options.limit ?? 5;
-    const minCoverage = options.minCoverage ?? 0.5;
+    const minCoverage = options.minCoverage ?? 0.4;
     const size = options.excerptChars ?? 700;
     const unique = [...new Set(stems(question))].filter((s) => /^[a-z0-9]+$/.test(s));
     if (unique.length === 0) return [];
@@ -129,13 +129,24 @@ export class SourceIndex {
       )
       .all(match) as { id: string; title: string; body: string; score: number }[];
     const questionStems = new Set(unique);
+    // Coverage is weighted by how rare a word is in the material (IDF): a hit on
+    // "Beroun", which is everywhere, counts less than a hit on "rozhledna".
+    const total = this.docs.size || 1;
+    const countStmt = db.prepare('SELECT COUNT(*) AS n FROM docs WHERE docs MATCH ?');
+    const weight = new Map(
+      unique.map((s) => {
+        const { n } = countStmt.get(s.length >= 4 ? `${s}*` : s) as { n: number };
+        return [s, Math.log(1 + total / Math.max(n, 0.5))];
+      }),
+    );
+    const all = unique.reduce((sum, s) => sum + (weight.get(s) ?? 0), 0) || 1;
     const hits: SearchHit[] = [];
     for (const row of rows) {
       const own = `${row.title} ${row.body}`.split(' ');
       const found = unique.filter((s) =>
         own.some((word) => (s.length >= 4 ? word.startsWith(s) : word === s)),
       );
-      const coverage = found.length / unique.length;
+      const coverage = found.reduce((sum, s) => sum + (weight.get(s) ?? 0), 0) / all;
       if (coverage < minCoverage) continue;
       const doc = this.docs.get(row.id);
       if (!doc) continue;

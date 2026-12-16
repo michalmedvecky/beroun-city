@@ -16,7 +16,10 @@ export interface AiServices {
 const shared = new WeakMap<RecordService, AiServices>();
 
 /** The services of this record service; created on first use from the environment. */
-export function aiServices(records: RecordService, env: NodeJS.ProcessEnv = process.env): AiServices {
+export function aiServices(
+  records: RecordService,
+  env: NodeJS.ProcessEnv = process.env,
+): AiServices {
   let services = shared.get(records);
   if (!services) {
     const config = readAiConfig(env);
