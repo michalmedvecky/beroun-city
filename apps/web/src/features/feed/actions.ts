@@ -2,6 +2,7 @@
 import { useCallback } from 'react';
 import { useRecords } from '../../records/useRecords';
 import { recordsClient } from '../../records/client';
+import { useMessaging } from '../messages/useMessaging';
 import type { BodyOf } from '@beroun/records';
 
 export type ReactionValue = BodyOf<'reaction'>['value'];
@@ -14,6 +15,7 @@ export const REACTIONS: { value: ReactionValue; icon: string; label: string }[] 
 
 export function usePostActions() {
   const { create, instance } = useRecords();
+  const { open, send } = useMessaging();
 
   const react = useCallback(
     (subject: string, value: ReactionValue) => create('reaction', { subject, value }),
@@ -26,22 +28,17 @@ export function usePostActions() {
     [create],
   );
   /**
-   * "Poslat kámošům". Package 07 (messages) is not here yet, so this writes one
-   * plain private message envelope per friend, readable by that friend only
-   * (not encrypted). Package 07 can replace this function.
+   * "Poslat kámošům": one message per friend in the ordinary private
+   * conversation with that friend (package 07). Not encrypted in the demo.
    */
   const share = useCallback(
-    async (friends: readonly string[], me: string, text: string) => {
+    async (friends: readonly string[], _me: string, text: string) => {
       for (const friend of friends) {
-        const pair = [me, friend].sort().map((id) => id.slice(-8));
-        await create(
-          'messageEnvelope',
-          { conversation: `deni-${pair.join('-')}`, encoding: 'plain', payload: text },
-          { visibility: 'private', audience: [friend] },
-        );
+        const chat = await open({ with: [friend] });
+        await send(chat, { v: 1, t: 'text', text });
       }
     },
-    [create],
+    [open, send],
   );
   return { react, retract, appeal, share, instance, client: recordsClient };
 }

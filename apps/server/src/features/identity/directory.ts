@@ -104,14 +104,17 @@ export function directoryRoutes(ctx: ServerContext): Hono {
     });
     if (persona.institution) {
       const institution = await findOrFoundInstitution(records, instance, persona.institution.body);
-      await ensureMember(
-        records,
-        instance,
-        institution.id,
-        viewer.identity,
-        persona.institution.role,
-        persona.institution.title,
-      );
+      // A character that the admin of the institution removed stays removed (package 07: swapping a clerk).
+      if (records.memberRole(institution.id, viewer.identity) !== 'removed') {
+        await ensureMember(
+          records,
+          instance,
+          institution.id,
+          viewer.identity,
+          persona.institution.role,
+          persona.institution.title,
+        );
+      }
     }
     return c.json({ identity: viewer.identity, tier: persona.tier });
   });
