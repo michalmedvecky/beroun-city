@@ -1,6 +1,8 @@
 import { lazy } from 'react';
 import { exampleXRay } from './example/xray';
 import { identityXRay } from './identity/xray';
+import { messagesXRay } from './messages/xray';
+import { officeXRay } from './office/xray';
 import type { FeatureDefinition } from './types';
 
 /**
@@ -19,6 +21,24 @@ export const FEATURES: readonly FeatureDefinition[] = [
     audience: 'everyone',
     screen: lazy(() => import('./identity/IdentityScreen')),
     xray: identityXRay,
+  },
+  {
+    id: 'messages',
+    title: 'Zprávy',
+    icon: '💬',
+    path: 'zpravy',
+    audience: 'everyone',
+    screen: lazy(() => import('./messages/MessagesScreen')),
+    xray: messagesXRay,
+  },
+  {
+    id: 'office',
+    title: 'Úřad',
+    icon: '🏛️',
+    path: 'urad',
+    audience: 'everyone',
+    screen: lazy(() => import('./office/OfficeScreen')),
+    xray: officeXRay,
   },
   {
     id: 'example',

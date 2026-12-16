@@ -108,3 +108,9 @@ Dokumentace je česky, názvy v kódu anglicky. Tato tabulka drží jeden pojem 
 | revokace | revocation | záznam „klíč neplatí od okamžiku T“, v aplikaci zamknutí klíče |
 | obnova | recovery | připojení nového klíče k identitě po ztrátě mobilu |
 | zánik anonymní identity | anonymous expiry | zamčení klíčů anonymní identity, kterou nikdo dlouho nepoužil |
+| konverzace | conversation | soukromá domluva dvou lidí nebo skupiny; zprávy mají společné číslo konverzace |
+| karta ve zprávě | message card | nabídka, QR platba nebo přesné místo vložené do konverzace |
+| dotaz na radnici | public question | veřejný dotaz na instituci s veřejnou odpovědí (výchozí cesta k úřadu) |
+| případ | case | soukromá konverzace občana s institucí se stavem otevřeno a uzavřeno |
+| pracoviště úředníka | clerk workplace | obrazovka člena instituce: fronta dotazů a případů, odpověď, předání, uzavření |
+| výměna úředníka | clerk swap | správce odebere člena instituce a přidá nového; odebraný nové zprávy nevidí |
