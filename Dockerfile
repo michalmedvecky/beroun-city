@@ -6,9 +6,12 @@
 # Run:    docker compose up   (see compose.yaml and docs/provoz.md)
 
 ARG NODE_VERSION=22
+# Where the official Node image comes from. Docker Hub by default; any mirror of the
+# official images works (CI uses the public mirror at public.ecr.aws/docker/library/node).
+ARG NODE_IMAGE=node
 ARG PNPM_VERSION=10.28.0
 
-FROM node:${NODE_VERSION}-bookworm-slim AS build
+FROM ${NODE_IMAGE}:${NODE_VERSION}-bookworm-slim AS build
 ARG PNPM_VERSION
 ENV CI=true
 RUN npm install --global pnpm@${PNPM_VERSION}
@@ -20,7 +23,7 @@ COPY . .
 RUN pnpm install --frozen-lockfile --offline
 RUN pnpm build
 
-FROM node:${NODE_VERSION}-bookworm-slim AS runtime
+FROM ${NODE_IMAGE}:${NODE_VERSION}-bookworm-slim AS runtime
 ARG PNPM_VERSION
 ARG APP_VERSION=dev
 RUN npm install --global pnpm@${PNPM_VERSION} \

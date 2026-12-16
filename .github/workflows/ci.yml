@@ -81,7 +81,8 @@ jobs:
           echo "package.json: $want, Dockerfile: $have"
           test "$want" = "$have"
       - name: Sestavení obrazu
-        run: docker build --progress=plain --build-arg APP_VERSION="$GITHUB_SHA" -t beroun-demo:ci . 2>&1 | tee build.log
+        # The base image comes from the public mirror of the official images: the runner could not get a Docker Hub token.
+        run: docker build --progress=plain --build-arg NODE_IMAGE=public.ecr.aws/docker/library/node --build-arg APP_VERSION="$GITHUB_SHA" -t beroun-demo:ci . 2>&1 | tee build.log
         shell: bash
       - name: V obrazu ani v logu sestavení není převzatý obsah ani databáze
         run: |
