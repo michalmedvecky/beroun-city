@@ -94,6 +94,11 @@
   text-align: center;
 }
 
+.contained {
+  position: absolute;
+  z-index: 10;
+}
+
 .takeoverLevel {
   margin: 0;
   font-size: var(--font-size-xl);

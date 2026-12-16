@@ -3,6 +3,7 @@
  * moment of the call (`service.now()`), so "tomorrow's event" is always tomorrow.
  */
 import { seedCommunity } from './community.js';
+import { seedHours } from './hours.js';
 import { seedFriendships, seedIdentities } from './identities.js';
 import { buildManifest, type SeedManifest } from './manifest.js';
 import { seedMarket } from './market.js';
@@ -28,7 +29,8 @@ export async function seedWorld(
   const friends = await seedFriendships(w);
   await seedSocial(w);
   await seedMarket(w, friends);
-  await seedCommunity(w);
+  await seedCommunity(w, friends);
+  await seedHours(w);
   await seedTownHall(w);
   await seedVoting(w);
   if (options.placeholders?.length) await seedPlaceholders(w, options.placeholders);

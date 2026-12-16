@@ -49,3 +49,82 @@ jobs:
           name: playwright-report
           path: apps/web/playwright-report
           retention-days: 7
+
+  audit:
+    name: Kontrola závislostí
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      # No dependency cache here: nothing gets installed, so there is nothing to save.
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Všechny známé zranitelnosti (jen výpis)
+        run: pnpm audit || true
+      - name: Selže při vysoké nebo kritické zranitelnosti v nasazovaných závislostech
+        run: pnpm audit --prod --audit-level=high
+
+  image:
+    name: Kontejner (sestavení, spuštění, uzavřenost, zátěž)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SMOKE_CODE: ci-smoke-code-not-a-secret
+    steps:
+      - uses: actions/checkout@v7
+      - name: Verze pnpm v Dockerfile a v package.json je stejná
+        run: |
+          want=$(node -p "require('./package.json').packageManager.split('@')[1]")
+          have=$(sed -n 's/^ARG PNPM_VERSION=//p' Dockerfile | head -1)
+          echo "package.json: $want, Dockerfile: $have"
+          test "$want" = "$have"
+      - name: Sestavení obrazu
+        # The base image comes from the public mirror of the official images: the runner could not get a Docker Hub token.
+        run: docker build --progress=plain --build-arg NODE_IMAGE=public.ecr.aws/docker/library/node --build-arg APP_VERSION="$GITHUB_SHA" -t beroun-demo:ci . 2>&1 | tee build.log
+        shell: bash
+      - name: V obrazu ani v logu sestavení není převzatý obsah ani databáze
+        run: |
+          docker images beroun-demo:ci
+          docker run --rm --entrypoint sh beroun-demo:ci -c '
+            test ! -e /app/data || { echo "V obrazu je /app/data"; exit 1; }
+            found=$(find / -xdev \( -name "*.sqlite" -o -name "*.sqlite-wal" -o -name ".env" \) -not -path "*/node_modules/*" 2>/dev/null)
+            test -z "$found" || { echo "V obrazu jsou soubory: $found"; exit 1; }'
+          if grep -E "data/(import|open|seed)|records\.sqlite" build.log; then
+            echo "Log sestavení zmiňuje data"; exit 1
+          fi
+          echo "V pořádku."
+      - name: Spuštění jedním příkazem
+        run: |
+          docker run -d --name demo -p 8787:8787 -v ci-data:/data \
+            -e DEMO_ACCESS_CODE="$SMOKE_CODE" beroun-demo:ci
+          for i in $(seq 1 90); do
+            status=$(docker inspect -f '{{.State.Health.Status}}' demo)
+            echo "zdraví: $status"
+            test "$status" = healthy && break
+            sleep 2
+          done
+          test "$status" = healthy
+          curl -fsS http://localhost:8787/api/health; echo
+          echo "bez kódu:"; curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8787/api/records
+      - name: Uzavřenost zvenku (bez kódu nic, s kódem otevřeno, zákaz indexování, MCP)
+        run: |
+          docker exec demo pnpm --silent check:closed --url http://127.0.0.1:8787 --code "$SMOKE_CODE"
+          curl -sI http://localhost:8787/ | grep -i x-robots-tag
+      - name: Zátěž 30 telefonů (20 s, výsledek je v logu)
+        run: docker exec demo pnpm --silent load --url http://127.0.0.1:8787 --code "$SMOKE_CODE" --phones 30 --seconds 20
+      - name: Záloha a obnova
+        run: |
+          docker exec demo pnpm --silent backup --out /tmp/zalohy
+          docker exec demo sh -c 'ls -l /tmp/zalohy && ls /data'
+          # Obnova do jiné složky, aby neběžícímu stavu nic nevadilo.
+          docker exec -e DATA_DIR=/tmp/obnova demo pnpm --silent restore /tmp/zalohy/$(docker exec demo ls /tmp/zalohy | head -1)
+      - name: Po restartu jsou data na svazku
+        run: |
+          docker restart demo
+          for i in $(seq 1 60); do curl -fsS http://localhost:8787/api/health >/dev/null 2>&1 && break; sleep 2; done
+          docker exec demo sh -c 'test -e /data/records.sqlite && echo "databáze na svazku je"'
+      - name: Log kontejneru
+        if: always()
+        run: docker logs demo 2>&1 | tail -80

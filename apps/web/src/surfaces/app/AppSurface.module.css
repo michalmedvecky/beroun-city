@@ -18,6 +18,11 @@
   font-size: var(--font-size-xl);
 }
 
+.sectionTitle {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--font-size-lg);
+}
+
 .tiles {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

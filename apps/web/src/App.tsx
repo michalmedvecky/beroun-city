@@ -4,6 +4,7 @@ import { BrowserRouter, Route, Routes } from 'react-router';
 import { AccessGate } from './access/AccessGate';
 import { DemoStateProvider } from './demo/DemoState';
 import { IdentityRuntime } from './identity/useIdentity';
+import { PresentationRuntime } from './features/presentation/pulse';
 
 const WebSurface = lazy(() => import('./surfaces/web/WebSurface'));
 const AppSurface = lazy(() => import('./surfaces/app/AppSurface'));
@@ -16,6 +17,7 @@ export function App() {
       <ToastProvider>
         <AccessGate>
           <IdentityRuntime />
+          <PresentationRuntime />
           <BrowserRouter>
             <Suspense fallback={null}>
               <Routes>

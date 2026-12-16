@@ -1,0 +1,81 @@
+name: Nasazení
+
+# Nedělá nic, dokud zadavatel nepřidá proměnné a tajné hodnoty (viz docs/provoz.md, oddíl
+# Průběžné nasazování). Spouští se po zelené kontrole na main a jen když je v repozitáři
+# proměnná DEPLOY_ENABLED=true. Bez ní se job přeskočí a kontrola zůstává zelená.
+on:
+  workflow_run:
+    workflows: ['Kontrola']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Nasadit main
+    if: >-
+      vars.DEPLOY_ENABLED == 'true' &&
+      (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - name: Obraz do GitHub Container Registry
+        env:
+          SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          echo "IMAGE=$image" >> "$GITHUB_ENV"
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker build --build-arg APP_VERSION="$SHA" -t "$image:$SHA" -t "$image:latest" .
+          docker push "$image:$SHA"
+          docker push "$image:latest"
+
+      # Možnost A: vlastní server (VPS) s Dockerem a souborem compose.yaml, přes SSH.
+      # Potřebuje proměnné DEPLOY_TARGET=ssh, DEPLOY_HOST, DEPLOY_USER, DEPLOY_PATH
+      # a tajné hodnoty DEPLOY_SSH_KEY, DEPLOY_KNOWN_HOSTS, GHCR_PULL_TOKEN.
+      - name: Nasazení přes SSH
+        if: vars.DEPLOY_TARGET == 'ssh'
+        env:
+          SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          PULL_TOKEN: ${{ secrets.GHCR_PULL_TOKEN }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/id_deploy "${{ vars.DEPLOY_USER }}@${{ vars.DEPLOY_HOST }}" \
+            "echo '$PULL_TOKEN' | docker login ghcr.io -u '${{ github.actor }}' --password-stdin && \
+             cd '${{ vars.DEPLOY_PATH }}' && \
+             DEMO_IMAGE='$IMAGE:$SHA' APP_VERSION='$SHA' docker compose pull app && \
+             DEMO_IMAGE='$IMAGE:$SHA' APP_VERSION='$SHA' docker compose up -d --no-build"
+
+      # Možnost B: Fly.io. Potřebuje DEPLOY_TARGET=fly, FLY_APP a tajnou hodnotu FLY_API_TOKEN.
+      # Obraz musí být pro Fly dostupný, proto se nasazuje ze zdroje (Dockerfile) na jejich staviteli.
+      - name: Nasazení na Fly.io
+        if: vars.DEPLOY_TARGET == 'fly'
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+          SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          curl -fsSL https://fly.io/install.sh | sh
+          "$HOME/.fly/bin/flyctl" deploy --remote-only \
+            --app "${{ vars.FLY_APP }}" --build-arg APP_VERSION="$SHA"
+
+      # Možnost C: Railway staví z Dockerfile sám po změně main; tady nic nenasazujeme.
+
+      - name: Kontrola uzavřenosti nasazeného dema
+        if: vars.DEPLOY_URL != ''
+        run: |
+          docker run --rm --entrypoint pnpm "$IMAGE:latest" --silent check:closed --url "${{ vars.DEPLOY_URL }}"

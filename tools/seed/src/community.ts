@@ -16,7 +16,10 @@ export interface EventRef {
   instance: InstanceId;
 }
 
-export async function seedCommunity(w: World): Promise<{ events: EventRef[] }> {
+export async function seedCommunity(
+  w: World,
+  friends: ReadonlyMap<string, ReadonlySet<string>> = new Map(),
+): Promise<{ events: EventRef[] }> {
   const events: EventRef[] = [];
 
   // Clubs: the public page of each club.
@@ -115,7 +118,13 @@ export async function seedCommunity(w: World): Promise<{ events: EventRef[] }> {
         person.spec.slug,
         'attendance',
         { event: event.hash, status: w.rng.chance(0.9) ? 'going' : 'notGoing' },
-        { at, instance: event.instance },
+        {
+          at,
+          instance: event.instance,
+          // "Jdu taky" is private: only the friends at the time of the tap see it (package 10).
+          visibility: 'private',
+          audience: [...(friends.get(person.spec.slug) ?? [])].map((slug) => w.actor(slug).id),
+        },
       );
     }
   }
@@ -123,7 +132,7 @@ export async function seedCommunity(w: World): Promise<{ events: EventRef[] }> {
   // Challenges and badges.
   const challengeRefs = new Map<
     string,
-    { hash: string; issuer: Actor; badges: readonly (readonly [string, string])[] }
+    { hash: string; issuer: Actor; org: string; badges: readonly (readonly [string, string])[] }
   >();
   for (const challenge of CHALLENGES) {
     const issuer = w.members(challenge.org)[0];
@@ -141,7 +150,12 @@ export async function seedCommunity(w: World): Promise<{ events: EventRef[] }> {
       },
       { at: Math.min(startsAt, w.t0), forOrg: challenge.org },
     );
-    challengeRefs.set(challenge.title, { hash, issuer, badges: challenge.badges });
+    challengeRefs.set(challenge.title, {
+      hash,
+      issuer,
+      org: w.org(challenge.org).id,
+      badges: challenge.badges,
+    });
   }
   const earners = w.peopleIn('beroun').filter((a) => a.spec.ageGroup !== 'under13');
   for (const person of earners) {
@@ -152,7 +166,8 @@ export async function seedCommunity(w: World): Promise<{ events: EventRef[] }> {
       const at = w.agoBetween(1 * HOUR, 12 * DAY);
       const code = await createSignedCode(
         'badge',
-        { badge: id, challenge: challenge.hash },
+        // The badge comes from the organizing institution; one of its members signs the code.
+        { issuer: challenge.org, badge: id, challenge: challenge.hash },
         challenge.issuer.signer,
         { ttlSeconds: Math.ceil((w.t0 - at) / 1000) + 3600, now: new Date(at) },
       );
@@ -160,7 +175,7 @@ export async function seedCommunity(w: World): Promise<{ events: EventRef[] }> {
         person.spec.slug,
         'badge',
         {
-          issuer: challenge.issuer.id,
+          issuer: challenge.org,
           badge: id,
           challenge: challenge.hash,
           code,

@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readSecurityConfig, type SecurityConfig } from './security.js';
 
 export interface InstanceConfig {
   /** Stable id used in records, e.g. `beroun`. */
@@ -51,6 +52,8 @@ export interface ServerConfig {
   /** Directory with the built web client, or null when it has not been built. */
   webDistDir: string | null;
   records: RecordsConfig;
+  /** Limits and proxy settings (package 15). Defaults when missing, so tests need not set it. */
+  security?: SecurityConfig;
 }
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -169,5 +172,6 @@ export function readConfig(env: NodeJS.ProcessEnv = process.env): ServerConfig {
     port,
     webDistDir: existsSync(resolve(webDistDir, 'index.html')) ? webDistDir : null,
     records: readRecordsConfig(env),
+    security: readSecurityConfig(env),
   };
 }

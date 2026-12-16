@@ -15,7 +15,8 @@ export function useDepartmentChoice(text: string) {
   const [search] = useSearchParams();
   const { departments, loaded } = useDepartments();
   const [topic, setTopic] = useState(search.get('tema') ?? 'jine');
-  const [chosen, setChosen] = useState('');
+  // ?odbor=<institution id> from the city web picks the department (package 14).
+  const [chosen, setChosen] = useState(search.get('odbor') ?? '');
   const suggested = useMemo(
     () => suggestDepartment(topic, departments, text),
     [topic, departments, text],

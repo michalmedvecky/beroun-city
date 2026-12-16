@@ -101,7 +101,7 @@ export const detailXRay = defineXRay({
     'server odmítne rezervaci mimo pravidla majitele, obsazený termín, další rezervaci před zaplacením a reakci dítěte do 15 let bez souhlasu rodiče',
   ],
   simulated: [
-    'tlačítko „Napsat“ otevře zástupku: konverzace patří balíku Zprávy a úřad, karty (QR platba, přesné místo) se zatím jen ukládají v telefonu',
+    'tlačítko „Napsat“ otevře soukromou konverzaci, která v demu NENÍ šifrovaná; karta QR platby jen nese text pro QR, nic se neplatí',
     PAYMENT_NAOKO,
     'rezervaci sdílené nabíječky potvrzuje telefon majitele podle pravidel, jen dokud je aplikace otevřená',
     'nahlášení vidíš jen ty, pohled moderátora na hlášení v demu zatím není',

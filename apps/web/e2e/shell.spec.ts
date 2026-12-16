@@ -23,7 +23,7 @@ test.describe('kostra', () => {
 
     await surfaces.getByRole('link', { name: 'Displej' }).click();
     await expect(page).toHaveURL(/\/displej$/);
-    await expect(page.getByText('Tady poběží živé dění z místnosti.')).toBeVisible();
+    await expect(page.getByTestId('display')).toBeVisible();
     await expect(page.getByTestId('demo-banner')).toContainText('Neoficiální demo');
     await expectNoHorizontalScroll(page);
 
@@ -71,11 +71,11 @@ test.describe('kostra', () => {
     await expect(page.getByTestId('role-switcher')).toHaveAccessibleName(/Role: Senior/);
   });
 
-  test('ukázková funkce je v navigaci a má funkční rentgen', async ({ page }) => {
+  test('ukázková funkce je na rozcestí a má funkční rentgen', async ({ page }) => {
     await enterWithLink(page, '/app');
     await page
-      .getByRole('navigation', { name: 'Hlavní navigace' })
-      .getByRole('link', { name: 'Ukázka' })
+      .getByRole('main')
+      .getByRole('link', { name: /Ukázka/ })
       .click();
     await expect(page).toHaveURL(/\/app\/ukazka$/);
     await expect(page.getByRole('heading', { name: 'Ukázka', level: 1 })).toBeVisible();

@@ -1,12 +1,18 @@
 import { serve } from '@hono/node-server';
 import { createApp } from './app.js';
+import { readBackupConfig, startBackupJob } from './backup.js';
 import { loadDotEnv, readConfig } from './config.js';
 import { openRecordService, startRecordJobs } from './records/index.js';
 
 loadDotEnv();
 const config = readConfig();
 const records = await openRecordService(config.records);
-const stopJobs = startRecordJobs(records);
+const stopRecordJobs = startRecordJobs(records);
+const stopBackups = startBackupJob(records, readBackupConfig(config.records));
+const stopJobs = () => {
+  stopRecordJobs();
+  stopBackups();
+};
 const app = createApp(config, { records });
 
 if (records.keys.generated.length) {

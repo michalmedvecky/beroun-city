@@ -1,0 +1,55 @@
+# Demo v jednom příkazu:  DEMO_ACCESS_CODE=moje-heslo docker compose up --build
+# Na serveru s doménou a HTTPS přidej profil "https":  docker compose --profile https up -d
+# Nastavení je jen v proměnných prostředí (soubor .env vedle tohoto souboru), viz .env.example
+# a docs/provoz.md.
+name: beroun-demo
+
+services:
+  app:
+    build:
+      context: .
+      args:
+        APP_VERSION: ${APP_VERSION:-dev}
+    image: ${DEMO_IMAGE:-beroun-demo:local}
+    init: true
+    restart: unless-stopped
+    environment:
+      DEMO_ACCESS_CODE: ${DEMO_ACCESS_CODE:?Nastav DEMO_ACCESS_CODE (přístupový kód dema)}
+      PORT: 8787
+      DATA_DIR: /data
+      # Za Caddy z profilu "https" je před serverem jedna brána (TRUST_PROXY_HOPS=1).
+      TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-0}
+      APP_VERSION: ${APP_VERSION:-dev}
+    # Ostatní nastavení (OpenAI, S3, klíče, prahy) se předá celým souborem .env, když existuje.
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - demo-data:/data
+    ports:
+      # Jen místní adresa. Ven vede Caddy (profil https), nebo si adresu přepiš v BIND_ADDRESS.
+      - '${BIND_ADDRESS:-127.0.0.1}:${APP_PORT:-8787}:8787'
+
+  # HTTPS a HTTP/2 před serverem. Živé změny běží jedním dlouhým spojením a HTTP/2 odstraní
+  # limit asi šesti spojení na server v prohlížeči. Certifikát si Caddy vyřídí sám.
+  caddy:
+    profiles: ['https']
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - app
+    environment:
+      DEMO_DOMAIN: ${DEMO_DOMAIN:?Nastav DEMO_DOMAIN (adresa dema, např. demo.example.org)}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    ports:
+      - '80:80'
+      - '443:443'
+      - '443:443/udp'
+
+volumes:
+  demo-data:
+  caddy-data:
+  caddy-config:

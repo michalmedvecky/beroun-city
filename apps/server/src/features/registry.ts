@@ -15,6 +15,7 @@ import { officeRoutes } from './office/index.js';
 import { assistantRoutes } from './assistant/index.js';
 import { mcpRoutes } from './assistant/mcp.js';
 import { moderatorRoutes } from './moderator/index.js';
+import { presentationRoutes } from './presentation/index.js';
 
 /** What a server feature gets: the record service and the configuration. */
 export interface ServerContext {
@@ -54,4 +55,5 @@ export const SERVER_FEATURES: readonly ServerFeature[] = [
   { id: 'assistant', path: 'assistant', routes: (ctx) => assistantRoutes(ctx) },
   { id: 'moderator', path: 'moderator', routes: (ctx) => moderatorRoutes(ctx) },
   { id: 'mcp', path: 'mcp', routes: (ctx) => mcpRoutes(ctx) },
+  { id: 'presentation', path: 'presentation', routes: (ctx) => presentationRoutes(ctx) },
 ];

@@ -83,6 +83,6 @@ export const detailXRay = defineXRay({
   ],
   simulated: [
     'živá změna přijde těm, kdo byli kámoši v době klepnutí; kdo se stane kámošem později, jméno uvidí až po obnovení stránky',
-    'album nehlídá obsah fotek: moderaci přinese balík Dění',
+    'album nehlídá obsah fotek: moderátor čte jen text příspěvků, fotky a videa ne',
   ],
 });

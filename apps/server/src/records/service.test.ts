@@ -225,7 +225,7 @@ describe('agents and institutions', () => {
       { types: [RecordTypes.delegation.type], instances: ['beroun'] },
       null,
     );
-    expect(page.items).toHaveLength(4);
+    expect(page.items).toHaveLength(5);
     expect(await service.ensureDelegations()).toBe(0);
   });
 

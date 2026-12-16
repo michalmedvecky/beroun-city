@@ -1,0 +1,19 @@
+# Nothing of the working folder gets into the image except the source.
+# Imported content, databases, secrets and builds never do (package 15, item 6).
+.git
+.github
+.env
+.env.*
+!.env.example
+data
+**/data
+node_modules
+**/node_modules
+**/dist
+**/*.sqlite
+**/*.sqlite-*
+**/playwright-report
+**/test-results
+prototypy
+*.log
+.DS_Store
