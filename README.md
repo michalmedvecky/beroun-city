@@ -64,7 +64,7 @@ Otevři `http://localhost:5173/app?kod=<tvůj kód>`. Kód z odkazu tě pustí d
 | `/pruvodce` | průvodce okresem |
 | `/displej` | displej na plátno a do výkladu |
 
-Sestavení a spuštění jako v provozu: `pnpm build` a `pnpm start` (server obsluhuje i klienta na portu z `PORT`). Kontroly: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`. Všechny příkazy jsou v [AGENTS.md](AGENTS.md#příkazy).
+Sestavení a spuštění jako v provozu: `pnpm build` a `pnpm start` (server obsluhuje i klienta na portu z `PORT`). Kontroly: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`. Všechny příkazy jsou v [AGENTS.md](AGENTS.md#příkazy). Spuštění v kontejneru, nasazení, zálohy a stěhování: [docs/provoz.md](docs/provoz.md).
 
 ### Jak přidat funkci
 

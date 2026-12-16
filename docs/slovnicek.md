@@ -158,3 +158,7 @@ Dokumentace je česky, názvy v kódu anglicky. Tato tabulka drží jeden pojem 
 | web města | city web | plocha `/`: nová tvář webu města nad převzatým obsahem a živými záznamy |
 | životní situace | life situation | krátký návod „co potřebuju vyřídit“ s odkazem na původní stránku |
 | okamžité hledání | instant search | hledání v prohlížeči, které odpovídá při psaní a snese překlepy a chybějící diakritiku |
+| zálohový archiv | backup archive | jeden soubor `.tar.gz` s databází, soubory a klíči dema, vzniká příkazem `pnpm backup` |
+| kontrola uzavřenosti | closedness check | skript, který zvenku ověří, že bez přístupového kódu nic kromě vstupní stránky není dostupné |
+| zátěžová zkouška | load test | skript, který napodobí třicet telefonů v místnosti a změří odezvu |
+| stav pro přednášejícího | presenter status | `/api/ops/status`: zdraví, chyby a denní útrata za AI |
