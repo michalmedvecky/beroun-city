@@ -125,7 +125,8 @@ export default function Thread() {
           <div className={styles.row}>
             {invited ? (
               <span className={styles.meta} data-testid="medved-note">
-                Medvěd zatím jen sedí v konverzaci, odpovídat bude, až ho město zapojí.
+                Medvěd odpoví, když ho oslovíš: napiš „Medvěde, …“. Čte jen zprávy, které jdou i
+                jemu.
               </span>
             ) : (
               <Button
@@ -152,7 +153,9 @@ export default function Thread() {
           Nic nedělá potají.
         </p>
         <p>
-          Odpovídat zatím neumí: to přijde s balíkem Medvěd. Tohle je jen místo, kde bude sedět.
+          Odpoví na zprávu, která začíná „Medvěde, …“, jen z veřejných podkladů a se zdrojem. Do AI
+          pošle jen tu jednu otázku, ne jména ani zbytek konverzace. Zprávy z doby před pozváním
+          nečte.
         </p>
         <Button
           block

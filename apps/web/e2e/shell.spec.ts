@@ -6,7 +6,7 @@ test.describe('kostra', () => {
     await enterWithLink(page, '/');
     const surfaces = page.getByRole('navigation', { name: 'Plochy dema' });
 
-    await expect(page.getByRole('heading', { name: 'Web města' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Beroun', level: 1 })).toBeVisible();
     await expectNoHorizontalScroll(page);
 
     await surfaces.getByRole('link', { name: 'Aplikace' }).click();
@@ -17,7 +17,7 @@ test.describe('kostra', () => {
 
     await surfaces.getByRole('link', { name: 'Průvodce okresem' }).click();
     await expect(page).toHaveURL(/\/pruvodce$/);
-    await expect(page.getByRole('heading', { name: 'Průvodce okresem' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Kam na Berounsko?' })).toBeVisible();
     await expect(page.getByTestId('demo-banner')).toContainText('Neoficiální demo');
     await expectNoHorizontalScroll(page);
 

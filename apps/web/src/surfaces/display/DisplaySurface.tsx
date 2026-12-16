@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useDemoState } from '../../demo/DemoState';
 import { instanceById } from '../../demo/instances';
 import { AlertTakeover } from '../../features/today/alerts';
+import { MedvedDisplayPanel } from '../../features/assistant/DisplayPanel';
 import { SurfaceLayout } from '../../shell/SurfaceLayout';
 import { displaySurfaceXRay } from '../../xray/surfaces';
 import styles from './DisplaySurface.module.css';
@@ -32,6 +33,7 @@ export default function DisplaySurface() {
         <div className={styles.center}>
           <p className={styles.headline}>Displej</p>
           <p className={styles.sub}>Tady poběží živé dění z místnosti.</p>
+          <MedvedDisplayPanel />
         </div>
       </main>
     </SurfaceLayout>

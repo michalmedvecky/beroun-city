@@ -14,7 +14,7 @@ const SIMULATED = [
   'zprávy NEJSOU šifrované: server vidí jejich obsah a v databázi leží čitelné. Šifrování přes MLS jsme zkoušeli, ale do dema ho nedáváme (viz poznámky balíku 07)',
   'server také vidí, kdo si s kým píše (adresáti jsou u záznamu zapsaní); měnící se schránky, které by to skrývaly, jsou jen v návrhu, v demu nejsou',
   'karta v konverzaci (nabídka, platba, místo) je jen text ve zprávě; platba se nikam neodešle a QR si karta nekreslí',
-  'Medvěd: pozvání je vidět v konverzaci, ale odpovídat zatím neumí',
+  'Medvěd: odpovídá jen v konverzaci, kam ho někdo viditelně pozval, a jen na zprávu „Medvěde, …“; bez klíče OpenAI jen připravenými odpověďmi (balík 12)',
 ];
 
 export const messagesXRay = defineXRay({

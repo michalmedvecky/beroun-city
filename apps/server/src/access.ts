@@ -30,10 +30,20 @@ export function hasAccess(c: Context, accessCode: string): boolean {
   return typeof cookie === 'string' && safeEqual(cookie, accessToken(accessCode));
 }
 
+/**
+ * Other assistants keep no cookies: the read-only MCP server (package 12) also
+ * takes the access code as `Authorization: Bearer <code>`. Only under /api/mcp.
+ */
+export function hasBearerAccess(c: Context, accessCode: string): boolean {
+  if (!new URL(c.req.url).pathname.startsWith('/api/mcp')) return false;
+  const header = c.req.header('authorization');
+  return !!header?.startsWith('Bearer ') && isValidCode(header.slice('Bearer '.length), accessCode);
+}
+
 /** Rejects requests without a valid access cookie. */
 export function requireAccess(accessCode: string): MiddlewareHandler {
   return async (c, next) => {
-    if (!hasAccess(c, accessCode)) {
+    if (!hasAccess(c, accessCode) && !hasBearerAccess(c, accessCode)) {
       return c.json({ error: 'access_required', message: 'Nejdřív zadej přístupový kód.' }, 401);
     }
     await next();

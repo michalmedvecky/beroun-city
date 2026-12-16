@@ -9,6 +9,8 @@
   "scripts": {
     "import:data": "tsx src/cli.ts",
     "check-data": "tsx src/check-data.ts",
+    "import:guide-photos": "tsx src/guide/fetch-photos.ts",
+    "check-guide": "tsx src/guide/check-guide.ts",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run"
   },

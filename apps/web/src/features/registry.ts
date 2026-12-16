@@ -13,6 +13,8 @@ import type { FeatureDefinition } from './types';
 import { clubsXRay } from './clubs/xray';
 import { calendarXRay } from './calendar/xray';
 import { badgesXRay } from './badges/xray';
+import { assistantXRay } from './assistant/xray';
+import { moderatorXRay } from './moderator/xray';
 
 /**
  * The feature registry: the only place that lists features.
@@ -158,6 +160,25 @@ export const FEATURES: readonly FeatureDefinition[] = [
     audience: 'everyone',
     screen: lazy(() => import('./market/MarketScreen')),
     xray: marketXRay,
+  },
+  {
+    id: 'assistant',
+    title: 'Medvěd',
+    icon: '🐻',
+    path: 'medved',
+    audience: 'everyone',
+    nav: true,
+    screen: lazy(() => import('./assistant/AssistantScreen')),
+    xray: assistantXRay,
+  },
+  {
+    id: 'moderator',
+    title: 'Moderace',
+    icon: '🛡️',
+    path: 'moderace',
+    audience: 'everyone',
+    screen: lazy(() => import('./moderator/ModerationScreen')),
+    xray: moderatorXRay,
   },
 ];
 

@@ -1,0 +1,2993 @@
+[
+  {
+    "id": "karlstejn-hrad",
+    "number": 1,
+    "name": {
+      "cs": "Hrad Karlštejn",
+      "en": "Karlštejn Castle"
+    },
+    "municipality": "Karlštejn",
+    "kind": "castle",
+    "groups": ["history", "families", "train"],
+    "location": {
+      "lat": 49.93955,
+      "lon": 14.18793
+    },
+    "locationSource": "commons-category",
+    "station": "Karlštejn",
+    "officialUrl": "https://www.hradkarlstejn.cz/",
+    "text": {
+      "cs": "Slavný gotický hrad nad Berounkou. Od nádraží jdeš asi půl hodiny do kopce, na prohlídku si rezervuj čas dopředu.",
+      "en": "A famous Gothic castle above the Berounka river. It is a half-hour uphill walk from the station; plan the tour ahead."
+    },
+    "access": {
+      "cs": "Vlakem S7 z Prahy do stanice Karlštejn, pak asi 2 km pěšky.",
+      "en": "Take the S7 train from Prague to Karlštejn, then walk about 2 km."
+    },
+    "commons": {
+      "category": "Karlštejn (castle)",
+      "wikidata": "Q266698"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Karl%C5%A1tejn_(castle)"
+      },
+      {
+        "name": "Wikipedie (cs)",
+        "url": "https://cs.wikipedia.org/wiki/Karl%C5%A1tejn_(hrad)"
+      },
+      {
+        "name": "Oficiální stránky",
+        "url": "https://www.hradkarlstejn.cz/"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Hrad Karlštejn, 2011.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Hrad_Karl%C5%A1tejn%2C_2011.jpg/500px-Hrad_Karl%C5%A1tejn%2C_2011.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "Draceane",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hrad_Karl%C5%A1tejn,_2011.jpg",
+        "caption": "Hrad Karlštejn, 2011"
+      },
+      {
+        "file": "File:Hrad Karlštejn, 2013 (01).jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Hrad_Karl%C5%A1tejn%2C_2013_%2801%29.jpg/500px-Hrad_Karl%C5%A1tejn%2C_2013_%2801%29.jpg",
+        "width": 500,
+        "height": 334,
+        "author": "Draceane",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hrad_Karl%C5%A1tejn,_2013_(01).jpg",
+        "caption": "Hrad Karlštejn, 2013 (01)"
+      },
+      {
+        "file": "File:Hrad Karlštejn, 2013 (02).jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Hrad_Karl%C5%A1tejn%2C_2013_%2802%29.jpg/500px-Hrad_Karl%C5%A1tejn%2C_2013_%2802%29.jpg",
+        "width": 500,
+        "height": 334,
+        "author": "Draceane",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hrad_Karl%C5%A1tejn,_2013_(02).jpg",
+        "caption": "Hrad Karlštejn, 2013 (02)"
+      }
+    ]
+  },
+  {
+    "id": "tocnik-hrad",
+    "number": 2,
+    "name": {
+      "cs": "Hrad Točník",
+      "en": "Točník Castle"
+    },
+    "municipality": "Točník",
+    "kind": "castle",
+    "groups": ["history", "walkers"],
+    "location": {
+      "lat": 49.89059,
+      "lon": 13.88741
+    },
+    "locationSource": "commons-category",
+    "station": "Žebrák",
+    "officialUrl": null,
+    "text": {
+      "cs": "Obří zřícenina na kopci nad Žebrákem. Z věže je daleko vidět, nahoru vede pěšina z města.",
+      "en": "A huge ruin on a hill above Žebrák. The tower gives a long view, and a path leads up from the town."
+    },
+    "access": {
+      "cs": "Vlakem nebo autobusem do Žebráku, odtud po stezce asi 2 km pěšky.",
+      "en": "Train or bus to Žebrák, then about 2 km on foot along the path."
+    },
+    "commons": {
+      "category": "Castle Točník",
+      "wikidata": "Q1014274"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Castle_To%C4%8Dn%C3%ADk"
+      },
+      {
+        "name": "Wikipedie (cs)",
+        "url": "https://cs.wikipedia.org/wiki/To%C4%8Dn%C3%ADk_(hrad)"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:145 Hrad Točník před vstupem ZSZ.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/145_Hrad_To%C4%8Dn%C3%ADk_p%C5%99ed_vstupem_ZSZ.jpg/500px-145_Hrad_To%C4%8Dn%C3%ADk_p%C5%99ed_vstupem_ZSZ.jpg",
+        "width": 500,
+        "height": 334,
+        "author": "Janmanak",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:145_Hrad_To%C4%8Dn%C3%ADk_p%C5%99ed_vstupem_ZSZ.jpg",
+        "caption": "145 Hrad Točník před vstupem ZSZ"
+      },
+      {
+        "file": "File:146 Hrad Točník před vstupem JV.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/146_Hrad_To%C4%8Dn%C3%ADk_p%C5%99ed_vstupem_JV.jpg/500px-146_Hrad_To%C4%8Dn%C3%ADk_p%C5%99ed_vstupem_JV.jpg",
+        "width": 500,
+        "height": 334,
+        "author": "Janmanak",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:146_Hrad_To%C4%8Dn%C3%ADk_p%C5%99ed_vstupem_JV.jpg",
+        "caption": "146 Hrad Točník před vstupem JV"
+      },
+      {
+        "file": "File:147 Hrad Točník před vstupem VJV.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/147_Hrad_To%C4%8Dn%C3%ADk_p%C5%99ed_vstupem_VJV.jpg/500px-147_Hrad_To%C4%8Dn%C3%ADk_p%C5%99ed_vstupem_VJV.jpg",
+        "width": 500,
+        "height": 334,
+        "author": "Janmanak",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:147_Hrad_To%C4%8Dn%C3%ADk_p%C5%99ed_vstupem_VJV.jpg",
+        "caption": "147 Hrad Točník před vstupem VJV"
+      }
+    ]
+  },
+  {
+    "id": "zebrak-hrad",
+    "number": 3,
+    "name": {
+      "cs": "Hrad Žebrák",
+      "en": "Žebrák Castle"
+    },
+    "municipality": "Žebrák",
+    "kind": "castle",
+    "groups": ["history", "walkers"],
+    "location": {
+      "lat": 49.88682,
+      "lon": 13.88156
+    },
+    "locationSource": "commons-category",
+    "station": "Žebrák",
+    "officialUrl": null,
+    "text": {
+      "cs": "Zřícenina nad městem, propojená stezkou s Točníkem. Dá se spojit do jedné procházky.",
+      "en": "A ruin above the town, linked to Točník by a path. Easy to combine into one walk."
+    },
+    "access": {
+      "cs": "Vlakem nebo autobusem do Žebráku, hrad je kousek nad městem.",
+      "en": "Train or bus to Žebrák; the castle is just above the town."
+    },
+    "commons": {
+      "category": "Castle Žebrák",
+      "wikidata": "Q695042"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Castle_%C5%BDebr%C3%A1k"
+      },
+      {
+        "name": "Wikipedie (cs)",
+        "url": "https://cs.wikipedia.org/wiki/%C5%BDebr%C3%A1k_(hrad)"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:065 Začátek obce Točník SSZ.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/065_Za%C4%8D%C3%A1tek_obce_To%C4%8Dn%C3%ADk_SSZ.jpg/500px-065_Za%C4%8D%C3%A1tek_obce_To%C4%8Dn%C3%ADk_SSZ.jpg",
+        "width": 500,
+        "height": 334,
+        "author": "Janmanak",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:065_Za%C4%8D%C3%A1tek_obce_To%C4%8Dn%C3%ADk_SSZ.jpg",
+        "caption": "065 Začátek obce Točník SSZ"
+      },
+      {
+        "file": "File:056 Žebrák z ul. Hradní hrad Žebrák SZ.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/056_%C5%BDebr%C3%A1k_z_ul._Hradn%C3%AD_hrad_%C5%BDebr%C3%A1k_SZ.jpg/500px-056_%C5%BDebr%C3%A1k_z_ul._Hradn%C3%AD_hrad_%C5%BDebr%C3%A1k_SZ.jpg",
+        "width": 500,
+        "height": 334,
+        "author": "Janmanak",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:056_%C5%BDebr%C3%A1k_z_ul._Hradn%C3%AD_hrad_%C5%BDebr%C3%A1k_SZ.jpg",
+        "caption": "056 Žebrák z ul. Hradní hrad Žebrák SZ"
+      },
+      {
+        "file": "File:061 Silnice na SSZ k Točníku k hradu Žebrák.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/061_Silnice_na_SSZ_k_To%C4%8Dn%C3%ADku_k_hradu_%C5%BDebr%C3%A1k.jpg/500px-061_Silnice_na_SSZ_k_To%C4%8Dn%C3%ADku_k_hradu_%C5%BDebr%C3%A1k.jpg",
+        "width": 500,
+        "height": 334,
+        "author": "Janmanak",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:061_Silnice_na_SSZ_k_To%C4%8Dn%C3%ADku_k_hradu_%C5%BDebr%C3%A1k.jpg",
+        "caption": "061 Silnice na SSZ k Točníku k hradu Žebrák"
+      }
+    ]
+  },
+  {
+    "id": "novy-zamek-horovice",
+    "number": 4,
+    "name": {
+      "cs": "Nový zámek Hořovice",
+      "en": "New Chateau Hořovice"
+    },
+    "municipality": "Hořovice",
+    "kind": "chateau",
+    "groups": ["history", "seniors", "train"],
+    "location": {
+      "lat": 49.83766,
+      "lon": 13.90901
+    },
+    "locationSource": "commons-category",
+    "station": "Hořovice",
+    "officialUrl": null,
+    "text": {
+      "cs": "Barokní zámek s velkým parkem hned u nádraží. Hodí se na klidnou procházku i na prohlídku.",
+      "en": "A Baroque chateau with a large park right next to the station. Good for a calm walk or a tour."
+    },
+    "access": {
+      "cs": "Vlakem S70 do Hořovic, zámek je pár minut pěšky od nádraží.",
+      "en": "S70 train to Hořovice; the chateau is a few minutes on foot from the station."
+    },
+    "commons": {
+      "category": "Nový zámek Hořovice",
+      "wikidata": "Q1171063"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Nov%C3%BD_z%C3%A1mek_Ho%C5%99ovice"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Novy zamek park.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Novy_zamek_park.jpg/500px-Novy_zamek_park.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "cs:User:Xendl02",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Novy_zamek_park.jpg",
+        "caption": "Novy zamek park"
+      },
+      {
+        "file": "File:Schloss Horovice 02.JPG",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Schloss_Horovice_02.JPG/500px-Schloss_Horovice_02.JPG",
+        "width": 500,
+        "height": 333,
+        "author": "Harald Rossa",
+        "license": "CC BY-SA 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Schloss_Horovice_02.JPG",
+        "caption": "Schloss Horovice 02"
+      },
+      {
+        "file": "File:Horovice Novy zamek.JPG",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Horovice_Novy_zamek.JPG/500px-Horovice_Novy_zamek.JPG",
+        "width": 500,
+        "height": 375,
+        "author": "JiriMatejicek",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Horovice_Novy_zamek.JPG",
+        "caption": "Horovice Novy zamek"
+      }
+    ]
+  },
+  {
+    "id": "stary-zamek-horovice",
+    "number": 5,
+    "name": {
+      "cs": "Starý zámek Hořovice",
+      "en": "Old Chateau Hořovice"
+    },
+    "municipality": "Hořovice",
+    "kind": "chateau",
+    "groups": ["history", "seniors"],
+    "location": {
+      "lat": 49.8383,
+      "lon": 13.9064
+    },
+    "locationSource": "commons-category",
+    "station": "Hořovice",
+    "officialUrl": null,
+    "text": {
+      "cs": "Renesanční zámek v centru města s expozicemi. Dobrá zastávka, když jdeš z Nového zámku.",
+      "en": "A Renaissance chateau in the town centre with exhibitions. A good stop on the way from the New Chateau."
+    },
+    "access": {
+      "cs": "Vlakem S70 do Hořovic, pak 10 minut pěšky do centra.",
+      "en": "S70 train to Hořovice, then 10 minutes on foot to the centre."
+    },
+    "commons": {
+      "category": "Starý zámek Hořovice",
+      "wikidata": "Q12020496"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Star%C3%BD_z%C3%A1mek_Ho%C5%99ovice"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Starý zámek, Hořovice.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Star%C3%BD_z%C3%A1mek%2C_Ho%C5%99ovice.jpg/500px-Star%C3%BD_z%C3%A1mek%2C_Ho%C5%99ovice.jpg",
+        "width": 500,
+        "height": 250,
+        "author": "Nefronus",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Star%C3%BD_z%C3%A1mek,_Ho%C5%99ovice.jpg",
+        "caption": "Starý zámek, Hořovice"
+      },
+      {
+        "file": "File:Старый двор. Фото Виктора Белоусова - panoramio.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/%D0%A1%D1%82%D0%B0%D1%80%D1%8B%D0%B9_%D0%B4%D0%B2%D0%BE%D1%80._%D0%A4%D0%BE%D1%82%D0%BE_%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B0_%D0%91%D0%B5%D0%BB%D0%BE%D1%83%D1%81%D0%BE%D0%B2%D0%B0_-_panoramio.jpg/500px-%D0%A1%D1%82%D0%B0%D1%80%D1%8B%D0%B9_%D0%B4%D0%B2%D0%BE%D1%80._%D0%A4%D0%BE%D1%82%D0%BE_%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B0_%D0%91%D0%B5%D0%BB%D0%BE%D1%83%D1%81%D0%BE%D0%B2%D0%B0_-_panoramio.jpg",
+        "width": 500,
+        "height": 334,
+        "author": "Victor Belousov",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%A1%D1%82%D0%B0%D1%80%D1%8B%D0%B9_%D0%B4%D0%B2%D0%BE%D1%80._%D0%A4%D0%BE%D1%82%D0%BE_%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B0_%D0%91%D0%B5%D0%BB%D0%BE%D1%83%D1%81%D0%BE%D0%B2%D0%B0_-_panoramio.jpg",
+        "caption": "Старый двор. Фото Виктора Белоусова - panoramio"
+      },
+      {
+        "file": "File:Дворцовые строения. Фото Виктора Белоусова - panoramio.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/%D0%94%D0%B2%D0%BE%D1%80%D1%86%D0%BE%D0%B2%D1%8B%D0%B5_%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BD%D0%B8%D1%8F._%D0%A4%D0%BE%D1%82%D0%BE_%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B0_%D0%91%D0%B5%D0%BB%D0%BE%D1%83%D1%81%D0%BE%D0%B2%D0%B0_-_panoramio.jpg/500px-%D0%94%D0%B2%D0%BE%D1%80%D1%86%D0%BE%D0%B2%D1%8B%D0%B5_%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BD%D0%B8%D1%8F._%D0%A4%D0%BE%D1%82%D0%BE_%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B0_%D0%91%D0%B5%D0%BB%D0%BE%D1%83%D1%81%D0%BE%D0%B2%D0%B0_-_panoramio.jpg",
+        "width": 500,
+        "height": 334,
+        "author": "Victor Belousov",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B2%D0%BE%D1%80%D1%86%D0%BE%D0%B2%D1%8B%D0%B5_%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BD%D0%B8%D1%8F._%D0%A4%D0%BE%D1%82%D0%BE_%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B0_%D0%91%D0%B5%D0%BB%D0%BE%D1%83%D1%81%D0%BE%D0%B2%D0%B0_-_panoramio.jpg",
+        "caption": "Дворцовые строения. Фото Виктора Белоусова - panoramio"
+      }
+    ]
+  },
+  {
+    "id": "svaty-jan-klaster",
+    "number": 6,
+    "name": {
+      "cs": "Klášter Svatý Jan pod Skalou",
+      "en": "Monastery of Svatý Jan pod Skalou"
+    },
+    "municipality": "Svatý Jan pod Skalou",
+    "kind": "monastery",
+    "groups": ["history", "walkers"],
+    "location": {
+      "lat": 49.9692,
+      "lon": 14.1344
+    },
+    "locationSource": "commons-category",
+    "station": "Srbsko",
+    "officialUrl": null,
+    "text": {
+      "cs": "Bývalý klášter těsně pod skalami. Cíl Svatojánského okruhu, který začíná ve Srbsku.",
+      "en": "A former monastery right under the cliffs. The goal of the Svatý Jan circuit that starts in Srbsko."
+    },
+    "access": {
+      "cs": "Vlakem S7 do Srbska, pak asi 3 km pěšky po okruhu.",
+      "en": "S7 train to Srbsko, then about 3 km on foot along the circuit."
+    },
+    "commons": {
+      "category": "Monastery in Svatý Jan pod Skalou",
+      "wikidata": "Q12029523"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Monastery_in_Svat%C3%BD_Jan_pod_Skalou"
+      },
+      {
+        "name": "Wikipedie (cs)",
+        "url": "https://cs.wikipedia.org/wiki/Kl%C3%A1%C5%A1ter_Svat%C3%BD_Jan_pod_Skalou"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Klášter benediktinský (Svatý Jan pod Skalou) (3).jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Kl%C3%A1%C5%A1ter_benediktinsk%C3%BD_%28Svat%C3%BD_Jan_pod_Skalou%29_%283%29.jpg/500px-Kl%C3%A1%C5%A1ter_benediktinsk%C3%BD_%28Svat%C3%BD_Jan_pod_Skalou%29_%283%29.jpg",
+        "width": 500,
+        "height": 334,
+        "author": "Ondřej Kořínek",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kl%C3%A1%C5%A1ter_benediktinsk%C3%BD_(Svat%C3%BD_Jan_pod_Skalou)_(3).jpg",
+        "caption": "Klášter benediktinský (Svatý Jan pod Skalou) (3)"
+      },
+      {
+        "file": "File:Klášter benediktinský (Svatý Jan pod Skalou) (2).jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Kl%C3%A1%C5%A1ter_benediktinsk%C3%BD_%28Svat%C3%BD_Jan_pod_Skalou%29_%282%29.jpg/500px-Kl%C3%A1%C5%A1ter_benediktinsk%C3%BD_%28Svat%C3%BD_Jan_pod_Skalou%29_%282%29.jpg",
+        "width": 500,
+        "height": 334,
+        "author": "Ondřej Kořínek",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kl%C3%A1%C5%A1ter_benediktinsk%C3%BD_(Svat%C3%BD_Jan_pod_Skalou)_(2).jpg",
+        "caption": "Klášter benediktinský (Svatý Jan pod Skalou) (2)"
+      },
+      {
+        "file": "File:Klášter benediktinský (Svatý Jan pod Skalou) (6).jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Kl%C3%A1%C5%A1ter_benediktinsk%C3%BD_%28Svat%C3%BD_Jan_pod_Skalou%29_%286%29.jpg/500px-Kl%C3%A1%C5%A1ter_benediktinsk%C3%BD_%28Svat%C3%BD_Jan_pod_Skalou%29_%286%29.jpg",
+        "width": 500,
+        "height": 334,
+        "author": "Ondřej Kořínek",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kl%C3%A1%C5%A1ter_benediktinsk%C3%BD_(Svat%C3%BD_Jan_pod_Skalou)_(6).jpg",
+        "caption": "Klášter benediktinský (Svatý Jan pod Skalou) (6)"
+      }
+    ]
+  },
+  {
+    "id": "tetin-zamek",
+    "number": 7,
+    "name": {
+      "cs": "Tetínský zámek a kostely",
+      "en": "Tetín Chateau and churches"
+    },
+    "municipality": "Tetín",
+    "kind": "chateau",
+    "groups": ["history", "walkers"],
+    "location": {
+      "lat": 49.94956,
+      "lon": 14.10094
+    },
+    "locationSource": "commons-category",
+    "station": "Srbsko",
+    "officialUrl": null,
+    "text": {
+      "cs": "Místo svázané s legendou o svaté Ludmile. Z návrší jsou vyhlídky nad údolím Berounky.",
+      "en": "A place tied to the legend of Saint Ludmila. The hill gives views over the Berounka valley."
+    },
+    "access": {
+      "cs": "Vlakem S7 do Srbska nebo Berouna, pak pěšky nebo autem; do Tetína vede silnice.",
+      "en": "S7 train to Srbsko or Beroun, then on foot or by car; a road leads to Tetín."
+    },
+    "commons": {
+      "category": "Tetín Castle",
+      "wikidata": "Q31147085"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Tet%C3%ADn_Castle"
+      },
+      {
+        "name": "Wikipedie (cs)",
+        "url": "https://cs.wikipedia.org/wiki/Tet%C3%ADn_(z%C3%A1mek)"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Tetín - Barokní dvůr.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Tet%C3%ADn_-_Barokn%C3%AD_dv%C5%AFr.jpg/500px-Tet%C3%ADn_-_Barokn%C3%AD_dv%C5%AFr.jpg",
+        "width": 500,
+        "height": 334,
+        "author": "Zp at Czech Wikipedia",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tet%C3%ADn_-_Barokn%C3%AD_dv%C5%AFr.jpg",
+        "caption": "Tetín - Barokní dvůr"
+      },
+      {
+        "file": "File:Tetín, budova.JPG",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Tet%C3%ADn%2C_budova.JPG/500px-Tet%C3%ADn%2C_budova.JPG",
+        "width": 500,
+        "height": 375,
+        "author": "I would appreciate being notified if you use my work outside Wikimedia. More of my work can be found in my personal gallery .",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tet%C3%ADn,_budova.JPG",
+        "caption": "Tetín, budova"
+      },
+      {
+        "file": "File:Zemědělský dvůr (Tetín) (2).jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Zem%C4%9Bd%C4%9Blsk%C3%BD_dv%C5%AFr_%28Tet%C3%ADn%29_%282%29.jpg/500px-Zem%C4%9Bd%C4%9Blsk%C3%BD_dv%C5%AFr_%28Tet%C3%ADn%29_%282%29.jpg",
+        "width": 500,
+        "height": 334,
+        "author": "Ondřej Kořínek",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zem%C4%9Bd%C4%9Blsk%C3%BD_dv%C5%AFr_(Tet%C3%ADn)_(2).jpg",
+        "caption": "Zemědělský dvůr (Tetín) (2)"
+      }
+    ]
+  },
+  {
+    "id": "tetin-vyhlidky",
+    "number": 8,
+    "name": {
+      "cs": "Tetínské vyhlídky",
+      "en": "Tetín viewpoints"
+    },
+    "municipality": "Tetín",
+    "kind": "viewpoint",
+    "groups": ["walkers"],
+    "location": {
+      "lat": 49.94975,
+      "lon": 14.10141
+    },
+    "locationSource": "commons-category",
+    "station": "Srbsko",
+    "officialUrl": null,
+    "text": {
+      "cs": "Krátká procházka s výhledem do údolí. Vezmi si něco na pití a foťák.",
+      "en": "A short walk with a view into the valley. Bring a drink and a camera."
+    },
+    "access": {
+      "cs": "Pěšky z návsi v Tetíně, asi 10 minut.",
+      "en": "On foot from the village green in Tetín, about 10 minutes."
+    },
+    "commons": {
+      "category": "Tetínské vyhlídky",
+      "wikidata": "Q109683629"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Tet%C3%ADnsk%C3%A9_vyhl%C3%ADdky"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:099 Tetín u 2 kostelů rozcestí modré a zelené.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/099_Tet%C3%ADn_u_2_kostel%C5%AF_rozcest%C3%AD_modr%C3%A9_a_zelen%C3%A9.jpg/500px-099_Tet%C3%ADn_u_2_kostel%C5%AF_rozcest%C3%AD_modr%C3%A9_a_zelen%C3%A9.jpg",
+        "width": 500,
+        "height": 281,
+        "author": "Janmanak",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:099_Tet%C3%ADn_u_2_kostel%C5%AF_rozcest%C3%AD_modr%C3%A9_a_zelen%C3%A9.jpg",
+        "caption": "099 Tetín u 2 kostelů rozcestí modré a zelené"
+      }
+    ]
+  },
+  {
+    "id": "liten-zamek",
+    "number": 9,
+    "name": {
+      "cs": "Zámek Liteň",
+      "en": "Liteň Chateau"
+    },
+    "municipality": "Liteň",
+    "kind": "chateau",
+    "groups": ["history", "seniors"],
+    "location": {
+      "lat": 49.905,
+      "lon": 14.14972
+    },
+    "locationSource": "commons-category",
+    "station": "Beroun",
+    "officialUrl": null,
+    "text": {
+      "cs": "Zámek s parkem a oborou. Hodí se na klidný nedělní výlet.",
+      "en": "A chateau with a park and a game reserve. Fits a calm Sunday trip."
+    },
+    "access": {
+      "cs": "Autobusem nebo autem z Berouna, vlak do Liteně nejezdí.",
+      "en": "By bus or car from Beroun; there is no train to Liteň."
+    },
+    "commons": {
+      "category": "Zámek Liteň",
+      "wikidata": "Q12033677"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Z%C3%A1mek_Lite%C5%88"
+      },
+      {
+        "name": "Wikipedie (cs)",
+        "url": "https://cs.wikipedia.org/wiki/Lite%C5%88_(z%C3%A1mek)"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Liteň, pohled na budovu muzea od kopce Mramor.JPG",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Lite%C5%88%2C_pohled_na_budovu_muzea_od_kopce_Mramor.JPG/500px-Lite%C5%88%2C_pohled_na_budovu_muzea_od_kopce_Mramor.JPG",
+        "width": 500,
+        "height": 375,
+        "author": "I would appreciate being notified if you use my work outside Wikimedia. More of my work can be found in my personal gallery .",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lite%C5%88,_pohled_na_budovu_muzea_od_kopce_Mramor.JPG",
+        "caption": "Liteň, pohled na budovu muzea od kopce Mramor"
+      },
+      {
+        "file": "File:Zámek Liteň pohled od muzea.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Z%C3%A1mek_Lite%C5%88_pohled_od_muzea.jpg/500px-Z%C3%A1mek_Lite%C5%88_pohled_od_muzea.jpg",
+        "width": 500,
+        "height": 334,
+        "author": "Pechlen",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Z%C3%A1mek_Lite%C5%88_pohled_od_muzea.jpg",
+        "caption": "Zámek Liteň pohled od muzea"
+      },
+      {
+        "file": "File:135 Liteň horní okraj.JPG",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/135_Lite%C5%88_horn%C3%AD_okraj.JPG/500px-135_Lite%C5%88_horn%C3%AD_okraj.JPG",
+        "width": 500,
+        "height": 334,
+        "author": "Janmanak",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:135_Lite%C5%88_horn%C3%AD_okraj.JPG",
+        "caption": "135 Liteň horní okraj"
+      }
+    ]
+  },
+  {
+    "id": "nizbor-zamek",
+    "number": 10,
+    "name": {
+      "cs": "Zámek Nižbor",
+      "en": "Nižbor Chateau"
+    },
+    "municipality": "Nižbor",
+    "kind": "chateau",
+    "groups": ["history", "seniors"],
+    "location": {
+      "lat": 49.9997,
+      "lon": 13.9993
+    },
+    "locationSource": "commons-category",
+    "station": "Nižbor",
+    "officialUrl": null,
+    "text": {
+      "cs": "Zámek nad Berounkou, kousek od sklárny. Dobře se spojí s procházkou k řece.",
+      "en": "A chateau above the Berounka, near the glassworks. Easy to combine with a walk to the river."
+    },
+    "access": {
+      "cs": "Vlakem do stanice Nižbor, nebo autobusem z Berouna.",
+      "en": "Train to Nižbor station, or bus from Beroun."
+    },
+    "commons": {
+      "category": "Nižbor Castle",
+      "wikidata": "Q14971223"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Ni%C5%BEbor_Castle"
+      },
+      {
+        "name": "Wikipedie (cs)",
+        "url": "https://cs.wikipedia.org/wiki/Ni%C5%BEbor_(z%C3%A1mek)"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:264 Nižbor od jezu Berounka Z.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/264_Ni%C5%BEbor_od_jezu_Berounka_Z.jpg/500px-264_Ni%C5%BEbor_od_jezu_Berounka_Z.jpg",
+        "width": 500,
+        "height": 334,
+        "author": "Janmanak",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:264_Ni%C5%BEbor_od_jezu_Berounka_Z.jpg",
+        "caption": "264 Nižbor od jezu Berounka Z"
+      },
+      {
+        "file": "File:331 Nižbor od mostu historie Zámku Z.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/331_Ni%C5%BEbor_od_mostu_historie_Z%C3%A1mku_Z.jpg/500px-331_Ni%C5%BEbor_od_mostu_historie_Z%C3%A1mku_Z.jpg",
+        "width": 500,
+        "height": 334,
+        "author": "Janmanak",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:331_Ni%C5%BEbor_od_mostu_historie_Z%C3%A1mku_Z.jpg",
+        "caption": "331 Nižbor od mostu historie Zámku Z"
+      },
+      {
+        "file": "File:302 Nižbor od nádraží Zámek J.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/302_Ni%C5%BEbor_od_n%C3%A1dra%C5%BE%C3%AD_Z%C3%A1mek_J.jpg/500px-302_Ni%C5%BEbor_od_n%C3%A1dra%C5%BE%C3%AD_Z%C3%A1mek_J.jpg",
+        "width": 500,
+        "height": 334,
+        "author": "Janmanak",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:302_Ni%C5%BEbor_od_n%C3%A1dra%C5%BE%C3%AD_Z%C3%A1mek_J.jpg",
+        "caption": "302 Nižbor od nádraží Zámek J"
+      }
+    ]
+  },
+  {
+    "id": "nizbor-sklarna",
+    "number": 11,
+    "name": {
+      "cs": "Sklárna Nižbor",
+      "en": "Nižbor glassworks"
+    },
+    "municipality": "Nižbor",
+    "kind": "craft",
+    "groups": ["families", "seniors"],
+    "location": {
+      "lat": 50.00327,
+      "lon": 14.00061
+    },
+    "locationSource": "commons-category",
+    "station": "Nižbor",
+    "officialUrl": null,
+    "text": {
+      "cs": "Sklářská dílna s prohlídkami a prodejnou. Děti rády sledují, jak se sklo tvaruje.",
+      "en": "A glass workshop with tours and a shop. Children like to watch how glass is shaped."
+    },
+    "access": {
+      "cs": "Vlakem do stanice Nižbor, pak krátce pěšky.",
+      "en": "Train to Nižbor station, then a short walk."
+    },
+    "commons": {
+      "category": "Sklárna Nižbor",
+      "wikidata": "Q3506499"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Skl%C3%A1rna_Ni%C5%BEbor"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Nizbor sklarny.JPG",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Nizbor_sklarny.JPG/500px-Nizbor_sklarny.JPG",
+        "width": 500,
+        "height": 375,
+        "author": "Ondrej.konicek at Czech Wikipedia",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nizbor_sklarny.JPG",
+        "caption": "Nizbor sklarny"
+      },
+      {
+        "file": "File:Nižbor, Sklárna, broušení skla.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Ni%C5%BEbor%2C_Skl%C3%A1rna%2C_brou%C5%A1en%C3%AD_skla.jpg/500px-Ni%C5%BEbor%2C_Skl%C3%A1rna%2C_brou%C5%A1en%C3%AD_skla.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "I would appreciate being notified if you use my work outside Wikimedia. More of my work can be found in my personal gallery .",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ni%C5%BEbor,_Skl%C3%A1rna,_brou%C5%A1en%C3%AD_skla.jpg",
+        "caption": "Nižbor, Sklárna, broušení skla"
+      },
+      {
+        "file": "File:Nižbor, Sklárna, příprava k vybroušení.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Ni%C5%BEbor%2C_Skl%C3%A1rna%2C_p%C5%99%C3%ADprava_k_vybrou%C5%A1en%C3%AD.jpg/500px-Ni%C5%BEbor%2C_Skl%C3%A1rna%2C_p%C5%99%C3%ADprava_k_vybrou%C5%A1en%C3%AD.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "I would appreciate being notified if you use my work outside Wikimedia. More of my work can be found in my personal gallery .",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ni%C5%BEbor,_Skl%C3%A1rna,_p%C5%99%C3%ADprava_k_vybrou%C5%A1en%C3%AD.jpg",
+        "caption": "Nižbor, Sklárna, příprava k vybroušení"
+      }
+    ]
+  },
+  {
+    "id": "lochovice-zamek",
+    "number": 12,
+    "name": {
+      "cs": "Zámek Lochovice",
+      "en": "Lochovice Chateau"
+    },
+    "municipality": "Lochovice",
+    "kind": "chateau",
+    "groups": ["history"],
+    "location": {
+      "lat": 49.85152,
+      "lon": 13.9791
+    },
+    "locationSource": "commons-category",
+    "station": "Lochovice",
+    "officialUrl": null,
+    "text": {
+      "cs": "Zámek v údolí Lochovického potoka. Fotek je málo, tak si ho prohlédni sám.",
+      "en": "A chateau in the Lochovice stream valley. There are few photos, so see it for yourself."
+    },
+    "access": {
+      "cs": "Vlakem nebo autobusem do Lochovic.",
+      "en": "Train or bus to Lochovice."
+    },
+    "commons": {
+      "category": "Lochovice (castle)",
+      "wikidata": "Q35823372"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Lochovice_(castle)"
+      },
+      {
+        "name": "Wikipedie (cs)",
+        "url": "https://cs.wikipedia.org/wiki/Lochovice_(z%C3%A1mek)"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Lochovice (1).jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Lochovice_%281%29.jpg/500px-Lochovice_%281%29.jpg",
+        "width": 500,
+        "height": 367,
+        "author": "Huhulenik",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lochovice_(1).jpg",
+        "caption": "Lochovice (1)"
+      }
+    ]
+  },
+  {
+    "id": "zajecov-klaster",
+    "number": 13,
+    "name": {
+      "cs": "Klášter Zaječov (Svatá Dobrotivá)",
+      "en": "Zaječov Monastery (Svatá Dobrotivá)"
+    },
+    "municipality": "Zaječov",
+    "kind": "monastery",
+    "groups": ["history", "seniors", "walkers"],
+    "location": {
+      "lat": 49.76506,
+      "lon": 13.84123
+    },
+    "locationSource": "commons-category",
+    "station": "Zaječov",
+    "officialUrl": null,
+    "text": {
+      "cs": "Barokní augustiniánský klášter v Brdech. Klidné místo uprostřed lesů.",
+      "en": "A Baroque Augustinian monastery in the Brdy hills. A quiet place in the middle of forests."
+    },
+    "access": {
+      "cs": "Autem nebo pěšky z Zaječova, veřejná doprava je řídká.",
+      "en": "By car or on foot from Zaječov; public transport is sparse."
+    },
+    "commons": {
+      "category": "Augustinian monastery in Zaječov",
+      "wikidata": "Q12029525"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Augustinian_monastery_in_Zaje%C4%8Dov"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Klaster sv. Dobrotiva.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Klaster_sv._Dobrotiva.jpg/500px-Klaster_sv._Dobrotiva.jpg",
+        "width": 500,
+        "height": 302,
+        "author": "ZbynekSrp",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Klaster_sv._Dobrotiva.jpg",
+        "caption": "Klaster sv. Dobrotiva"
+      },
+      {
+        "file": "File:Zaječov, monastery.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Zaje%C4%8Dov%2C_monastery.jpg/500px-Zaje%C4%8Dov%2C_monastery.jpg",
+        "width": 500,
+        "height": 307,
+        "author": "Pavel Hrdlička (Czech Wikipedia user Packa )",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zaje%C4%8Dov,_monastery.jpg",
+        "caption": "Zaječov, monastery"
+      },
+      {
+        "file": "File:Svatá Dobrotivá 2018 (1).jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Svat%C3%A1_Dobrotiv%C3%A1_2018_%281%29.jpg/500px-Svat%C3%A1_Dobrotiv%C3%A1_2018_%281%29.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "Marie Čcheidzeová",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Svat%C3%A1_Dobrotiv%C3%A1_2018_(1).jpg",
+        "caption": "Svatá Dobrotivá 2018 (1)"
+      }
+    ]
+  },
+  {
+    "id": "konepruske-jeskyne",
+    "number": 14,
+    "name": {
+      "cs": "Koněpruské jeskyně",
+      "en": "Koněprusy Caves"
+    },
+    "municipality": "Koněprusy",
+    "kind": "cave",
+    "groups": ["families", "walkers", "history"],
+    "location": {
+      "lat": 49.91513,
+      "lon": 14.06734
+    },
+    "locationSource": "commons-category",
+    "station": "Beroun",
+    "officialUrl": null,
+    "text": {
+      "cs": "Největší jeskynní systém Českého krasu. Prohlídka trvá zhruba hodinu, dole je chladno, vezmi mikinu.",
+      "en": "The largest cave system of the Bohemian Karst. The tour takes about an hour; it is cold below, bring a jumper."
+    },
+    "access": {
+      "cs": "Autobusem nebo autem z Berouna. Informace o prohlídkách ověř u provozovatele.",
+      "en": "Bus or car from Beroun. Check tour details with the operator."
+    },
+    "commons": {
+      "category": "Koněpruské jeskyně",
+      "wikidata": "Q3890135"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Kon%C4%9Bprusk%C3%A9_jeskyn%C4%9B"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Koněpruské jeskyně (01).jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Kon%C4%9Bprusk%C3%A9_jeskyn%C4%9B_%2801%29.jpg/500px-Kon%C4%9Bprusk%C3%A9_jeskyn%C4%9B_%2801%29.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "ŠJů ( cs:ŠJů )",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kon%C4%9Bprusk%C3%A9_jeskyn%C4%9B_(01).jpg",
+        "caption": "Koněpruské jeskyně (01)"
+      },
+      {
+        "file": "File:Koněpruské jeskyně (02).jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Kon%C4%9Bprusk%C3%A9_jeskyn%C4%9B_%2802%29.jpg/500px-Kon%C4%9Bprusk%C3%A9_jeskyn%C4%9B_%2802%29.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "ŠJů ( cs:ŠJů )",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kon%C4%9Bprusk%C3%A9_jeskyn%C4%9B_(02).jpg",
+        "caption": "Koněpruské jeskyně (02)"
+      },
+      {
+        "file": "File:Koněpruské jeskyně (04).jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Kon%C4%9Bprusk%C3%A9_jeskyn%C4%9B_%2804%29.jpg/500px-Kon%C4%9Bprusk%C3%A9_jeskyn%C4%9B_%2804%29.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "ŠJů ( cs:ŠJů )",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kon%C4%9Bprusk%C3%A9_jeskyn%C4%9B_(04).jpg",
+        "caption": "Koněpruské jeskyně (04)"
+      }
+    ]
+  },
+  {
+    "id": "zlaty-kun",
+    "number": 15,
+    "name": {
+      "cs": "Zlatý kůň",
+      "en": "Zlatý kůň hill"
+    },
+    "municipality": "Koněprusy",
+    "kind": "nature",
+    "groups": ["walkers", "families"],
+    "location": {
+      "lat": 49.91583,
+      "lon": 14.06917
+    },
+    "locationSource": "commons-category",
+    "station": "Beroun",
+    "officialUrl": null,
+    "text": {
+      "cs": "Vrch nad jeskyní s lomem a výhledem. Dobrý kopec na procházku s dětmi.",
+      "en": "A hill above the caves with a quarry and a view. A good hill for a walk with children."
+    },
+    "access": {
+      "cs": "Pěšky od Koněpruských jeskyní, asi 20 minut.",
+      "en": "On foot from the Koněprusy Caves, about 20 minutes."
+    },
+    "commons": {
+      "category": "Zlatý kůň",
+      "wikidata": "Q10861062"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Zlat%C3%BD_k%C5%AF%C5%88"
+      },
+      {
+        "name": "Wikipedie (cs)",
+        "url": "https://cs.wikipedia.org/wiki/Zlat%C3%BD_k%C5%AF%C5%88"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:KoneprusyZlatyKun.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/KoneprusyZlatyKun.jpg/500px-KoneprusyZlatyKun.jpg",
+        "width": 500,
+        "height": 346,
+        "author": "Pastorius",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:KoneprusyZlatyKun.jpg",
+        "caption": "KoneprusyZlatyKun"
+      },
+      {
+        "file": "File:Melampyrum arvense in Zlatý kůň (5).jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Melampyrum_arvense_in_Zlat%C3%BD_k%C5%AF%C5%88_%285%29.jpg/500px-Melampyrum_arvense_in_Zlat%C3%BD_k%C5%AF%C5%88_%285%29.jpg",
+        "width": 500,
+        "height": 355,
+        "author": "Huhulenik",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melampyrum_arvense_in_Zlat%C3%BD_k%C5%AF%C5%88_(5).jpg",
+        "caption": "Melampyrum arvense in Zlatý kůň (5)"
+      },
+      {
+        "file": "File:Koněprusy limestone.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Kon%C4%9Bprusy_limestone.jpg/500px-Kon%C4%9Bprusy_limestone.jpg",
+        "width": 500,
+        "height": 310,
+        "author": "Huhulenik",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kon%C4%9Bprusy_limestone.jpg",
+        "caption": "Koněprusy limestone"
+      }
+    ]
+  },
+  {
+    "id": "certovy-schody",
+    "number": 16,
+    "name": {
+      "cs": "Čertovy schody (lomy)",
+      "en": "Čertovy schody quarries"
+    },
+    "municipality": "Suchomasty",
+    "kind": "nature",
+    "groups": ["walkers"],
+    "location": {
+      "lat": 49.91252,
+      "lon": 14.0647
+    },
+    "locationSource": "commons-category",
+    "station": "Beroun",
+    "officialUrl": null,
+    "text": {
+      "cs": "Zatopené lomy a skalní stupně. Přesnou obec u tohoto místa je třeba ověřit.",
+      "en": "Flooded quarries and rock steps. The exact municipality of this spot still needs checking."
+    },
+    "access": {
+      "cs": "Pěšky po značené stezce z okolí Koněprus.",
+      "en": "On foot along a marked path from around Koněprusy."
+    },
+    "commons": {
+      "category": "Čertovy schody",
+      "wikidata": "Q14912321"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:%C4%8Certovy_schody"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:008 Za Suchomasty Velkolom a Zlatý kůň SV.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/008_Za_Suchomasty_Velkolom_a_Zlat%C3%BD_k%C5%AF%C5%88_SV.jpg/500px-008_Za_Suchomasty_Velkolom_a_Zlat%C3%BD_k%C5%AF%C5%88_SV.jpg",
+        "width": 500,
+        "height": 334,
+        "author": "Janmanak",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:008_Za_Suchomasty_Velkolom_a_Zlat%C3%BD_k%C5%AF%C5%88_SV.jpg",
+        "caption": "008 Za Suchomasty Velkolom a Zlatý kůň SV"
+      },
+      {
+        "file": "File:012 Za Suchomasty Velkolom a Zlatý kůň SV.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/012_Za_Suchomasty_Velkolom_a_Zlat%C3%BD_k%C5%AF%C5%88_SV.jpg/500px-012_Za_Suchomasty_Velkolom_a_Zlat%C3%BD_k%C5%AF%C5%88_SV.jpg",
+        "width": 500,
+        "height": 334,
+        "author": "Janmanak",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:012_Za_Suchomasty_Velkolom_a_Zlat%C3%BD_k%C5%AF%C5%88_SV.jpg",
+        "caption": "012 Za Suchomasty Velkolom a Zlatý kůň SV"
+      },
+      {
+        "file": "File:052 Před Koněpruskou jeskyní Velkolom J.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/052_P%C5%99ed_Kon%C4%9Bpruskou_jeskyn%C3%AD_Velkolom_J.jpg/500px-052_P%C5%99ed_Kon%C4%9Bpruskou_jeskyn%C3%AD_Velkolom_J.jpg",
+        "width": 500,
+        "height": 281,
+        "author": "Janmanak",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:052_P%C5%99ed_Kon%C4%9Bpruskou_jeskyn%C3%AD_Velkolom_J.jpg",
+        "caption": "052 Před Koněpruskou jeskyní Velkolom J"
+      }
+    ]
+  },
+  {
+    "id": "velka-amerika",
+    "number": 17,
+    "name": {
+      "cs": "Velká Amerika",
+      "en": "Velká Amerika quarry"
+    },
+    "municipality": "Mořina",
+    "kind": "nature",
+    "groups": ["walkers", "families"],
+    "location": {
+      "lat": 49.9594,
+      "lon": 14.1986
+    },
+    "locationSource": "commons-category",
+    "station": "Beroun",
+    "officialUrl": null,
+    "text": {
+      "cs": "Zatopený lom, kterému se říká český Grand Canyon. Dávej pozor u hran, není tam zábradlí.",
+      "en": "A flooded quarry nicknamed the Czech Grand Canyon. Careful at the edges, there is no railing."
+    },
+    "access": {
+      "cs": "Autobusem nebo autem do Mořiny, pak kousek pěšky.",
+      "en": "Bus or car to Mořina, then a short walk."
+    },
+    "commons": {
+      "category": "Velká Amerika",
+      "wikidata": "Q7919095"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Velk%C3%A1_Amerika"
+      },
+      {
+        "name": "Wikipedie (cs)",
+        "url": "https://cs.wikipedia.org/wiki/Amerika_(v%C3%A1pencov%C3%A9_lomy)"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Amerika Quarry HDR.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Amerika_Quarry_HDR.jpg/500px-Amerika_Quarry_HDR.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "Pavel Koběrský",
+        "license": "CC BY-SA 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amerika_Quarry_HDR.jpg",
+        "caption": "Amerika Quarry HDR"
+      },
+      {
+        "file": "File:181 Lom Velká Amerika Z.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/181_Lom_Velk%C3%A1_Amerika_Z.jpg/500px-181_Lom_Velk%C3%A1_Amerika_Z.jpg",
+        "width": 500,
+        "height": 334,
+        "author": "Janmanak",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:181_Lom_Velk%C3%A1_Amerika_Z.jpg",
+        "caption": "181 Lom Velká Amerika Z"
+      },
+      {
+        "file": "File:182 Lom Velká Amerika ZJZ.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/182_Lom_Velk%C3%A1_Amerika_ZJZ.jpg/500px-182_Lom_Velk%C3%A1_Amerika_ZJZ.jpg",
+        "width": 500,
+        "height": 334,
+        "author": "Janmanak",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:182_Lom_Velk%C3%A1_Amerika_ZJZ.jpg",
+        "caption": "182 Lom Velká Amerika ZJZ"
+      }
+    ]
+  },
+  {
+    "id": "kotyz",
+    "number": 18,
+    "name": {
+      "cs": "Kotýz",
+      "en": "Kotýz hill"
+    },
+    "municipality": "Koněprusy",
+    "kind": "nature",
+    "groups": ["walkers"],
+    "location": {
+      "lat": 49.9167,
+      "lon": 14.0467
+    },
+    "locationSource": "commons-category",
+    "station": "Beroun",
+    "officialUrl": null,
+    "text": {
+      "cs": "Vápencový vrch, národní přírodní památka. Drž se vyznačených cest.",
+      "en": "A limestone hill and national nature monument. Stay on the marked paths."
+    },
+    "access": {
+      "cs": "Pěšky z Koněprus.",
+      "en": "On foot from Koněprusy."
+    },
+    "commons": {
+      "category": "Kotýz",
+      "wikidata": "Q11083875"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Kot%C3%BDz"
+      },
+      {
+        "name": "Wikipedie (cs)",
+        "url": "https://cs.wikipedia.org/wiki/Kot%C3%BDz"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Pozůstatky valu hradiště na Kotýzu.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Poz%C5%AFstatky_valu_hradi%C5%A1t%C4%9B_na_Kot%C3%BDzu.jpg/500px-Poz%C5%AFstatky_valu_hradi%C5%A1t%C4%9B_na_Kot%C3%BDzu.jpg",
+        "width": 500,
+        "height": 334,
+        "author": "Zp at Czech Wikipedia",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Poz%C5%AFstatky_valu_hradi%C5%A1t%C4%9B_na_Kot%C3%BDzu.jpg",
+        "caption": "Pozůstatky valu hradiště na Kotýzu"
+      },
+      {
+        "file": "File:Kotyz dubohabriny.JPG",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Kotyz_dubohabriny.JPG/500px-Kotyz_dubohabriny.JPG",
+        "width": 500,
+        "height": 375,
+        "author": "Bartonka",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kotyz_dubohabriny.JPG",
+        "caption": "Kotyz dubohabriny"
+      },
+      {
+        "file": "File:Kotyz zarustání volnych ploch borovici cernou.JPG",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Kotyz_zarust%C3%A1n%C3%AD_volnych_ploch_borovici_cernou.JPG/500px-Kotyz_zarust%C3%A1n%C3%AD_volnych_ploch_borovici_cernou.JPG",
+        "width": 500,
+        "height": 375,
+        "author": "Bartonka",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kotyz_zarust%C3%A1n%C3%AD_volnych_ploch_borovici_cernou.JPG",
+        "caption": "Kotyz zarustání volnych ploch borovici cernou"
+      }
+    ]
+  },
+  {
+    "id": "koda-npr",
+    "number": 19,
+    "name": {
+      "cs": "NPR Koda",
+      "en": "Koda Nature Reserve"
+    },
+    "municipality": "Tetín",
+    "kind": "nature",
+    "groups": ["walkers", "families"],
+    "location": {
+      "lat": 49.9362,
+      "lon": 14.117
+    },
+    "locationSource": "commons-category",
+    "station": "Srbsko",
+    "officialUrl": null,
+    "text": {
+      "cs": "Chráněné území s krasovou jeskyní a skalními svahy. Vhodné pro pěší i rodiny, jen v pevné obuvi.",
+      "en": "A protected area with a karst cave and rocky slopes. Good for walkers and families, in sturdy shoes."
+    },
+    "access": {
+      "cs": "Vlakem S7 do Srbska, odtud po červené značce.",
+      "en": "S7 train to Srbsko, then along the red-marked trail."
+    },
+    "commons": {
+      "category": "Koda (national nature reserve)",
+      "wikidata": "Q8546806"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Koda_(national_nature_reserve)"
+      },
+      {
+        "name": "Wikipedie (cs)",
+        "url": "https://cs.wikipedia.org/wiki/Koda_(n%C3%A1rodn%C3%AD_p%C5%99%C3%ADrodn%C3%AD_rezervace)"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Koda - pristup ze Srbska.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Koda_-_pristup_ze_Srbska.jpg/500px-Koda_-_pristup_ze_Srbska.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "Matěj Baťha",
+        "license": "CC BY-SA 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koda_-_pristup_ze_Srbska.jpg",
+        "caption": "Koda - pristup ze Srbska"
+      },
+      {
+        "file": "File:Koda - kam se oko podiva.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Koda_-_kam_se_oko_podiva.jpg/500px-Koda_-_kam_se_oko_podiva.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "Matěj Baťha",
+        "license": "CC BY-SA 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koda_-_kam_se_oko_podiva.jpg",
+        "caption": "Koda - kam se oko podiva"
+      },
+      {
+        "file": "File:Koda - pohled smerem od vsi Korno.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Koda_-_pohled_smerem_od_vsi_Korno.jpg/500px-Koda_-_pohled_smerem_od_vsi_Korno.jpg",
+        "width": 500,
+        "height": 300,
+        "author": "Matěj Baťha",
+        "license": "CC BY-SA 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koda_-_pohled_smerem_od_vsi_Korno.jpg",
+        "caption": "Koda - pohled smerem od vsi Korno"
+      }
+    ]
+  },
+  {
+    "id": "kodska-jeskyne",
+    "number": 20,
+    "name": {
+      "cs": "Kodská jeskyně",
+      "en": "Koda Cave"
+    },
+    "municipality": "Tetín",
+    "kind": "cave",
+    "groups": ["walkers", "families"],
+    "location": {
+      "lat": 49.92853,
+      "lon": 14.12024
+    },
+    "locationSource": "commons-category",
+    "station": "Srbsko",
+    "officialUrl": null,
+    "text": {
+      "cs": "Malá jeskyně u značené trasy. Dá se do ní nahlédnout, dovnitř opatrně.",
+      "en": "A small cave by a marked trail. You can look in; go inside with care."
+    },
+    "access": {
+      "cs": "Vlakem S7 do Srbska, odtud pěšky asi 2 km.",
+      "en": "S7 train to Srbsko, then about 2 km on foot."
+    },
+    "commons": {
+      "category": "Kodská jeskyně",
+      "wikidata": "Q30321741"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Kodsk%C3%A1_jeskyn%C4%9B"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Kodska jeskyne.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Kodska_jeskyne.jpg/500px-Kodska_jeskyne.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "Matěj Baťha",
+        "license": "CC BY-SA 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kodska_jeskyne.jpg",
+        "caption": "Kodska jeskyne"
+      },
+      {
+        "file": "File:Kodská jeskyně (03).jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Kodsk%C3%A1_jeskyn%C4%9B_%2803%29.jpg/500px-Kodsk%C3%A1_jeskyn%C4%9B_%2803%29.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "ŠJů",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kodsk%C3%A1_jeskyn%C4%9B_(03).jpg",
+        "caption": "Kodská jeskyně (03)"
+      },
+      {
+        "file": "File:Kodská jeskyně, rozcestí.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Kodsk%C3%A1_jeskyn%C4%9B%2C_rozcest%C3%AD.jpg/500px-Kodsk%C3%A1_jeskyn%C4%9B%2C_rozcest%C3%AD.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "ŠJů",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kodsk%C3%A1_jeskyn%C4%9B,_rozcest%C3%AD.jpg",
+        "caption": "Kodská jeskyně, rozcestí"
+      }
+    ]
+  },
+  {
+    "id": "geologicka-stezka",
+    "number": 21,
+    "name": {
+      "cs": "Geologická naučná stezka západní části Českého krasu",
+      "en": "Geological Trail of the western Bohemian Karst"
+    },
+    "municipality": "Srbsko",
+    "kind": "trail",
+    "groups": ["walkers", "families"],
+    "location": {
+      "lat": 49.96878,
+      "lon": 14.13381
+    },
+    "locationSource": "commons-files",
+    "station": "Srbsko",
+    "officialUrl": null,
+    "text": {
+      "cs": "Panely o geologii kolem Kody. Z kamenů se dá číst příběh moře, které tu kdysi bylo.",
+      "en": "Information panels about geology around Koda. The rocks tell the story of a sea that was once here."
+    },
+    "access": {
+      "cs": "Vlakem S7 do Srbska, stezka začíná nedaleko nádraží.",
+      "en": "S7 train to Srbsko; the trail starts near the station."
+    },
+    "commons": {
+      "category": "Geologická naučná stezka západní části Českého krasu",
+      "wikidata": "Q64961408"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Geologick%C3%A1_nau%C4%8Dn%C3%A1_stezka_z%C3%A1padn%C3%AD_%C4%8D%C3%A1sti_%C4%8Cesk%C3%A9ho_krasu"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Svatý Jan pod Skalou, turistické značky na zdi kláštera (01).jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Svat%C3%BD_Jan_pod_Skalou%2C_turistick%C3%A9_zna%C4%8Dky_na_zdi_kl%C3%A1%C5%A1tera_%2801%29.jpg/500px-Svat%C3%BD_Jan_pod_Skalou%2C_turistick%C3%A9_zna%C4%8Dky_na_zdi_kl%C3%A1%C5%A1tera_%2801%29.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "cs:ŠJů",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Svat%C3%BD_Jan_pod_Skalou,_turistick%C3%A9_zna%C4%8Dky_na_zdi_kl%C3%A1%C5%A1tera_(01).jpg",
+        "caption": "Svatý Jan pod Skalou, turistické značky na zdi kláštera (01)"
+      }
+    ]
+  },
+  {
+    "id": "svatojansky-okruh",
+    "number": 22,
+    "name": {
+      "cs": "Naučná stezka Svatojánský okruh",
+      "en": "Svatý Jan Educational Trail"
+    },
+    "municipality": "Svatý Jan pod Skalou",
+    "kind": "trail",
+    "groups": ["walkers", "families"],
+    "location": {
+      "lat": 49.97022,
+      "lon": 14.138
+    },
+    "locationSource": "commons-files",
+    "station": "Srbsko",
+    "officialUrl": null,
+    "text": {
+      "cs": "Okruh přírodou ke klášteru a zpět. Vhodný pro děti, ale s převýšením.",
+      "en": "A nature loop to the monastery and back. Suitable for children, but with some climbing."
+    },
+    "access": {
+      "cs": "Vlakem S7 do Srbska, okruh začíná u nádraží.",
+      "en": "S7 train to Srbsko; the circuit starts at the station."
+    },
+    "commons": {
+      "category": "Naučná stezka Svatojánský okruh",
+      "wikidata": "Q64961410"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Nau%C4%8Dn%C3%A1_stezka_Svatoj%C3%A1nsk%C3%BD_okruh"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Svatý Jan pod Skalou, turistické značky na zdi kláštera (01).jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Svat%C3%BD_Jan_pod_Skalou%2C_turistick%C3%A9_zna%C4%8Dky_na_zdi_kl%C3%A1%C5%A1tera_%2801%29.jpg/500px-Svat%C3%BD_Jan_pod_Skalou%2C_turistick%C3%A9_zna%C4%8Dky_na_zdi_kl%C3%A1%C5%A1tera_%2801%29.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "cs:ŠJů",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Svat%C3%BD_Jan_pod_Skalou,_turistick%C3%A9_zna%C4%8Dky_na_zdi_kl%C3%A1%C5%A1tera_(01).jpg",
+        "caption": "Svatý Jan pod Skalou, turistické značky na zdi kláštera (01)"
+      },
+      {
+        "file": "File:Svatojánský okruh, úvodní tabule.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Svatoj%C3%A1nsk%C3%BD_okruh%2C_%C3%BAvodn%C3%AD_tabule.jpg/500px-Svatoj%C3%A1nsk%C3%BD_okruh%2C_%C3%BAvodn%C3%AD_tabule.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "cs:ŠJů",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Svatoj%C3%A1nsk%C3%BD_okruh,_%C3%BAvodn%C3%AD_tabule.jpg",
+        "caption": "Svatojánský okruh, úvodní tabule"
+      },
+      {
+        "file": "File:Svatojánský okruh, 9, vápnomilná bučina a propadlé vody.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Svatoj%C3%A1nsk%C3%BD_okruh%2C_9%2C_v%C3%A1pnomiln%C3%A1_bu%C4%8Dina_a_propadl%C3%A9_vody.jpg/500px-Svatoj%C3%A1nsk%C3%BD_okruh%2C_9%2C_v%C3%A1pnomiln%C3%A1_bu%C4%8Dina_a_propadl%C3%A9_vody.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "cs:ŠJů",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Svatoj%C3%A1nsk%C3%BD_okruh,_9,_v%C3%A1pnomiln%C3%A1_bu%C4%8Dina_a_propadl%C3%A9_vody.jpg",
+        "caption": "Svatojánský okruh, 9, vápnomilná bučina a propadlé vody"
+      }
+    ]
+  },
+  {
+    "id": "karlstejn-stezka",
+    "number": 23,
+    "name": {
+      "cs": "Naučná stezka SPR Karlštejn",
+      "en": "Karlštejn Reserve Trail"
+    },
+    "municipality": "Karlštejn",
+    "kind": "trail",
+    "groups": ["walkers", "families"],
+    "location": {
+      "lat": 49.94636,
+      "lon": 14.14689
+    },
+    "locationSource": "commons-files",
+    "station": "Karlštejn",
+    "officialUrl": null,
+    "text": {
+      "cs": "Stezka v rezervaci kolem hradu. Dobré, když chceš z davů u hradu vyrazit do lesa.",
+      "en": "A trail in the nature reserve around the castle. Good for leaving the castle crowds behind."
+    },
+    "access": {
+      "cs": "Vlakem S7 do Karlštejna, stezka navazuje na cestu k hradu.",
+      "en": "S7 train to Karlštejn; the trail joins the road to the castle."
+    },
+    "commons": {
+      "category": "Naučná stezka SPR Karlštejn",
+      "wikidata": "Q64961411"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Nau%C4%8Dn%C3%A1_stezka_SPR_Karl%C5%A1tejn"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Naučná stezka SPR Karlštejn, zastávka F.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Nau%C4%8Dn%C3%A1_stezka_SPR_Karl%C5%A1tejn%2C_zast%C3%A1vka_F.jpg/500px-Nau%C4%8Dn%C3%A1_stezka_SPR_Karl%C5%A1tejn%2C_zast%C3%A1vka_F.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "cs:ŠJů",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nau%C4%8Dn%C3%A1_stezka_SPR_Karl%C5%A1tejn,_zast%C3%A1vka_F.jpg",
+        "caption": "Naučná stezka SPR Karlštejn, zastávka F"
+      },
+      {
+        "file": "File:Naučná stezka SPR Karlštejn, zastávka E.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Nau%C4%8Dn%C3%A1_stezka_SPR_Karl%C5%A1tejn%2C_zast%C3%A1vka_E.jpg/500px-Nau%C4%8Dn%C3%A1_stezka_SPR_Karl%C5%A1tejn%2C_zast%C3%A1vka_E.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "cs:ŠJů",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nau%C4%8Dn%C3%A1_stezka_SPR_Karl%C5%A1tejn,_zast%C3%A1vka_E.jpg",
+        "caption": "Naučná stezka SPR Karlštejn, zastávka E"
+      },
+      {
+        "file": "File:Naučná stezka SPR Karlštejn, zastávka D.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Nau%C4%8Dn%C3%A1_stezka_SPR_Karl%C5%A1tejn%2C_zast%C3%A1vka_D.jpg/500px-Nau%C4%8Dn%C3%A1_stezka_SPR_Karl%C5%A1tejn%2C_zast%C3%A1vka_D.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "cs:ŠJů",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nau%C4%8Dn%C3%A1_stezka_SPR_Karl%C5%A1tejn,_zast%C3%A1vka_D.jpg",
+        "caption": "Naučná stezka SPR Karlštejn, zastávka D"
+      }
+    ]
+  },
+  {
+    "id": "liten-stezka",
+    "number": 24,
+    "name": {
+      "cs": "Naučná stezka Liteň",
+      "en": "Liteň Educational Trail"
+    },
+    "municipality": "Liteň",
+    "kind": "trail",
+    "groups": ["walkers", "cyclists", "families"],
+    "location": {
+      "lat": 49.89583,
+      "lon": 14.14389
+    },
+    "locationSource": "commons-category",
+    "station": "Beroun",
+    "officialUrl": null,
+    "text": {
+      "cs": "Stezka obecním lesem s rybníky. Dá se projet i na kole.",
+      "en": "A trail through the municipal forest with ponds. Can also be cycled."
+    },
+    "access": {
+      "cs": "Autobusem nebo autem do Liteně.",
+      "en": "Bus or car to Liteň."
+    },
+    "commons": {
+      "category": "Naučná stezka Liteň",
+      "wikidata": "Q55273772"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Nau%C4%8Dn%C3%A1_stezka_Lite%C5%88"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:B2 Skuhrov 251 U tratě silnice na S.JPG",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/B2_Skuhrov_251_U_trat%C4%9B_silnice_na_S.JPG/500px-B2_Skuhrov_251_U_trat%C4%9B_silnice_na_S.JPG",
+        "width": 500,
+        "height": 334,
+        "author": "Janmanak",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:B2_Skuhrov_251_U_trat%C4%9B_silnice_na_S.JPG",
+        "caption": "B2 Skuhrov 251 U tratě silnice na S"
+      },
+      {
+        "file": "File:B1 Obora 233 Na Babce rybníky.JPG",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/B1_Obora_233_Na_Babce_rybn%C3%ADky.JPG/500px-B1_Obora_233_Na_Babce_rybn%C3%ADky.JPG",
+        "width": 500,
+        "height": 334,
+        "author": "Janmanak",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:B1_Obora_233_Na_Babce_rybn%C3%ADky.JPG",
+        "caption": "B1 Obora 233 Na Babce rybníky"
+      },
+      {
+        "file": "File:B6 Babka 299 Obora u lesa.JPG",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/B6_Babka_299_Obora_u_lesa.JPG/500px-B6_Babka_299_Obora_u_lesa.JPG",
+        "width": 500,
+        "height": 334,
+        "author": "Janmanak",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:B6_Babka_299_Obora_u_lesa.JPG",
+        "caption": "B6 Babka 299 Obora u lesa"
+      }
+    ]
+  },
+  {
+    "id": "svatojanske-proudy",
+    "number": 25,
+    "name": {
+      "cs": "Svatojánské proudy",
+      "en": "Svatý Jan rapids"
+    },
+    "municipality": "Svatý Jan pod Skalou",
+    "kind": "river",
+    "groups": ["paddlers", "walkers"],
+    "location": {
+      "lat": 49.933,
+      "lon": 14.133
+    },
+    "locationSource": "estimate",
+    "station": "Srbsko",
+    "officialUrl": null,
+    "text": {
+      "cs": "Proslulé peřeje na Berounce. Pro vodáky zajímavý úsek, pro pěší pěkný výhled.",
+      "en": "Famous rapids on the Berounka. An interesting stretch for paddlers and a nice view for walkers."
+    },
+    "access": {
+      "cs": "Vlakem S7 do Srbska, od řeky jde stezka.",
+      "en": "S7 train to Srbsko; a path follows the river."
+    },
+    "commons": {
+      "category": "Svatojánské proudy",
+      "wikidata": "Q12057341"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Svatoj%C3%A1nsk%C3%A9_proudy"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Směrovka Svatojánské Proudy 1898.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Sm%C4%9Brovka_Svatoj%C3%A1nsk%C3%A9_Proudy_1898.jpg/500px-Sm%C4%9Brovka_Svatoj%C3%A1nsk%C3%A9_Proudy_1898.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "ŠJů ( cs:ŠJů )",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sm%C4%9Brovka_Svatoj%C3%A1nsk%C3%A9_Proudy_1898.jpg",
+        "caption": "Směrovka Svatojánské Proudy 1898"
+      },
+      {
+        "file": "File:Směrovka Svatojánské proudy 1890.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Sm%C4%9Brovka_Svatoj%C3%A1nsk%C3%A9_proudy_1890.jpg/500px-Sm%C4%9Brovka_Svatoj%C3%A1nsk%C3%A9_proudy_1890.jpg",
+        "width": 500,
+        "height": 302,
+        "author": "ŠJů ( cs:ŠJů )",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sm%C4%9Brovka_Svatoj%C3%A1nsk%C3%A9_proudy_1890.jpg",
+        "caption": "Směrovka Svatojánské proudy 1890"
+      },
+      {
+        "file": "File:Ze slapské přehrady, bývalé Svatojánské proudy.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Ze_slapsk%C3%A9_p%C5%99ehrady%2C_b%C3%BDval%C3%A9_Svatoj%C3%A1nsk%C3%A9_proudy.jpg/500px-Ze_slapsk%C3%A9_p%C5%99ehrady%2C_b%C3%BDval%C3%A9_Svatoj%C3%A1nsk%C3%A9_proudy.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "ŠJů ( cs:ŠJů )",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ze_slapsk%C3%A9_p%C5%99ehrady,_b%C3%BDval%C3%A9_Svatoj%C3%A1nsk%C3%A9_proudy.jpg",
+        "caption": "Ze slapské přehrady, bývalé Svatojánské proudy"
+      }
+    ]
+  },
+  {
+    "id": "berounka-reka",
+    "number": 26,
+    "name": {
+      "cs": "Řeka Berounka (Beroun až Srbsko)",
+      "en": "Berounka river (Beroun to Srbsko)"
+    },
+    "municipality": "Beroun",
+    "kind": "river",
+    "groups": ["paddlers", "cyclists"],
+    "location": {
+      "lat": 49.957,
+      "lon": 14.077
+    },
+    "locationSource": "estimate",
+    "station": "Beroun",
+    "officialUrl": null,
+    "text": {
+      "cs": "Hlavní vodácká trasa regionu a příjemná cesta po březích na kole. Před sjezdem si ověř stav vody.",
+      "en": "The main paddling route of the region and a pleasant ride along the banks by bike. Check the water level before you go."
+    },
+    "access": {
+      "cs": "Vlak S7 jede podél řeky, z mnoha stanic je to k vodě kousek.",
+      "en": "The S7 train runs along the river; the water is close to many stations."
+    },
+    "commons": {
+      "category": "Berounka",
+      "wikidata": "Q9175805"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Berounka"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Berounka u Darovanského dvora.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Berounka_u_Darovansk%C3%A9ho_dvora.jpg/500px-Berounka_u_Darovansk%C3%A9ho_dvora.jpg",
+        "width": 500,
+        "height": 352,
+        "author": "Ondřej Žváček",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berounka_u_Darovansk%C3%A9ho_dvora.jpg",
+        "caption": "Berounka u Darovanského dvora"
+      },
+      {
+        "file": "File:Berounka v Karlštejně, 2011 (01).jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Berounka_v_Karl%C5%A1tejn%C4%9B%2C_2011_%2801%29.jpg/500px-Berounka_v_Karl%C5%A1tejn%C4%9B%2C_2011_%2801%29.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "Draceane",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berounka_v_Karl%C5%A1tejn%C4%9B,_2011_(01).jpg",
+        "caption": "Berounka v Karlštejně, 2011 (01)"
+      },
+      {
+        "file": "File:Berounka v Karlštejně, 2013 (01).jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Berounka_v_Karl%C5%A1tejn%C4%9B%2C_2013_%2801%29.jpg/500px-Berounka_v_Karl%C5%A1tejn%C4%9B%2C_2013_%2801%29.jpg",
+        "width": 500,
+        "height": 334,
+        "author": "Draceane",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berounka_v_Karl%C5%A1tejn%C4%9B,_2013_(01).jpg",
+        "caption": "Berounka v Karlštejně, 2013 (01)"
+      }
+    ]
+  },
+  {
+    "id": "muzeum-ceskeho-krasu",
+    "number": 27,
+    "name": {
+      "cs": "Muzeum Českého krasu",
+      "en": "Museum of the Bohemian Karst"
+    },
+    "municipality": "Beroun",
+    "kind": "museum",
+    "groups": ["seniors", "history", "families"],
+    "location": {
+      "lat": 49.96347,
+      "lon": 14.07267
+    },
+    "locationSource": "commons-category",
+    "station": "Beroun",
+    "officialUrl": "https://muzeum-beroun.cz/",
+    "text": {
+      "cs": "Geologie, archeologie a Geopark Barrandien na jednom místě. Otevírací dobu a vstupné najdeš na webu muzea.",
+      "en": "Geology, archaeology and the Barrandien Geopark in one place. Opening hours and prices are on the museum website."
+    },
+    "access": {
+      "cs": "Pěšky od nádraží Beroun, asi 15 minut.",
+      "en": "On foot from Beroun station, about 15 minutes."
+    },
+    "commons": {
+      "category": "Muzeum Českého krasu Beroun",
+      "wikidata": "Q55376168"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Muzeum_%C4%8Cesk%C3%A9ho_krasu_Beroun"
+      },
+      {
+        "name": "Wikipedie (cs)",
+        "url": "https://cs.wikipedia.org/wiki/Muzeum_%C4%8Cesk%C3%A9ho_krasu"
+      },
+      {
+        "name": "Oficiální stránky",
+        "url": "https://muzeum-beroun.cz/"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Beroun, Muzeum Českého krasu, klenutá místnost (2).jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Beroun%2C_Muzeum_%C4%8Cesk%C3%A9ho_krasu%2C_klenut%C3%A1_m%C3%ADstnost_%282%29.jpg/500px-Beroun%2C_Muzeum_%C4%8Cesk%C3%A9ho_krasu%2C_klenut%C3%A1_m%C3%ADstnost_%282%29.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "Palickap",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beroun,_Muzeum_%C4%8Cesk%C3%A9ho_krasu,_klenut%C3%A1_m%C3%ADstnost_(2).jpg",
+        "caption": "Beroun, Muzeum Českého krasu, klenutá místnost (2)"
+      },
+      {
+        "file": "File:Beroun, Muzeum Českého krasu, chodba.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Beroun%2C_Muzeum_%C4%8Cesk%C3%A9ho_krasu%2C_chodba.jpg/500px-Beroun%2C_Muzeum_%C4%8Cesk%C3%A9ho_krasu%2C_chodba.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "Palickap",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beroun,_Muzeum_%C4%8Cesk%C3%A9ho_krasu,_chodba.jpg",
+        "caption": "Beroun, Muzeum Českého krasu, chodba"
+      },
+      {
+        "file": "File:Beroun, Muzeum Českého krasu, historie.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Beroun%2C_Muzeum_%C4%8Cesk%C3%A9ho_krasu%2C_historie.jpg/500px-Beroun%2C_Muzeum_%C4%8Cesk%C3%A9ho_krasu%2C_historie.jpg",
+        "width": 500,
+        "height": 376,
+        "author": "Palickap",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beroun,_Muzeum_%C4%8Cesk%C3%A9ho_krasu,_historie.jpg",
+        "caption": "Beroun, Muzeum Českého krasu, historie"
+      }
+    ]
+  },
+  {
+    "id": "geopark-barrandien",
+    "number": 28,
+    "name": {
+      "cs": "Geopark Barrandien (expozice muzea)",
+      "en": "Barrandien Geopark (museum exhibition)"
+    },
+    "municipality": "Beroun",
+    "kind": "museum",
+    "groups": ["families", "seniors"],
+    "location": {
+      "lat": 49.96331,
+      "lon": 14.07262
+    },
+    "locationSource": "commons-category",
+    "station": "Beroun",
+    "officialUrl": "https://muzeum-beroun.cz/",
+    "text": {
+      "cs": "Venkovní expozice u muzea, otevřená od jara do podzimu. Dětem se líbí obří zkameněliny.",
+      "en": "An outdoor exhibition by the museum, open from spring to autumn. Children like the big fossils."
+    },
+    "access": {
+      "cs": "U Muzea Českého krasu v Berouně.",
+      "en": "Next to the Museum of the Bohemian Karst in Beroun."
+    },
+    "commons": {
+      "category": "Geopark Barrandien (Muzeum Českého krasu)",
+      "wikidata": "Q28846513"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Geopark_Barrandien_(Muzeum_%C4%8Cesk%C3%A9ho_krasu)"
+      },
+      {
+        "name": "Oficiální stránky",
+        "url": "https://muzeum-beroun.cz/"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Geopark Barrandien.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Geopark_Barrandien.jpg/500px-Geopark_Barrandien.jpg",
+        "width": 500,
+        "height": 405,
+        "author": "Pavel Bokr",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Geopark_Barrandien.jpg",
+        "caption": "Geopark Barrandien"
+      },
+      {
+        "file": "File:Geopark Barrandien panorama.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Geopark_Barrandien_panorama.jpg/500px-Geopark_Barrandien_panorama.jpg",
+        "width": 500,
+        "height": 173,
+        "author": "Pavel Bokr",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Geopark_Barrandien_panorama.jpg",
+        "caption": "Geopark Barrandien panorama"
+      }
+    ]
+  },
+  {
+    "id": "plzenska-brana",
+    "number": 29,
+    "name": {
+      "cs": "Plzeňská (Horní) brána",
+      "en": "Plzeň (Upper) Gate"
+    },
+    "municipality": "Beroun",
+    "kind": "town",
+    "groups": ["seniors", "history"],
+    "location": {
+      "lat": 49.96316,
+      "lon": 14.07104
+    },
+    "locationSource": "commons-category",
+    "station": "Beroun",
+    "officialUrl": null,
+    "text": {
+      "cs": "Městská brána s expozicí muzea. Z věže je vidět přes střechy starého města.",
+      "en": "A town gate with a museum exhibition. The tower looks over the roofs of the old town."
+    },
+    "access": {
+      "cs": "Pěšky z centra Berouna.",
+      "en": "On foot from the centre of Beroun."
+    },
+    "commons": {
+      "category": "Plzeňská brána",
+      "wikidata": "Q96584251"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Plze%C5%88sk%C3%A1_br%C3%A1na"
+      },
+      {
+        "name": "Wikipedie (cs)",
+        "url": "https://cs.wikipedia.org/wiki/Plze%C5%88sk%C3%A1_br%C3%A1na_(Beroun)"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Beroun CZ main square 01.JPG",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Beroun_CZ_main_square_01.JPG/500px-Beroun_CZ_main_square_01.JPG",
+        "width": 500,
+        "height": 375,
+        "author": "User:Miaow Miaow",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beroun_CZ_main_square_01.JPG",
+        "caption": "Beroun CZ main square 01"
+      },
+      {
+        "file": "File:Beroun plzenskabrana.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Beroun_plzenskabrana.jpg/500px-Beroun_plzenskabrana.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "Ondrej.konicek at Czech Wikipedia",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beroun_plzenskabrana.jpg",
+        "caption": "Beroun plzenskabrana"
+      },
+      {
+        "file": "File:Hornohradební a Plzeňská brána.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Hornohradebn%C3%AD_a_Plze%C5%88sk%C3%A1_br%C3%A1na.jpg/500px-Hornohradebn%C3%AD_a_Plze%C5%88sk%C3%A1_br%C3%A1na.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "ŠJů ( cs:ŠJů )",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hornohradebn%C3%AD_a_Plze%C5%88sk%C3%A1_br%C3%A1na.jpg",
+        "caption": "Hornohradební a Plzeňská brána"
+      }
+    ]
+  },
+  {
+    "id": "prazska-brana",
+    "number": 30,
+    "name": {
+      "cs": "Pražská brána",
+      "en": "Prague Gate"
+    },
+    "municipality": "Beroun",
+    "kind": "town",
+    "groups": ["seniors", "history"],
+    "location": {
+      "lat": 49.96414,
+      "lon": 14.07534
+    },
+    "locationSource": "commons-category",
+    "station": "Beroun",
+    "officialUrl": null,
+    "text": {
+      "cs": "Druhá historická brána města. Spolu s Plzeňskou tvoří pěkný okruh po památkách.",
+      "en": "The second historic gate of the town. Together with the Plzeň gate it makes a nice monument walk."
+    },
+    "access": {
+      "cs": "Pěšky z centra Berouna.",
+      "en": "On foot from the centre of Beroun."
+    },
+    "commons": {
+      "category": "Pražská brána (Beroun)",
+      "wikidata": "Q96584270"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Pra%C5%BEsk%C3%A1_br%C3%A1na_(Beroun)"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Beroun, Pražská brána z ulice Na Ostrově.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Beroun%2C_Pra%C5%BEsk%C3%A1_br%C3%A1na_z_ulice_Na_Ostrov%C4%9B.jpg/500px-Beroun%2C_Pra%C5%BEsk%C3%A1_br%C3%A1na_z_ulice_Na_Ostrov%C4%9B.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "PatrikPaprika",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beroun,_Pra%C5%BEsk%C3%A1_br%C3%A1na_z_ulice_Na_Ostrov%C4%9B.jpg",
+        "caption": "Beroun, Pražská brána z ulice Na Ostrově"
+      },
+      {
+        "file": "File:Beroun, radnice a Pražská brána.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Beroun%2C_radnice_a_Pra%C5%BEsk%C3%A1_br%C3%A1na.jpg/500px-Beroun%2C_radnice_a_Pra%C5%BEsk%C3%A1_br%C3%A1na.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "PatrikPaprika",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beroun,_radnice_a_Pra%C5%BEsk%C3%A1_br%C3%A1na.jpg",
+        "caption": "Beroun, radnice a Pražská brána"
+      },
+      {
+        "file": "File:Beroun, Pražská brána z Dedu.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Beroun%2C_Pra%C5%BEsk%C3%A1_br%C3%A1na_z_Dedu.jpg/500px-Beroun%2C_Pra%C5%BEsk%C3%A1_br%C3%A1na_z_Dedu.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "Lukáš Kalista",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beroun,_Pra%C5%BEsk%C3%A1_br%C3%A1na_z_Dedu.jpg",
+        "caption": "Beroun, Pražská brána z Dedu"
+      }
+    ]
+  },
+  {
+    "id": "husovo-namesti",
+    "number": 31,
+    "name": {
+      "cs": "Husovo náměstí, centrum Beroun",
+      "en": "Husovo náměstí, Beroun centre"
+    },
+    "municipality": "Beroun",
+    "kind": "town",
+    "groups": ["seniors", "history"],
+    "location": {
+      "lat": 49.96352,
+      "lon": 14.07252
+    },
+    "locationSource": "commons-category",
+    "station": "Beroun",
+    "officialUrl": "https://infocentrumberoun.cz/",
+    "text": {
+      "cs": "Náměstí s infocentrem, muzeem a pamětihodnostmi. Začni tady a vyraz po městě.",
+      "en": "A square with the information centre, a museum and sights. Start here and explore the town."
+    },
+    "access": {
+      "cs": "Pěšky z nádraží Beroun, asi 15 minut.",
+      "en": "On foot from Beroun station, about 15 minutes."
+    },
+    "commons": {
+      "category": "Husovo náměstí (Beroun)",
+      "wikidata": "Q43620434"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Husovo_n%C3%A1m%C4%9Bst%C3%AD_(Beroun)"
+      },
+      {
+        "name": "Oficiální stránky",
+        "url": "https://infocentrumberoun.cz/"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Beroun CZ main square 01.JPG",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Beroun_CZ_main_square_01.JPG/500px-Beroun_CZ_main_square_01.JPG",
+        "width": 500,
+        "height": 375,
+        "author": "User:Miaow Miaow",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beroun_CZ_main_square_01.JPG",
+        "caption": "Beroun CZ main square 01"
+      },
+      {
+        "file": "File:025 Beroun centrum V.JPG",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/025_Beroun_centrum_V.JPG/500px-025_Beroun_centrum_V.JPG",
+        "width": 500,
+        "height": 334,
+        "author": "Janmanak",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:025_Beroun_centrum_V.JPG",
+        "caption": "025 Beroun centrum V"
+      },
+      {
+        "file": "File:021 Beroun centrum V.JPG",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/021_Beroun_centrum_V.JPG/500px-021_Beroun_centrum_V.JPG",
+        "width": 500,
+        "height": 334,
+        "author": "Janmanak",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:021_Beroun_centrum_V.JPG",
+        "caption": "021 Beroun centrum V"
+      }
+    ]
+  },
+  {
+    "id": "mestska-hora",
+    "number": 32,
+    "name": {
+      "cs": "Rozhledna Městská hora",
+      "en": "Městská hora lookout tower"
+    },
+    "municipality": "Beroun",
+    "kind": "viewpoint",
+    "groups": ["walkers", "families", "seniors"],
+    "location": {
+      "lat": 49.9626,
+      "lon": 14.0651
+    },
+    "locationSource": "commons-category",
+    "station": "Beroun",
+    "officialUrl": null,
+    "text": {
+      "cs": "Rozhledna nejblíž městu. Výhled na Beroun a okolí, cesta nahoru je krátká.",
+      "en": "The lookout tower closest to the town. A view of Beroun and its surroundings, the way up is short."
+    },
+    "access": {
+      "cs": "Pěšky z Berouna, asi 30 minut.",
+      "en": "On foot from Beroun, about 30 minutes."
+    },
+    "commons": {
+      "category": "Lookout tower Městská hora in Beroun",
+      "wikidata": "Q15712584"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Lookout_tower_M%C4%9Bstsk%C3%A1_hora_in_Beroun"
+      },
+      {
+        "name": "Wikipedie (cs)",
+        "url": "https://cs.wikipedia.org/wiki/M%C4%9Bstsk%C3%A1_hora_(rozhledna)"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Mestska hora in Beroun (1).jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Mestska_hora_in_Beroun_%281%29.jpg/500px-Mestska_hora_in_Beroun_%281%29.jpg",
+        "width": 500,
+        "height": 334,
+        "author": "Huhulenik",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mestska_hora_in_Beroun_(1).jpg",
+        "caption": "Mestska hora in Beroun (1)"
+      },
+      {
+        "file": "File:081 Městská hora rozhledna.JPG",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/081_M%C4%9Bstsk%C3%A1_hora_rozhledna.JPG/500px-081_M%C4%9Bstsk%C3%A1_hora_rozhledna.JPG",
+        "width": 500,
+        "height": 334,
+        "author": "Janmanak",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:081_M%C4%9Bstsk%C3%A1_hora_rozhledna.JPG",
+        "caption": "081 Městská hora rozhledna"
+      },
+      {
+        "file": "File:020 Beroun u Městské hory domek 336 nahoru.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/020_Beroun_u_M%C4%9Bstsk%C3%A9_hory_domek_336_nahoru.jpg/500px-020_Beroun_u_M%C4%9Bstsk%C3%A9_hory_domek_336_nahoru.jpg",
+        "width": 500,
+        "height": 334,
+        "author": "Janmanak",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:020_Beroun_u_M%C4%9Bstsk%C3%A9_hory_domek_336_nahoru.jpg",
+        "caption": "020 Beroun u Městské hory domek 336 nahoru"
+      }
+    ]
+  },
+  {
+    "id": "cyklovez",
+    "number": 33,
+    "name": {
+      "cs": "Cyklověž (Bike Tower)",
+      "en": "Bike Tower"
+    },
+    "municipality": "Beroun",
+    "kind": "cycling",
+    "groups": ["cyclists"],
+    "location": {
+      "lat": 49.95773,
+      "lon": 14.07564
+    },
+    "locationSource": "commons-category",
+    "station": "Beroun",
+    "officialUrl": null,
+    "text": {
+      "cs": "Zázemí pro kola u nádraží. Hodí se na začátek nebo konec cyklovýletu.",
+      "en": "A bike facility by the station. Handy at the start or end of a cycling trip."
+    },
+    "access": {
+      "cs": "Přímo u nádraží Beroun.",
+      "en": "Right by Beroun station."
+    },
+    "commons": {
+      "category": "Bike tower in Beroun",
+      "wikidata": "Q129024278"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Bike_tower_in_Beroun"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Bike-Tower-Beroun 20220929.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Bike-Tower-Beroun_20220929.jpg/500px-Bike-Tower-Beroun_20220929.jpg",
+        "width": 500,
+        "height": 363,
+        "author": "Aloxe",
+        "license": "FAL",
+        "licenseUrl": "http://artlibre.org/licence/lal/en",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bike-Tower-Beroun_20220929.jpg",
+        "caption": "Bike-Tower-Beroun 20220929"
+      }
+    ]
+  },
+  {
+    "id": "nadrazi-beroun",
+    "number": 34,
+    "name": {
+      "cs": "Nádraží Beroun",
+      "en": "Beroun station"
+    },
+    "municipality": "Beroun",
+    "kind": "station",
+    "groups": ["train"],
+    "location": {
+      "lat": 49.95694,
+      "lon": 14.07556
+    },
+    "locationSource": "commons-category",
+    "station": "Beroun",
+    "officialUrl": null,
+    "text": {
+      "cs": "Uzel linek S6, S7, S70, S60, S75 a R26. Odsud se dostaneš skoro všude v okrese.",
+      "en": "A hub of lines S6, S7, S70, S60, S75 and R26. From here you can reach almost anywhere in the district."
+    },
+    "access": {
+      "cs": "Vlakem z Prahy: linka S7 nebo rychlík R26.",
+      "en": "By train from Prague: line S7 or the R26 express."
+    },
+    "commons": {
+      "category": "Beroun (train station)",
+      "wikidata": "Q169029"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Beroun_(train_station)"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Beroun nadrazi 01.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Beroun_nadrazi_01.jpg/500px-Beroun_nadrazi_01.jpg",
+        "width": 500,
+        "height": 333,
+        "author": "Radouch",
+        "license": "CC BY 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beroun_nadrazi_01.jpg",
+        "caption": "Beroun nadrazi 01"
+      },
+      {
+        "file": "File:Beroun nadrazi.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Beroun_nadrazi.jpg/500px-Beroun_nadrazi.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "Ondrej.konicek at Czech Wikipedia",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beroun_nadrazi.jpg",
+        "caption": "Beroun nadrazi"
+      },
+      {
+        "file": "File:Beroun, kolejiště nádraží.JPG",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Beroun%2C_koleji%C5%A1t%C4%9B_n%C3%A1dra%C5%BE%C3%AD.JPG/500px-Beroun%2C_koleji%C5%A1t%C4%9B_n%C3%A1dra%C5%BE%C3%AD.JPG",
+        "width": 500,
+        "height": 302,
+        "author": "I would appreciate being notified if you use my work outside Wikimedia. More of my work can be found in my personal gallery .",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beroun,_koleji%C5%A1t%C4%9B_n%C3%A1dra%C5%BE%C3%AD.JPG",
+        "caption": "Beroun, kolejiště nádraží"
+      }
+    ]
+  },
+  {
+    "id": "nadrazi-karlstejn",
+    "number": 35,
+    "name": {
+      "cs": "Nádraží Karlštejn",
+      "en": "Karlštejn station"
+    },
+    "municipality": "Karlštejn",
+    "kind": "station",
+    "groups": ["train", "cyclists"],
+    "location": {
+      "lat": 49.93167,
+      "lon": 14.17306
+    },
+    "locationSource": "commons-category",
+    "station": "Karlštejn",
+    "officialUrl": null,
+    "text": {
+      "cs": "Výchozí bod k hradu a k procházkám v rezervaci. Jede sem linka S7.",
+      "en": "The starting point for the castle and walks in the reserve. Line S7 stops here."
+    },
+    "access": {
+      "cs": "Vlakem S7 z Prahy.",
+      "en": "S7 train from Prague."
+    },
+    "commons": {
+      "category": "Karlštejn (train station)",
+      "wikidata": "Q1894796"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Karl%C5%A1tejn_(train_station)"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Karlstejn trainstation tracks.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Karlstejn_trainstation_tracks.jpg/500px-Karlstejn_trainstation_tracks.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "Morido",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Karlstejn_trainstation_tracks.jpg",
+        "caption": "Karlstejn trainstation tracks"
+      },
+      {
+        "file": "File:009 Karlštejn nádraží.JPG",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/009_Karl%C5%A1tejn_n%C3%A1dra%C5%BE%C3%AD.JPG/500px-009_Karl%C5%A1tejn_n%C3%A1dra%C5%BE%C3%AD.JPG",
+        "width": 500,
+        "height": 334,
+        "author": "Janmanak",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:009_Karl%C5%A1tejn_n%C3%A1dra%C5%BE%C3%AD.JPG",
+        "caption": "009 Karlštejn nádraží"
+      }
+    ]
+  },
+  {
+    "id": "nadrazi-srbsko",
+    "number": 36,
+    "name": {
+      "cs": "Nádraží Srbsko",
+      "en": "Srbsko station"
+    },
+    "municipality": "Srbsko",
+    "kind": "station",
+    "groups": ["train", "paddlers", "walkers"],
+    "location": {
+      "lat": 49.93722,
+      "lon": 14.13083
+    },
+    "locationSource": "commons-category",
+    "station": "Srbsko",
+    "officialUrl": null,
+    "text": {
+      "cs": "Start Svatojánského okruhu a výletu do Kody. Linka S7.",
+      "en": "The start of the Svatý Jan circuit and the trip to Koda. Line S7."
+    },
+    "access": {
+      "cs": "Vlakem S7 z Prahy nebo z Berouna.",
+      "en": "S7 train from Prague or Beroun."
+    },
+    "commons": {
+      "category": "Srbsko (train station)",
+      "wikidata": "Q2466438"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Srbsko_(train_station)"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Srbsko, rychlík projíždějící stanicí.JPG",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Srbsko%2C_rychl%C3%ADk_proj%C3%AD%C5%BEd%C4%9Bj%C3%ADc%C3%AD_stanic%C3%AD.JPG/500px-Srbsko%2C_rychl%C3%ADk_proj%C3%AD%C5%BEd%C4%9Bj%C3%ADc%C3%AD_stanic%C3%AD.JPG",
+        "width": 500,
+        "height": 375,
+        "author": "I would appreciate being notified if you use my work outside Wikimedia. More of my work can be found in my personal gallery .",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Srbsko,_rychl%C3%ADk_proj%C3%AD%C5%BEd%C4%9Bj%C3%ADc%C3%AD_stanic%C3%AD.JPG",
+        "caption": "Srbsko, rychlík projíždějící stanicí"
+      },
+      {
+        "file": "File:Srbsko, železniční zastávka, od mostu.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Srbsko%2C_%C5%BEelezni%C4%8Dn%C3%AD_zast%C3%A1vka%2C_od_mostu.jpg/500px-Srbsko%2C_%C5%BEelezni%C4%8Dn%C3%AD_zast%C3%A1vka%2C_od_mostu.jpg",
+        "width": 500,
+        "height": 352,
+        "author": "cs:ŠJů",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Srbsko,_%C5%BEelezni%C4%8Dn%C3%AD_zast%C3%A1vka,_od_mostu.jpg",
+        "caption": "Srbsko, železniční zastávka, od mostu"
+      },
+      {
+        "file": "File:Srbsko, železniční zastávka, svítidlo.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Srbsko%2C_%C5%BEelezni%C4%8Dn%C3%AD_zast%C3%A1vka%2C_sv%C3%ADtidlo.jpg/500px-Srbsko%2C_%C5%BEelezni%C4%8Dn%C3%AD_zast%C3%A1vka%2C_sv%C3%ADtidlo.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "cs:ŠJů",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Srbsko,_%C5%BEelezni%C4%8Dn%C3%AD_zast%C3%A1vka,_sv%C3%ADtidlo.jpg",
+        "caption": "Srbsko, železniční zastávka, svítidlo"
+      }
+    ]
+  },
+  {
+    "id": "nadrazi-zadni-tretan",
+    "number": 37,
+    "name": {
+      "cs": "Nádraží Zadní Třebaň",
+      "en": "Zadní Třebaň station"
+    },
+    "municipality": "Zadní Třebaň",
+    "kind": "station",
+    "groups": ["train", "paddlers", "cyclists"],
+    "location": {
+      "lat": 49.91874,
+      "lon": 14.20305
+    },
+    "locationSource": "commons-category",
+    "station": "Zadní Třebaň",
+    "officialUrl": null,
+    "text": {
+      "cs": "Zastávka linky S7 pro vodáky a cyklisty. Řeka je hned u nádraží.",
+      "en": "A stop on line S7 for paddlers and cyclists. The river is right by the station."
+    },
+    "access": {
+      "cs": "Vlakem S7 z Prahy.",
+      "en": "S7 train from Prague."
+    },
+    "commons": {
+      "category": "Zadní Třebaň (train station)",
+      "wikidata": "Q2703262"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Zadn%C3%AD_T%C5%99eba%C5%88_(train_station)"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Zadni Treban-451 a 810.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Zadni_Treban-451_a_810.jpg/500px-Zadni_Treban-451_a_810.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "Honza Groh",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zadni_Treban-451_a_810.jpg",
+        "caption": "Zadni Treban-451 a 810"
+      },
+      {
+        "file": "File:Zadní Třebaň, nádraží, vlak CityElephant.JPG",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Zadn%C3%AD_T%C5%99eba%C5%88%2C_n%C3%A1dra%C5%BE%C3%AD%2C_vlak_CityElephant.JPG/500px-Zadn%C3%AD_T%C5%99eba%C5%88%2C_n%C3%A1dra%C5%BE%C3%AD%2C_vlak_CityElephant.JPG",
+        "width": 500,
+        "height": 375,
+        "author": "I would appreciate being notified if you use my work outside Wikimedia. More of my work can be found in my personal gallery .",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zadn%C3%AD_T%C5%99eba%C5%88,_n%C3%A1dra%C5%BE%C3%AD,_vlak_CityElephant.JPG",
+        "caption": "Zadní Třebaň, nádraží, vlak CityElephant"
+      },
+      {
+        "file": "File:Nádraží Zadní Třebaň, motorák.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/N%C3%A1dra%C5%BE%C3%AD_Zadn%C3%AD_T%C5%99eba%C5%88%2C_motor%C3%A1k.jpg/500px-N%C3%A1dra%C5%BE%C3%AD_Zadn%C3%AD_T%C5%99eba%C5%88%2C_motor%C3%A1k.jpg",
+        "width": 500,
+        "height": 420,
+        "author": "ŠJů",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:N%C3%A1dra%C5%BE%C3%AD_Zadn%C3%AD_T%C5%99eba%C5%88,_motor%C3%A1k.jpg",
+        "caption": "Nádraží Zadní Třebaň, motorák"
+      }
+    ]
+  },
+  {
+    "id": "nadrazi-kralu-dvur",
+    "number": 38,
+    "name": {
+      "cs": "Nádraží Králův Dvůr",
+      "en": "Králův Dvůr station"
+    },
+    "municipality": "Králův Dvůr",
+    "kind": "station",
+    "groups": ["train", "cyclists"],
+    "location": {
+      "lat": 49.94333,
+      "lon": 14.04139
+    },
+    "locationSource": "commons-category",
+    "station": "Králův Dvůr",
+    "officialUrl": null,
+    "text": {
+      "cs": "Linka S70 a výchozí bod pro cyklisty. Králův Dvůr je i druhá instance dema.",
+      "en": "Line S70 and a start for cyclists. Králův Dvůr is also the second instance of the demo."
+    },
+    "access": {
+      "cs": "Vlakem S70 z Berouna.",
+      "en": "S70 train from Beroun."
+    },
+    "commons": {
+      "category": "Králův Dvůr (train station)",
+      "wikidata": "Q2621801"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Kr%C3%A1l%C5%AFv_Dv%C5%AFr_(train_station)"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Králův Dvůr, nádražní budova.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Kr%C3%A1l%C5%AFv_Dv%C5%AFr%2C_n%C3%A1dra%C5%BEn%C3%AD_budova.jpg/500px-Kr%C3%A1l%C5%AFv_Dv%C5%AFr%2C_n%C3%A1dra%C5%BEn%C3%AD_budova.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "ŠJů ( cs:ŠJů )",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kr%C3%A1l%C5%AFv_Dv%C5%AFr,_n%C3%A1dra%C5%BEn%C3%AD_budova.jpg",
+        "caption": "Králův Dvůr, nádražní budova"
+      },
+      {
+        "file": "File:Králův Dvůr, trať.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Kr%C3%A1l%C5%AFv_Dv%C5%AFr%2C_tra%C5%A5.jpg/500px-Kr%C3%A1l%C5%AFv_Dv%C5%AFr%2C_tra%C5%A5.jpg",
+        "width": 500,
+        "height": 333,
+        "author": "I would appreciate being notified if you use my work outside Wikimedia. More of my work can be found in my personal gallery .",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kr%C3%A1l%C5%AFv_Dv%C5%AFr,_tra%C5%A5.jpg",
+        "caption": "Králův Dvůr, trať"
+      },
+      {
+        "file": "File:Králův Dvůr, rozcestník u nádraží.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Kr%C3%A1l%C5%AFv_Dv%C5%AFr%2C_rozcestn%C3%ADk_u_n%C3%A1dra%C5%BE%C3%AD.jpg/500px-Kr%C3%A1l%C5%AFv_Dv%C5%AFr%2C_rozcestn%C3%ADk_u_n%C3%A1dra%C5%BE%C3%AD.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "ŠJů",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kr%C3%A1l%C5%AFv_Dv%C5%AFr,_rozcestn%C3%ADk_u_n%C3%A1dra%C5%BE%C3%AD.jpg",
+        "caption": "Králův Dvůr, rozcestník u nádraží"
+      }
+    ]
+  },
+  {
+    "id": "nadrazi-horovice",
+    "number": 39,
+    "name": {
+      "cs": "Nádraží Hořovice",
+      "en": "Hořovice station"
+    },
+    "municipality": "Hořovice",
+    "kind": "station",
+    "groups": ["train", "seniors"],
+    "location": {
+      "lat": 49.84361,
+      "lon": 13.89972
+    },
+    "locationSource": "commons-category",
+    "station": "Hořovice",
+    "officialUrl": null,
+    "text": {
+      "cs": "Linka S70, od nádraží to je k zámku jen kousek.",
+      "en": "Line S70; the chateau is a short walk from the station."
+    },
+    "access": {
+      "cs": "Vlakem S70 z Berouna.",
+      "en": "S70 train from Beroun."
+    },
+    "commons": {
+      "category": "Hořovice (train station)",
+      "wikidata": "Q1854987"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Ho%C5%99ovice_(train_station)"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Hořovice.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Ho%C5%99ovice.jpg/500px-Ho%C5%99ovice.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "Dezidor",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ho%C5%99ovice.jpg",
+        "caption": "Hořovice"
+      },
+      {
+        "file": "File:Hořovice, nádraží, sklad.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Ho%C5%99ovice%2C_n%C3%A1dra%C5%BE%C3%AD%2C_sklad.jpg/500px-Ho%C5%99ovice%2C_n%C3%A1dra%C5%BE%C3%AD%2C_sklad.jpg",
+        "width": 500,
+        "height": 338,
+        "author": "ŠJů ( cs:ŠJů )",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ho%C5%99ovice,_n%C3%A1dra%C5%BE%C3%AD,_sklad.jpg",
+        "caption": "Hořovice, nádraží, sklad"
+      },
+      {
+        "file": "File:004 Hořovice - Kolejiště nádraží.JPG",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/004_Ho%C5%99ovice_-_Koleji%C5%A1t%C4%9B_n%C3%A1dra%C5%BE%C3%AD.JPG/500px-004_Ho%C5%99ovice_-_Koleji%C5%A1t%C4%9B_n%C3%A1dra%C5%BE%C3%AD.JPG",
+        "width": 500,
+        "height": 334,
+        "author": "Janmanak",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:004_Ho%C5%99ovice_-_Koleji%C5%A1t%C4%9B_n%C3%A1dra%C5%BE%C3%AD.JPG",
+        "caption": "004 Hořovice - Kolejiště nádraží"
+      }
+    ]
+  },
+  {
+    "id": "maloderaha",
+    "number": 40,
+    "name": {
+      "cs": "Malodráha Králův Dvůr–Beroun–Koněprusy",
+      "en": "Králův Dvůr–Beroun–Koněprusy narrow-gauge line"
+    },
+    "municipality": "Králův Dvůr",
+    "kind": "trail",
+    "groups": ["history", "cyclists"],
+    "location": {
+      "lat": 49.93156,
+      "lon": 14.08011
+    },
+    "locationSource": "commons-category",
+    "station": "Králův Dvůr",
+    "officialUrl": null,
+    "text": {
+      "cs": "Historická trať k jeskyním. Dnešní využití je třeba ověřit, počítej hlavně s pozůstatky.",
+      "en": "A historic line to the caves. Its present use needs checking; expect mostly remnants."
+    },
+    "access": {
+      "cs": "Vlakem S70 do Králova Dvora.",
+      "en": "S70 train to Králův Dvůr."
+    },
+    "commons": {
+      "category": "Malodráha Králův Dvůr–Beroun–Koněprusy",
+      "wikidata": "Q13365683"
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Malodr%C3%A1ha_Kr%C3%A1l%C5%AFv_Dv%C5%AFr%E2%80%93Beroun%E2%80%93Kon%C4%9Bprusy"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Stanice Koneprusy.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Stanice_Koneprusy.jpg/500px-Stanice_Koneprusy.jpg",
+        "width": 500,
+        "height": 332,
+        "author": "R.D. - Rolf-Dresden",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stanice_Koneprusy.jpg",
+        "caption": "Stanice Koneprusy"
+      },
+      {
+        "file": "File:Tunel modry lom.jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Tunel_modry_lom.jpg/500px-Tunel_modry_lom.jpg",
+        "width": 500,
+        "height": 332,
+        "author": "R.D. - Rolf-Dresden",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tunel_modry_lom.jpg",
+        "caption": "Tunel modry lom"
+      }
+    ]
+  },
+  {
+    "id": "muzeum-horovicka",
+    "number": 41,
+    "name": {
+      "cs": "Muzeum Hořovicka",
+      "en": "Hořovicko Museum"
+    },
+    "municipality": "Hořovice",
+    "kind": "museum",
+    "groups": ["seniors", "families"],
+    "location": {
+      "lat": 49.835,
+      "lon": 13.908
+    },
+    "locationSource": "estimate",
+    "station": "Hořovice",
+    "officialUrl": null,
+    "text": {
+      "cs": "Regionální muzeum, v provozu sezónně. Otevírací dobu si ověř u provozovatele.",
+      "en": "A regional museum, open seasonally. Check opening hours with the operator."
+    },
+    "access": {
+      "cs": "Vlakem S70 do Hořovic, pak pěšky do centra.",
+      "en": "S70 train to Hořovice, then on foot to the centre."
+    },
+    "commons": {
+      "category": "Muzeum Hořovicka",
+      "wikidata": null
+    },
+    "sources": [
+      {
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/Category:Muzeum_Ho%C5%99ovicka"
+      }
+    ],
+    "photos": [
+      {
+        "file": "File:Tihava - mohylník Háj, nálezy vystavené v hořovickém muzeu (2).jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Tihava_-_mohyln%C3%ADk_H%C3%A1j%2C_n%C3%A1lezy_vystaven%C3%A9_v_ho%C5%99ovick%C3%A9m_muzeu_%282%29.jpg/500px-Tihava_-_mohyln%C3%ADk_H%C3%A1j%2C_n%C3%A1lezy_vystaven%C3%A9_v_ho%C5%99ovick%C3%A9m_muzeu_%282%29.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "MartinVeselka",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tihava_-_mohyln%C3%ADk_H%C3%A1j,_n%C3%A1lezy_vystaven%C3%A9_v_ho%C5%99ovick%C3%A9m_muzeu_(2).jpg",
+        "caption": "Tihava - mohylník Háj, nálezy vystavené v hořovickém muzeu (2)"
+      },
+      {
+        "file": "File:Tihava - mohylník Háj, nálezy vystavené v hořovickém muzeu (1).jpg",
+        "thumbUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Tihava_-_mohyln%C3%ADk_H%C3%A1j%2C_n%C3%A1lezy_vystaven%C3%A9_v_ho%C5%99ovick%C3%A9m_muzeu_%281%29.jpg/500px-Tihava_-_mohyln%C3%ADk_H%C3%A1j%2C_n%C3%A1lezy_vystaven%C3%A9_v_ho%C5%99ovick%C3%A9m_muzeu_%281%29.jpg",
+        "width": 500,
+        "height": 375,
+        "author": "MartinVeselka",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tihava_-_mohyln%C3%ADk_H%C3%A1j,_n%C3%A1lezy_vystaven%C3%A9_v_ho%C5%99ovick%C3%A9m_muzeu_(1).jpg",
+        "caption": "Tihava - mohylník Háj, nálezy vystavené v hořovickém muzeu (1)"
+      }
+    ]
+  },
+  {
+    "id": "muzeum-zebrak",
+    "number": 42,
+    "name": {
+      "cs": "Městské muzeum Žebrák",
+      "en": "Žebrák Town Museum"
+    },
+    "municipality": "Žebrák",
+    "kind": "museum",
+    "groups": ["seniors", "history"],
+    "location": {
+      "lat": 49.8685,
+      "lon": 13.906
+    },
+    "locationSource": "estimate",
+    "station": "Žebrák",
+    "officialUrl": null,
+    "text": {
+      "cs": "Malé městské muzeum, otevřeno sezónně o víkendech. Fotku z volného zdroje zatím nemáme.",
+      "en": "A small town museum, open on weekends in season. We do not yet have a free-licence photo."
+    },
+    "access": {
+      "cs": "Vlakem nebo autobusem do Žebráku.",
+      "en": "Train or bus to Žebrák."
+    },
+    "commons": null,
+    "sources": [
+      {
+        "name": "Infocentrum Beroun",
+        "url": "https://infocentrumberoun.cz/"
+      }
+    ],
+    "photos": []
+  },
+  {
+    "id": "aquapark-laguna",
+    "number": 43,
+    "name": {
+      "cs": "Aquapark Tipsport Laguna",
+      "en": "Tipsport Laguna aquapark"
+    },
+    "municipality": "Beroun",
+    "kind": "activity",
+    "groups": ["families"],
+    "location": {
+      "lat": 49.954,
+      "lon": 14.09
+    },
+    "locationSource": "estimate",
+    "station": "Beroun",
+    "officialUrl": "https://tipsportlaguna.cz/",
+    "text": {
+      "cs": "Bazén, skluzavky a wellness. Dobrý plán B, když prší. Aktuální provoz najdeš na jeho webu.",
+      "en": "A pool, slides and wellness. A good plan B when it rains. Current opening is on its website."
+    },
+    "access": {
+      "cs": "Městskou dopravou nebo pěšky z Berouna.",
+      "en": "By city transport or on foot from Beroun."
+    },
+    "commons": null,
+    "sources": [
+      {
+        "name": "Oficiální stránky",
+        "url": "https://tipsportlaguna.cz/"
+      }
+    ],
+    "photos": []
+  },
+  {
+    "id": "kino-beroun",
+    "number": 44,
+    "name": {
+      "cs": "Městské kino a Letní kino Beroun",
+      "en": "Beroun Town Cinema and Summer Cinema"
+    },
+    "municipality": "Beroun",
+    "kind": "cinema",
+    "groups": ["seniors", "families"],
+    "location": {
+      "lat": 49.9629,
+      "lon": 14.0722
+    },
+    "locationSource": "estimate",
+    "station": "Beroun",
+    "officialUrl": "https://mkcberoun.cz/",
+    "text": {
+      "cs": "Kino a v létě promítání pod širým nebem. Program najdeš u městského kulturního centra.",
+      "en": "A cinema and, in summer, open-air screenings. The programme is at the town cultural centre."
+    },
+    "access": {
+      "cs": "Pěšky z centra Berouna.",
+      "en": "On foot from the centre of Beroun."
+    },
+    "commons": null,
+    "sources": [
+      {
+        "name": "Oficiální stránky",
+        "url": "https://mkcberoun.cz/"
+      }
+    ],
+    "photos": []
+  },
+  {
+    "id": "muzeum-keramiky",
+    "number": 45,
+    "name": {
+      "cs": "Muzeum berounské keramiky",
+      "en": "Museum of Beroun Ceramics"
+    },
+    "municipality": "Beroun",
+    "kind": "museum",
+    "groups": ["seniors", "families"],
+    "location": {
+      "lat": 49.964,
+      "lon": 14.072
+    },
+    "locationSource": "estimate",
+    "station": "Beroun",
+    "officialUrl": "https://mkcberoun.cz/",
+    "text": {
+      "cs": "Malé muzeum místní keramiky. Provozuje ho městské kulturní centrum.",
+      "en": "A small museum of local ceramics, run by the town cultural centre."
+    },
+    "access": {
+      "cs": "Pěšky z centra Berouna.",
+      "en": "On foot from the centre of Beroun."
+    },
+    "commons": null,
+    "sources": [
+      {
+        "name": "Oficiální stránky",
+        "url": "https://mkcberoun.cz/"
+      }
+    ],
+    "photos": []
+  }
+]
