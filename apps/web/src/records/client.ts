@@ -1,44 +1,21 @@
-import {
-  RecordsClient,
-  loadOrCreateDeviceKey,
-  saveDeviceKey,
-  toClientIdentity,
-  type ClientIdentity,
-} from '@beroun/records/client';
+import { RecordsClient } from '@beroun/records/client';
+import { identityStore } from '../identity/store';
 
 /**
- * The device identity of this browser.
- *
- * PLACEHOLDER for package 03: creates a device key and an anonymous identity
- * record on first use. Roles, profile and recovery come from package 03, which
- * replaces `currentIdentity` (one function, everything else stays).
+ * The identity that signs in this browser: the user's own, or the character
+ * chosen in the role switcher. Package 03 (identita) implements it in
+ * `identity/store.ts`.
  */
-let pending: Promise<ClientIdentity> | null = null;
-
-async function ensureDeviceIdentity(instance: string): Promise<ClientIdentity> {
-  const stored = await loadOrCreateDeviceKey();
-  const who = await toClientIdentity(stored);
-  if (!stored.registered) {
-    const bare = new RecordsClient({ identity: async () => who });
-    await bare.create('identity', { nickname: `Host ${stored.identity.slice(-4)}` }, { instance });
-    await saveDeviceKey({ ...stored, registered: true });
-  }
-  return who;
+export function currentIdentity() {
+  return identityStore.current();
 }
 
-let currentInstance = 'beroun';
-
-/** The instance new identities are registered in. Set by the records hook. */
+/**
+ * Kept for the records hook. Identities are registered in the main instance
+ * (tiers are per instance and come from the server), so nothing depends on it.
+ */
 export function setIdentityInstance(instance: string) {
-  currentInstance = instance;
-}
-
-export function currentIdentity(): Promise<ClientIdentity> {
-  pending ??= ensureDeviceIdentity(currentInstance).catch((error: unknown) => {
-    pending = null;
-    throw error;
-  });
-  return pending;
+  void instance;
 }
 
 /** The one records client of the web app. */

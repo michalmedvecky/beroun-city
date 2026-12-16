@@ -1,12 +1,20 @@
-import { BottomSheet, IconButton } from '@beroun/ui';
+import { BottomSheet, IconButton, Tag } from '@beroun/ui';
 import { useState } from 'react';
+import { Link } from 'react-router';
 import { useDemoState } from '../demo/DemoState';
+import { TIER_LABELS } from '../demo/audience';
 import { ALL_ROLES, roleById } from '../demo/roles';
+import { useIdentity } from '../identity/useIdentity';
 import styles from './Switchers.module.css';
 
-/** Place for the role switcher. The characters themselves come from package 03. */
+/**
+ * The role switcher: your own identity and ready-made characters. One tap
+ * switches the identity that signs, with its tier and memberships. Your own
+ * identity stays in this browser and is there when you switch back.
+ */
 export function RoleSwitcher() {
   const { roleId, setRoleId } = useDemoState();
+  const identity = useIdentity();
   const [open, setOpen] = useState(false);
   const current = roleById(roleId);
   return (
@@ -26,6 +34,7 @@ export function RoleSwitcher() {
                 type="button"
                 className={styles.option}
                 aria-pressed={role.id === roleId}
+                data-testid={`role-${role.id}`}
                 onClick={() => {
                   setRoleId(role.id);
                   setOpen(false);
@@ -36,13 +45,24 @@ export function RoleSwitcher() {
                 </span>
                 <span className={styles.optionText}>
                   <strong>{role.label}</strong>
+                  {role.about ? <span className={styles.optionNote}>{role.about}</span> : null}
                 </span>
               </button>
             </li>
           ))}
         </ul>
+        <p className={styles.note} data-testid="role-current">
+          Teď: <strong>{identity.nickname ?? current.label}</strong>{' '}
+          <Tag tone={identity.tier === 'anonymous' ? 'neutral' : 'success'}>
+            {TIER_LABELS[identity.tier]}
+          </Tag>
+        </p>
         <p className={styles.note}>
-          Zatím jen popisky. Skutečné postavy s vlastní identitou přidá balík identity.
+          Každá postava je skutečná identita s vlastním klíčem v tomhle prohlížeči. Tu svou
+          neztratíš, když se přepneš.{' '}
+          <Link to="/app/identita" onClick={() => setOpen(false)}>
+            Profil a ověření
+          </Link>
         </p>
       </BottomSheet>
     </>

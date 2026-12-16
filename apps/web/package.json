@@ -14,6 +14,8 @@
   "dependencies": {
     "@beroun/records": "workspace:*",
     "@beroun/ui": "workspace:*",
+    "jsqr": "1.4.0",
+    "qrcode": "1.5.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-router": "8.5.4"
@@ -22,6 +24,7 @@
     "@playwright/test": "1.66.0",
     "@testing-library/react": "16.3.3",
     "@types/node": "26.6.12",
+    "@types/qrcode": "1.5.6",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",

@@ -51,13 +51,13 @@ export const appSurfaceXRay = defineXRay({
   owner: '01-zaklad',
   summary: 'Rozcestí aplikace: všechny funkce z registru funkcí na jednom místě.',
   records: 'Rozcestí samo žádný záznam nečte ani nevytváří. Každá funkce má vlastní rentgen.',
-  signer: 'Nikdo. Záznamy budou podepisovat klíče zařízení (balík 02 a 03).',
+  signer: 'Nikdo. Záznamy podepisují klíče zařízení: tvůj, nebo postavy z přepínače rolí.',
   storage: 'Seznam funkcí je součástí aplikace, neleží v úložišti.',
   audience: 'Kdo aplikaci otevře. Zamčené funkce čekají na vyšší stupeň ověření.',
   real: [...shellReal, 'registr funkcí a spodní navigace, která se z něj skládá'],
   simulated: [
-    'role v přepínači jsou zatím jen popisky bez identity (dodá balík 03)',
-    'stupeň ověření je zatím vždy „anonymní“ (dodá balík 03)',
+    'role v přepínači jsou skutečné identity s vlastními klíči, ale stupeň a členství si berou na požádání bez jakéhokoli ověření (viz rentgen funkce Já a ověření)',
+    'ověření bankou, státem a úřadem je naoko, stupeň si vybíráš sám',
     'instance Králův Dvůr je zatím jen přepínač bez vlastních dat (dodá balík 02)',
   ],
 });

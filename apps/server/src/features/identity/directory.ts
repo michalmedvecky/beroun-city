@@ -5,6 +5,7 @@ import {
   institutionIdForHash,
   isInstitutionId,
   RecordError,
+  RecordTypes,
   tierAtLeast,
   type BodyOf,
 } from '@beroun/records';
@@ -43,6 +44,27 @@ export function directoryRoutes(ctx: ServerContext): Hono {
         404,
       );
     return c.json({ identity: key.identity, revoked: key.revoked_at !== null });
+  });
+
+  /**
+   * Finds identities by nickname (public profile), for recovery on a new device.
+   * The bank would find the person by the fingerprint; the demo asks for the nickname.
+   */
+  api.get('/lookup', (c) => {
+    const nickname = (c.req.query('nickname') ?? '').trim().toLowerCase();
+    if (nickname.length < 2) throw bad('Napiš aspoň dvě písmena přezdívky.');
+    const rows = records.db.all<{ author: string }>(
+      `SELECT DISTINCT author FROM records WHERE type = :type AND status = 'active' AND json IS NOT NULL
+         AND lower(json_extract(json, '$.body.nickname')) LIKE :like LIMIT 20`,
+      { type: RecordTypes.identity.type, like: `%${nickname.replace(/[%_]/g, '')}%` },
+    );
+    return c.json({
+      identities: rows.map((row) => ({
+        identity: row.author,
+        nickname: nicknameOf(records, row.author),
+        tier: records.effectiveTier(row.author, HOME).tier,
+      })),
+    });
   });
 
   /** The device was used now. Anonymous identities that stay unused expire. */
