@@ -97,3 +97,10 @@ Dokumentace je česky, názvy v kódu anglicky. Tato tabulka drží jeden pojem 
 | podpis návrhu | proposal signature | veřejná podpora návrhu občanů |
 | závazek | commitment | „co s tím uděláme“ k hlasování nebo návrhu |
 | ukázkový záznam | note | záznam ukázkové funkce, vzor pro ostatní balíky |
+| ověření | verification | cesta, kterou identita získá vyšší stupeň: banka, státní identita, úřad nebo rodič (v demu naoko) |
+| postava | persona | role z přepínače, která je skutečná identita s vlastním klíčem a stupněm |
+| podepsaný kód | signed code | krátce platný kód v QR, podepsaný klíčem zařízení: kámoš, přepážka, nové zařízení, obnova |
+| rodič | guardian | člověk, který potvrdil dětský účet a nastavuje, co dítě smí |
+| revokace | revocation | záznam „klíč neplatí od okamžiku T“, v aplikaci zamknutí klíče |
+| obnova | recovery | připojení nového klíče k identitě po ztrátě mobilu |
+| zánik anonymní identity | anonymous expiry | zamčení klíčů anonymní identity, kterou nikdo dlouho nepoužil |
