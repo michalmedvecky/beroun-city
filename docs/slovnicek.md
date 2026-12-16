@@ -108,3 +108,9 @@ Dokumentace je česky, názvy v kódu anglicky. Tato tabulka drží jeden pojem 
 | revokace | revocation | záznam „klíč neplatí od okamžiku T“, v aplikaci zamknutí klíče |
 | obnova | recovery | připojení nového klíče k identitě po ztrátě mobilu |
 | zánik anonymní identity | anonymous expiry | zamčení klíčů anonymní identity, kterou nikdo dlouho nepoužil |
+| přihláška | enrollment | žádost o členství („chci se přidat“) nebo přihláška dítěte do oddílu, kroužku či tábora; stav dává spolek a žadatel |
+| měnící se kód | rotating code | podepsaný kód odznaku, který se na obrazovce pořadatele obnovuje a platí jen půl minuty |
+| Berounské hodiny | Beroun hours | dobrovolná práce za kredit: nabídka práce, potvrzení hodin pořadatelem, výměna za odměnu od města |
+| nabídka práce | volunteer shift | co, kdy a kolik hodin chce instituce nebo spolek od dobrovolníků |
+| potvrzení hodin | hours confirmation | záznam pořadatele, kterým teprve vznikne kredit |
+| kredit | credit | potvrzené hodiny minus hodiny vyměněné za odměny |

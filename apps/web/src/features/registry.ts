@@ -2,6 +2,9 @@ import { lazy } from 'react';
 import { exampleXRay } from './example/xray';
 import { identityXRay } from './identity/xray';
 import type { FeatureDefinition } from './types';
+import { clubsXRay } from './clubs/xray';
+import { calendarXRay } from './calendar/xray';
+import { badgesXRay } from './badges/xray';
 
 /**
  * The feature registry: the only place that lists features.
@@ -29,6 +32,33 @@ export const FEATURES: readonly FeatureDefinition[] = [
     nav: true,
     screen: lazy(() => import('./example/ExampleScreen')),
     xray: exampleXRay,
+  },
+  {
+    id: 'clubs',
+    title: 'Spolky',
+    icon: '⚽',
+    path: 'spolky',
+    audience: 'everyone',
+    screen: lazy(() => import('./clubs/ClubsScreen')),
+    xray: clubsXRay,
+  },
+  {
+    id: 'calendar',
+    title: 'Kalendář',
+    icon: '📅',
+    path: 'kalendar',
+    audience: 'everyone',
+    screen: lazy(() => import('./calendar/CalendarScreen')),
+    xray: calendarXRay,
+  },
+  {
+    id: 'badges',
+    title: 'Odznaky a výzvy',
+    icon: '🏅',
+    path: 'odznaky',
+    audience: 'everyone',
+    screen: lazy(() => import('./badges/BadgesScreen')),
+    xray: badgesXRay,
   },
 ];
 

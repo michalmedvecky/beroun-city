@@ -49,6 +49,10 @@ export const RecordTypes = {
   event: services.event,
   attendance: services.attendance,
   club: services.club,
+  enrollment: services.enrollment,
+  volunteerShift: services.volunteerShift,
+  hoursConfirmation: services.hoursConfirmation,
+  rewardRedemption: services.rewardRedemption,
   challenge: services.challenge,
   badge: services.badge,
 

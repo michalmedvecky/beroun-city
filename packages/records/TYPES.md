@@ -42,6 +42,10 @@ Každý záznam má obálku (typ, instance, autor, klíč zařízení, čas, exp
 | `event` | `city.beroun.community.event` | akce | člověk od stupně „návštěvník“; za instituci její člen; agent konektor |
 | `attendance` | `city.beroun.community.attendance` | účast | člověk od stupně „návštěvník“; za instituci její člen |
 | `club` | `city.beroun.community.club` | spolek | za instituci její člen |
+| `enrollment` | `city.beroun.community.enrollment` | přihláška | člověk od stupně „návštěvník“; za instituci její člen |
+| `volunteerShift` | `city.beroun.community.volunteerShift` | nabídka dobrovolnické práce | za instituci její člen |
+| `hoursConfirmation` | `city.beroun.community.hoursConfirmation` | potvrzení hodin | za instituci její člen |
+| `rewardRedemption` | `city.beroun.community.rewardRedemption` | výměna kreditu | člověk od stupně „návštěvník“ |
 | `challenge` | `city.beroun.community.challenge` | výzva | za instituci její člen; instance klíčem města |
 | `badge` | `city.beroun.community.badge` | odznak | člověk (i anonymní) |
 | `defect` | `city.beroun.city.defect` | hlášení závady | člověk od stupně „návštěvník“ |
@@ -1093,6 +1097,123 @@ Příklad těla:
   "institution": "did:demo:org:5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b",
   "description": "Fotbal pro děti od šesti let.",
   "recruiting": true
+}
+```
+
+## přihláška · `city.beroun.community.enrollment`
+
+Žádost o členství ve spolku („chci se přidat“) nebo přihláška dítěte do oddílu, kroužku či na tábor. Píše rodič (přihlásit, odhlásit, zaplatit naoko) a spolek (přijmout, zamítnout). Stav určuje poslední záznam spolku a poslední záznam žadatele. Vidí ji jen žadatel, rodič a spolek.
+
+- **Klíč v kódu:** `RecordTypes.enrollment`
+- **Kdo smí psát:** člověk od stupně „návštěvník“; za instituci její člen
+- **Viditelnost:** neveřejné (`private`)
+- **Expirace:** výchozí 365 dní, nejvýš 365 dní
+- **Limit:** 40 za 1 den na autora
+- **Dotaz podle `subject`:** pole `institution`
+- **Hlavně pro balíky:** 10
+
+| Pole | Typ | Povinné | Poznámka |
+|---|---|---|---|
+| `institution` | text (did) | ano | spolek |
+| `applicant` | text (did) | ano | kdo žádá: dospělý sám, nebo rodič dítěte |
+| `course` | text (hash) | ne | kroužek nebo tábor (akce); bez něj jde o oddíl jako celek |
+| `child` | text (did) | ne | dítě; bez něj se hlásí sám autor |
+| `status` | `applied` \| `withdrawn` \| `accepted` \| `rejected` | ano |  |
+| `paid` | ano/ne | ne | platba je v demu naoko |
+| `note` | text | ne | nejvýš 500 znaků |
+
+Příklad těla:
+
+```json
+{
+  "institution": "did:demo:org:5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b",
+  "applicant": "did:demo:7c1e0f4b9a2d4e6f8a0b1c2d3e4f5a6b",
+  "status": "applied",
+  "child": "did:demo:2b9d8c7e6f5a4b3c2d1e0f9a8b7c6d5e"
+}
+```
+
+## nabídka dobrovolnické práce · `city.beroun.community.volunteerShift`
+
+Berounské hodiny: instituce nebo spolek nabízí práci (co, kdy, kolik hodin). Zájemce se hlásí záznamem účasti. Hodiny se počítají až po potvrzení pořadatelem.
+
+- **Klíč v kódu:** `RecordTypes.volunteerShift`
+- **Kdo smí psát:** za instituci její člen
+- **Viditelnost:** veřejné (`public`)
+- **Expirace:** výchozí podle obsahu, nejvýš 400 dní; záznamy města se smí archivovat bez expirace
+- **Limit:** 30 za 1 den na autora
+- **Hlavně pro balíky:** 10
+
+| Pole | Typ | Povinné | Poznámka |
+|---|---|---|---|
+| `title` | text | ano | nejvýš 200 znaků |
+| `text` | text | ne | nejvýš 2000 znaků |
+| `startsAt` | text (datetime) | ano |  |
+| `hours` | celé číslo | ano |  |
+| `place` | text | ne | nejvýš 200 znaků |
+
+Příklad těla:
+
+```json
+{
+  "title": "Úklid břehu Berounky",
+  "startsAt": "2026-12-20T17:00:00.000Z",
+  "hours": 3
+}
+```
+
+## potvrzení hodin · `city.beroun.community.hoursConfirmation`
+
+Pořadatel potvrdí, že dobrovolník odpracoval hodiny. Teprve tohle potvrzení je kredit na účtu. Vidí ho dobrovolník a instituce.
+
+- **Klíč v kódu:** `RecordTypes.hoursConfirmation`
+- **Kdo smí psát:** za instituci její člen
+- **Viditelnost:** neveřejné (`private`)
+- **Expirace:** neexpiruje
+- **Limit:** 200 za 1 den na autora
+- **Dotaz podle `subject`:** pole `shift`
+- **Hlavně pro balíky:** 10
+
+| Pole | Typ | Povinné | Poznámka |
+|---|---|---|---|
+| `shift` | text (hash) | ano | nabídka práce |
+| `volunteer` | text (did) | ano |  |
+| `hours` | celé číslo | ano |  |
+
+Příklad těla:
+
+```json
+{
+  "shift": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+  "volunteer": "did:demo:7c1e0f4b9a2d4e6f8a0b1c2d3e4f5a6b",
+  "hours": 3
+}
+```
+
+## výměna kreditu · `city.beroun.community.rewardRedemption`
+
+Člověk vymění hodiny za odměnu od města (vstup na bazén, do muzea). Vznikne karta s kódem. Odměna je v demu naoko.
+
+- **Klíč v kódu:** `RecordTypes.rewardRedemption`
+- **Kdo smí psát:** člověk od stupně „návštěvník“
+- **Viditelnost:** neveřejné (`private`)
+- **Expirace:** neexpiruje
+- **Limit:** 30 za 1 den na autora
+- **Hlavně pro balíky:** 10
+
+| Pole | Typ | Povinné | Poznámka |
+|---|---|---|---|
+| `reward` | text | ano |  |
+| `hours` | celé číslo | ano |  |
+| `cardCode` | text | ano |  |
+
+Příklad těla:
+
+```json
+{
+  "reward": "bazen",
+  "hours": 5,
+  "cardCode": "BH-4F7K-92QD"
 }
 ```
 

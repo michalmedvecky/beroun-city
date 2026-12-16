@@ -6,6 +6,7 @@
  * in the browser and on the server. The HTTP client is in `@beroun/records/client`.
  * Czech overview for other packages: README.md and TYPES.md.
  */
+export * from './community.js';
 export { canonicalize, CanonicalError } from './canonical.js';
 export {
   COARSE_LAT_STEP,
