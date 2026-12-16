@@ -118,6 +118,7 @@
 /* ------------------------------------------------------------------ display */
 
 .display {
+  position: relative;
   min-height: calc(100dvh - 40px);
   display: flex;
   flex-direction: column;

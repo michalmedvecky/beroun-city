@@ -35,6 +35,7 @@ let timer: ReturnType<typeof setTimeout> | null = null;
 let interval = 5000;
 let users = 0;
 let countDevice = true;
+let presenterSpeed: number | null = null;
 
 function emit() {
   for (const listener of listeners) listener();
@@ -65,7 +66,14 @@ export function applyState(next: PresentationState): void {
     returnToStart();
     return;
   }
-  if (next.clockSpeed !== clockSpeed()) setClockSpeed(next.clockSpeed);
+  // Only a change made by the presenter moves the clock, so a speed chosen on the
+  // phone itself (wallet, today) stays until the presenter picks one.
+  const previous = presenterSpeed;
+  presenterSpeed = next.clockSpeed;
+  if (previous === null && next.clockSpeed === 1) return;
+  if (previous !== next.clockSpeed && next.clockSpeed !== clockSpeed()) {
+    setClockSpeed(next.clockSpeed);
+  }
 }
 
 /** Asks the server once. */

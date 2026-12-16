@@ -23,7 +23,7 @@ test.describe('kostra', () => {
 
     await surfaces.getByRole('link', { name: 'Displej' }).click();
     await expect(page).toHaveURL(/\/displej$/);
-    await expect(page.getByText('Tady poběží živé dění z místnosti.')).toBeVisible();
+    await expect(page.getByTestId('display')).toBeVisible();
     await expect(page.getByTestId('demo-banner')).toContainText('Neoficiální demo');
     await expectNoHorizontalScroll(page);
 

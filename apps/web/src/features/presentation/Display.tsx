@@ -246,9 +246,10 @@ export function DisplayScreen() {
   const scene: Scene = state?.scene ?? 'showcase';
   return (
     <>
-      {/* On the projector only danger takes over the whole screen; a warning is a strip. */}
-      <AlertTakeover minLevel="danger" />
       <main className={styles.display} data-testid="display" data-scene={scene}>
+        {/* On the projector only danger takes over the screen; a warning is a strip.
+            The takeover stays under the bar saying this is an unofficial demo. */}
+        <AlertTakeover minLevel="danger" contained />
         <div className={styles.top}>
           <h1 className={styles.place}>{instanceById(instance).name}</h1>
           <span className={styles.clock}>{clock}</span>
