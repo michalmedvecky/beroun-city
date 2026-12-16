@@ -1,8 +1,17 @@
 import { applyTheme, isTheme, type Theme } from '@beroun/ui/theme';
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react';
 import type { Tier } from './audience';
 import { isInstanceId, type InstanceId } from './instances';
 import { roleById } from './roles';
+import { identityStore, tierIn } from '../identity/store';
 import { readStored, writeStored } from './storage';
 
 const KEYS = {
@@ -18,7 +27,7 @@ export interface DemoState {
   setInstance: (instance: InstanceId) => void;
   roleId: string;
   setRoleId: (roleId: string) => void;
-  /** Tier of the current identity. Always anonymous until package 03. */
+  /** Tier of the current identity in the chosen instance (from the server, package 03). */
   tier: Tier;
 }
 
@@ -43,6 +52,8 @@ export function DemoStateProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>(initialTheme);
   const [instance, setInstance] = useState<InstanceId>(initialInstance);
   const [roleId, setRoleId] = useState<string>(initialRole);
+  const identity = useSyncExternalStore(identityStore.subscribe, identityStore.getSnapshot);
+  const tier = tierIn(identity, instance);
 
   useEffect(() => {
     applyTheme(theme);
@@ -52,8 +63,8 @@ export function DemoStateProvider({ children }: { children: ReactNode }) {
   useEffect(() => writeStored(KEYS.role, roleId), [roleId]);
 
   const value = useMemo<DemoState>(
-    () => ({ theme, setTheme, instance, setInstance, roleId, setRoleId, tier: 'anonymous' }),
-    [theme, instance, roleId],
+    () => ({ theme, setTheme, instance, setInstance, roleId, setRoleId, tier }),
+    [theme, instance, roleId, tier],
   );
   return <DemoStateContext.Provider value={value}>{children}</DemoStateContext.Provider>;
 }
