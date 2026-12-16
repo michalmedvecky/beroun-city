@@ -145,3 +145,6 @@ Dokumentace je česky, názvy v kódu anglicky. Tato tabulka drží jeden pojem 
 | případ | case | soukromá konverzace občana s institucí se stavem otevřeno a uzavřeno |
 | pracoviště úředníka | clerk workplace | obrazovka člena instituce: fronta dotazů a případů, odpověď, předání, uzavření |
 | výměna úředníka | clerk swap | správce odebere člena instituce a přidá nového; odebraný nové zprávy nevidí |
+| web města | city web | plocha `/`: nová tvář webu města nad převzatým obsahem a živými záznamy |
+| životní situace | life situation | krátký návod „co potřebuju vyřídit“ s odkazem na původní stránku |
+| okamžité hledání | instant search | hledání v prohlížeči, které odpovídá při psaní a snese překlepy a chybějící diakritiku |

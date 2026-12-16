@@ -32,19 +32,6 @@ export const entryXRay = defineXRay({
   ],
 });
 
-export const webSurfaceXRay = defineXRay({
-  id: 'surface.web',
-  title: 'Web města',
-  owner: '01-zaklad',
-  summary: 'Plocha pro novou tvář webu města. Obsah zatím chybí, přinese ho balík 13.',
-  records: 'Zatím se nic nečte ani nevytváří. Později převzatý obsah webu města.',
-  signer: 'Nikdo. Převzatý obsah bude podepisovat konektor svým klíčem.',
-  storage: 'V ostrém provozu ve veřejném úložišti instance Beroun, odkud ho čte kdokoli.',
-  audience: 'Všichni, web je veřejný.',
-  real: shellReal,
-  simulated: ['obsah plochy: zatím jen kostra bez dat'],
-});
-
 export const appSurfaceXRay = defineXRay({
   id: 'surface.app',
   title: 'Aplikace',
