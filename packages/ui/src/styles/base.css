@@ -37,6 +37,18 @@ select {
   font-size: max(16px, 1em);
 }
 
+/*
+ * A field never pushes its container wider than the screen. File and date
+ * fields have a natural width that depends on the font of the device, and a
+ * page wider than the phone makes the browser shrink and shift everything.
+ */
+input,
+textarea,
+select {
+  max-width: 100%;
+  min-width: 0;
+}
+
 button {
   cursor: pointer;
 }
