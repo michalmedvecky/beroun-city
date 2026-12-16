@@ -12,6 +12,8 @@ import {
   requireAccess,
 } from './access.js';
 import type { ServerConfig } from './config.js';
+import { SERVER_FEATURES, type ServerFeature } from './features/registry.js';
+import { recordRoutes, type RecordService } from './records/index.js';
 
 export const ROBOTS_TXT = 'User-agent: *\nDisallow: /\n';
 
@@ -19,7 +21,14 @@ function isHttps(url: string, forwardedProto: string | undefined): boolean {
   return new URL(url).protocol === 'https:' || forwardedProto === 'https';
 }
 
-export function createApp(config: ServerConfig): Hono {
+export interface AppServices {
+  /** Without it the record API is not mounted (tests of the shell only). */
+  records?: RecordService;
+  /** Server features; default the registry. */
+  features?: readonly ServerFeature[];
+}
+
+export function createApp(config: ServerConfig, services: AppServices = {}): Hono {
   const app = new Hono();
 
   // Search engines must never index the closed demo.
@@ -75,6 +84,13 @@ export function createApp(config: ServerConfig): Hono {
 
   // Every other API route needs the access cookie. Feature packages mount here.
   app.use('/api/*', requireAccess(config.accessCode));
+  if (services.records) {
+    const records = services.records;
+    app.route('/api', recordRoutes(records));
+    for (const feature of services.features ?? SERVER_FEATURES) {
+      app.route(`/api/${feature.path}`, feature.routes({ config, records }));
+    }
+  }
   app.all('/api/*', (c) => c.json({ error: 'not_found' }, 404));
 
   if (config.webDistDir) {
