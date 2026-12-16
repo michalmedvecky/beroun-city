@@ -17,7 +17,7 @@ test.describe('kostra', () => {
 
     await surfaces.getByRole('link', { name: 'Průvodce okresem' }).click();
     await expect(page).toHaveURL(/\/pruvodce$/);
-    await expect(page.getByRole('heading', { name: 'Průvodce okresem' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Kam na Berounsko?' })).toBeVisible();
     await expect(page.getByTestId('demo-banner')).toContainText('Neoficiální demo');
     await expectNoHorizontalScroll(page);
 

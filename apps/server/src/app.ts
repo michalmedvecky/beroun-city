@@ -33,6 +33,8 @@ export function createApp(config: ServerConfig, services: AppServices = {}): Hon
   const app = new Hono();
   // The only third-party host: the map tile server, when MAP_TILE_URL is set (package 08).
   const tileHosts = [tileOrigin()].filter((host): host is string => host !== null);
+  // Photos of the district guide (package 11): thumbnails from Wikimedia Commons, nothing else.
+  const photoHost = 'https://upload.wikimedia.org';
 
   // Search engines must never index the closed demo.
   app.use('*', async (c, next) => {
@@ -45,9 +47,9 @@ export function createApp(config: ServerConfig, services: AppServices = {}): Hon
       // The client loads nothing from third parties.
       contentSecurityPolicy: {
         defaultSrc: ["'self'"],
-        imgSrc: ["'self'", 'data:', 'blob:', ...tileHosts],
+        imgSrc: ["'self'", 'data:', 'blob:', ...tileHosts, photoHost],
         styleSrc: ["'self'", "'unsafe-inline'"],
-        connectSrc: ["'self'", ...tileHosts],
+        connectSrc: ["'self'", ...tileHosts, photoHost],
         workerSrc: ["'self'"],
         manifestSrc: ["'self'"],
         objectSrc: ["'none'"],

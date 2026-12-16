@@ -1,0 +1,309 @@
+[
+  {
+    "id": "rodiny-konepruse",
+    "group": "families",
+    "length": "half",
+    "hours": 3,
+    "difficulty": "easy",
+    "mode": "bus",
+    "title": {
+      "cs": "Jeskyně a kopec u Koněprus",
+      "en": "Caves and a hill near Koněprusy"
+    },
+    "summary": {
+      "cs": "Prohlídka jeskyní a krátký výstup na Zlatý kůň. Vezmi mikinu, v jeskyni je chladno.",
+      "en": "A cave tour and a short climb up Zlatý kůň. Bring a jumper, it is cold in the cave."
+    },
+    "transport": {
+      "cs": "Z Berouna autobusem nebo autem do Koněprus.",
+      "en": "From Beroun by bus or car to Koněprusy."
+    },
+    "stops": ["konepruske-jeskyne", "zlaty-kun"]
+  },
+  {
+    "id": "rodiny-beroun",
+    "group": "families",
+    "length": "full",
+    "hours": 6,
+    "difficulty": "easy",
+    "mode": "walk",
+    "title": {
+      "cs": "Den v Berouně s dětmi",
+      "en": "A day in Beroun with children"
+    },
+    "summary": {
+      "cs": "Muzeum a geopark s obřími zkamenělinami, výhled z Městské hory a odpoledne v aquaparku.",
+      "en": "The museum and geopark with giant fossils, a view from Městská hora, and an afternoon at the aquapark."
+    },
+    "transport": {
+      "cs": "Vlakem do Berouna, po městě pěšky nebo městskou dopravou.",
+      "en": "Train to Beroun, then on foot or by city transport."
+    },
+    "stops": ["muzeum-ceskeho-krasu", "geopark-barrandien", "mestska-hora", "aquapark-laguna"]
+  },
+  {
+    "id": "pesi-koda",
+    "group": "walkers",
+    "length": "half",
+    "hours": 4,
+    "difficulty": "medium",
+    "mode": "train",
+    "title": {
+      "cs": "Koda a geologická stezka",
+      "en": "Koda and the geological trail"
+    },
+    "summary": {
+      "cs": "Ze Srbska po značené stezce kolem rezervace Koda a malé jeskyně. Pevná obuv je nutnost.",
+      "en": "From Srbsko along a marked trail around the Koda reserve and a small cave. Sturdy shoes are a must."
+    },
+    "transport": {
+      "cs": "Vlakem S7 do Srbska a zpět.",
+      "en": "S7 train to Srbsko and back."
+    },
+    "stops": ["nadrazi-srbsko", "geologicka-stezka", "koda-npr", "kodska-jeskyne"]
+  },
+  {
+    "id": "pesi-tocnik",
+    "group": "walkers",
+    "length": "full",
+    "hours": 6,
+    "difficulty": "medium",
+    "mode": "train",
+    "title": {
+      "cs": "Točník a Žebrák",
+      "en": "Točník and Žebrák"
+    },
+    "summary": {
+      "cs": "Dva hrady nad městem propojené stezkou. Den na nohou s výhledy.",
+      "en": "Two castles above the town linked by a path. A day on foot with views."
+    },
+    "transport": {
+      "cs": "Vlakem nebo autobusem do Žebráku a zpět.",
+      "en": "Train or bus to Žebrák and back."
+    },
+    "stops": ["zebrak-hrad", "tocnik-hrad", "muzeum-zebrak"]
+  },
+  {
+    "id": "cyklo-berounka",
+    "group": "cyclists",
+    "length": "half",
+    "hours": 3,
+    "difficulty": "easy",
+    "mode": "bike",
+    "title": {
+      "cs": "Z Berouna podél řeky",
+      "en": "From Beroun along the river"
+    },
+    "summary": {
+      "cs": "Lehká projížďka u Berounky, začátek u Cyklověže a konec ve Srbsku.",
+      "en": "An easy ride by the Berounka, starting at the Bike Tower and ending in Srbsko."
+    },
+    "transport": {
+      "cs": "Vlakem do Berouna, zpět vlakem S7 ze Srbska.",
+      "en": "Train to Beroun, back by S7 from Srbsko."
+    },
+    "stops": ["cyklovez", "berounka-reka", "nadrazi-srbsko"]
+  },
+  {
+    "id": "cyklo-karlstejn",
+    "group": "cyclists",
+    "length": "full",
+    "hours": 6,
+    "difficulty": "medium",
+    "mode": "bike",
+    "title": {
+      "cs": "Po řece ke Karlštejnu",
+      "en": "Along the river to Karlštejn"
+    },
+    "summary": {
+      "cs": "Celodenní jízda z Králova Dvora přes Beroun a Srbsko ke Karlštejnu. Kolo vezmi do vlaku.",
+      "en": "A full-day ride from Králův Dvůr through Beroun and Srbsko to Karlštejn. Take your bike on the train."
+    },
+    "transport": {
+      "cs": "Vlakem S70 do Králova Dvora, zpět vlakem S7 z Karlštejna.",
+      "en": "S70 train to Králův Dvůr, back by S7 from Karlštejn."
+    },
+    "stops": [
+      "nadrazi-kralu-dvur",
+      "cyklovez",
+      "berounka-reka",
+      "nadrazi-srbsko",
+      "nadrazi-karlstejn"
+    ]
+  },
+  {
+    "id": "vodaci-srbsko",
+    "group": "paddlers",
+    "length": "half",
+    "hours": 4,
+    "difficulty": "medium",
+    "mode": "paddle",
+    "title": {
+      "cs": "Z Berouna do Srbska",
+      "en": "From Beroun to Srbsko"
+    },
+    "summary": {
+      "cs": "Půldenní sjezd Berounky až k peřejím u Svatého Jana. Před jízdou zkontroluj stav vody.",
+      "en": "A half-day run down the Berounka to the rapids near Svatý Jan. Check the water level before you go."
+    },
+    "transport": {
+      "cs": "Vlakem do Berouna, zpět vlakem S7 ze Srbska.",
+      "en": "Train to Beroun, back by S7 from Srbsko."
+    },
+    "stops": ["berounka-reka", "svatojanske-proudy", "nadrazi-srbsko"]
+  },
+  {
+    "id": "vodaci-den",
+    "group": "paddlers",
+    "length": "full",
+    "hours": 7,
+    "difficulty": "hard",
+    "mode": "paddle",
+    "title": {
+      "cs": "Od Zadní Třebaně ke klášteru",
+      "en": "From Zadní Třebaň to the monastery"
+    },
+    "summary": {
+      "cs": "Dlouhý den na řece a večer procházka ke klášteru. Jen pro zkušenější.",
+      "en": "A long day on the river and an evening walk to the monastery. For more experienced paddlers only."
+    },
+    "transport": {
+      "cs": "Vlakem S7 do Zadní Třebaně, zpět ze Srbska.",
+      "en": "S7 train to Zadní Třebaň, back from Srbsko."
+    },
+    "stops": ["nadrazi-zadni-tretan", "svatojanske-proudy", "nadrazi-srbsko", "svaty-jan-klaster"]
+  },
+  {
+    "id": "senior-beroun",
+    "group": "seniors",
+    "length": "half",
+    "hours": 3,
+    "difficulty": "easy",
+    "mode": "walk",
+    "title": {
+      "cs": "Centrum Berouna po památkách",
+      "en": "Beroun centre sights"
+    },
+    "summary": {
+      "cs": "Klidná procházka mezi dvěma branami, náměstí a muzeum. Hodně laviček po cestě.",
+      "en": "A calm stroll between two gates, the square and the museum. Plenty of benches on the way."
+    },
+    "transport": {
+      "cs": "Pěšky od nádraží, bez velkých kopců.",
+      "en": "On foot from the station, no big hills."
+    },
+    "stops": ["husovo-namesti", "muzeum-ceskeho-krasu", "plzenska-brana", "prazska-brana"]
+  },
+  {
+    "id": "senior-horovice",
+    "group": "seniors",
+    "length": "full",
+    "hours": 5,
+    "difficulty": "easy",
+    "mode": "train",
+    "title": {
+      "cs": "Hořovice a dva zámky",
+      "en": "Hořovice and two chateaux"
+    },
+    "summary": {
+      "cs": "Nový a Starý zámek a muzeum, vše blízko u sebe. Mezi prohlídkami je čas na kávu.",
+      "en": "The New and Old Chateau and the museum, all close together. Time for coffee between visits."
+    },
+    "transport": {
+      "cs": "Vlakem S70 z Berouna do Hořovic.",
+      "en": "S70 train from Beroun to Hořovice."
+    },
+    "stops": ["nadrazi-horovice", "novy-zamek-horovice", "stary-zamek-horovice", "muzeum-horovicka"]
+  },
+  {
+    "id": "historie-zebrak",
+    "group": "history",
+    "length": "half",
+    "hours": 4,
+    "difficulty": "medium",
+    "mode": "train",
+    "title": {
+      "cs": "Hrady nad Žebrákem",
+      "en": "Castles above Žebrák"
+    },
+    "summary": {
+      "cs": "Zřícenina Žebráku, obří Točník a malé městské muzeum.",
+      "en": "The Žebrák ruin, the huge Točník and the small town museum."
+    },
+    "transport": {
+      "cs": "Vlakem nebo autobusem do Žebráku a zpět.",
+      "en": "Train or bus to Žebrák and back."
+    },
+    "stops": ["zebrak-hrad", "tocnik-hrad", "muzeum-zebrak"]
+  },
+  {
+    "id": "historie-tetin",
+    "group": "history",
+    "length": "full",
+    "hours": 7,
+    "difficulty": "medium",
+    "mode": "train",
+    "title": {
+      "cs": "Od Karlštejna do Tetína",
+      "en": "From Karlštejn to Tetín"
+    },
+    "summary": {
+      "cs": "Hrad, legendy o svaté Ludmile a klášter ve skalách. Dlouhý den, zato s historií na každém kroku.",
+      "en": "A castle, the legends of Saint Ludmila and a monastery in the rocks. A long day with history at every step."
+    },
+    "transport": {
+      "cs": "Vlakem S7 do Karlštejna, zpět ze Srbska.",
+      "en": "S7 train to Karlštejn, back from Srbsko."
+    },
+    "stops": ["karlstejn-hrad", "tetin-zamek", "tetin-vyhlidky", "svaty-jan-klaster"]
+  },
+  {
+    "id": "vlak-karlstejn",
+    "group": "train",
+    "length": "half",
+    "hours": 5,
+    "difficulty": "easy",
+    "mode": "train",
+    "title": {
+      "cs": "Karlštejn z Prahy za půl dne",
+      "en": "Karlštejn from Prague in half a day"
+    },
+    "summary": {
+      "cs": "Vlakem z Prahy, hrad a cesta zpátky. Na hrad si zarezervuj vstup.",
+      "en": "By train from Prague, the castle and back. Book your castle entry."
+    },
+    "transport": {
+      "cs": "Vlakem S7 z Prahy do Karlštejna a zpět.",
+      "en": "S7 train from Prague to Karlštejn and back."
+    },
+    "stops": ["nadrazi-karlstejn", "karlstejn-hrad"]
+  },
+  {
+    "id": "vlak-s7",
+    "group": "train",
+    "length": "full",
+    "hours": 8,
+    "difficulty": "medium",
+    "mode": "train",
+    "title": {
+      "cs": "Na S7 až do Berouna",
+      "en": "On the S7 to Beroun"
+    },
+    "summary": {
+      "cs": "Karlštejn, procházka u Kody a večer v centru Berouna. Linka S7 vás vozí celý den.",
+      "en": "Karlštejn, a walk by Koda and an evening in the Beroun centre. Line S7 takes you all day."
+    },
+    "transport": {
+      "cs": "Vlakem S7 z Prahy, vystupuješ v Karlštejně, Srbsku a Berouně.",
+      "en": "S7 train from Prague; get off in Karlštejn, Srbsko and Beroun."
+    },
+    "stops": [
+      "nadrazi-karlstejn",
+      "karlstejn-hrad",
+      "nadrazi-srbsko",
+      "koda-npr",
+      "nadrazi-beroun",
+      "husovo-namesti"
+    ]
+  }
+]

@@ -145,3 +145,6 @@ Dokumentace je česky, názvy v kódu anglicky. Tato tabulka drží jeden pojem 
 | případ | case | soukromá konverzace občana s institucí se stavem otevřeno a uzavřeno |
 | pracoviště úředníka | clerk workplace | obrazovka člena instituce: fronta dotazů a případů, odpověď, předání, uzavření |
 | výměna úředníka | clerk swap | správce odebere člena instituce a přidá nového; odebraný nové zprávy nevidí |
+| skupina návštěvníků | visitor group | druh turisty v průvodci (rodiny, pěší, cyklisté, vodáci, senioři, historie, vlakem z Prahy), podle něj se skládá úvod, tipy a mapa |
+| hotový výlet | ready-made trip | pořadí zastávek v průvodci s délkou, náročností a dopravou, půldenní nebo celodenní |
+| ilustrace místa | place illustration | kreslený obrázek místa bez volné fotky, z balíku ui |
