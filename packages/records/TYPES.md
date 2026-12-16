@@ -11,6 +11,7 @@ Každý záznam má obálku (typ, instance, autor, klíč zařízení, čas, exp
 | `keyRevocation` | `city.beroun.actor.keyRevocation` | revokace klíče | člověk (i anonymní); instance klíčem města |
 | `credential` | `city.beroun.actor.credential` | potvrzení | instance klíčem města |
 | `friendship` | `city.beroun.actor.friendship` | kámošství | člověk od stupně „návštěvník“ |
+| `guardianSettings` | `city.beroun.actor.guardianSettings` | nastavení dohledu | člověk od stupně „návštěvník“ |
 | `institution` | `city.beroun.org.institution` | instituce | instance klíčem města |
 | `membership` | `city.beroun.org.membership` | členství | instance klíčem města; za instituci její správce |
 | `delegation` | `city.beroun.trust.delegation` | pověření | instance klíčem města |
@@ -182,6 +183,38 @@ Příklad těla:
 {
   "friend": "did:demo:2b9d8c7e6f5a4b3c2d1e0f9a8b7c6d5e",
   "code": "eyJraW5kIjoiZnJpZW5kIn0.c2lnbmF0dXJl.did:key:z6Mkef5NMsdout7Ghx81E33anCd2oKmF1VxSht47S1Sd3FPJ"
+}
+```
+
+## nastavení dohledu · `city.beroun.actor.guardianSettings`
+
+Rodič nastavuje, co dítě smí: jestli musí schvalovat kámoše, jestli smí reagovat na nabídky, a které kámoše už schválil. Podepisuje ho rodič z potvrzení dítěte (guardian), platí poslední záznam pro dítě. Vidí ho jen rodič a dítě.
+
+- **Klíč v kódu:** `RecordTypes.guardianSettings`
+- **Kdo smí psát:** člověk od stupně „návštěvník“
+- **Viditelnost:** neveřejné (`private`)
+- **Expirace:** neexpiruje
+- **Limit:** 200 za 1 den na autora
+- **Dotaz podle `subject`:** pole `child`
+- **Hlavně pro balíky:** 03, 05, 06
+
+| Pole | Typ | Povinné | Poznámka |
+|---|---|---|---|
+| `child` | text (did) | ano | dítě, pro které rodič nastavuje |
+| `approveFriends` | ano/ne | ano | dítě smí přidat kámoše jen se schválením |
+| `allowOfferReactions` | ano/ne | ano | dítě smí reagovat na nabídky |
+| `approvedFriends` | pole: text (did) | ano |  |
+
+Příklad těla:
+
+```json
+{
+  "child": "did:demo:2b9d8c7e6f5a4b3c2d1e0f9a8b7c6d5e",
+  "approveFriends": true,
+  "allowOfferReactions": false,
+  "approvedFriends": [
+    "did:demo:7c1e0f4b9a2d4e6f8a0b1c2d3e4f5a6b"
+  ]
 }
 ```
 

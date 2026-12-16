@@ -40,3 +40,8 @@ Otevírání stránek prohlížečem jsem ověřil jen proti místní stránce.
 
 - Převzatý obsah, který chybí, nahrazují smyšlené zástupky (typ `imported`, odkaz na example.org, jasně označené). Po skutečném importu je nahradí skutečné záznamy.
 - Aktuální odjezdy: `GET /api/opendata/live-departures` bez klíče Golemia vrací 404 s českou zprávou.
+
+## Po sloučení s balíkem 03 (doplnil koordinátor)
+
+- Postavy z přepínače rolí zakládají instituce podle názvu. Názvy v `apps/server/src/features/identity/personas.ts` jsou srovnané se seedem (Odbor dopravy, SK Pokusný Beroun, Pekárna U Smyšleného Rohlíku), aby nevznikaly dvojníci.
+- **Otevřené pro balík 14:** postava z přepínače je v každém prohlížeči nová identita s vlastním klíčem. Smyšlené postavy ze seedu (s kámoši a historií) jsou jiné identity. Nově příchozí postava proto vidí veřejný obsah, ale nemá kámoše ani vlastní historii. Balík 14 má při dotažení celku rozhodnout, jak ji zabydlet (například automatické kámošství se smyšlenými postavami téže role).

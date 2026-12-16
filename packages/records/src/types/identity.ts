@@ -113,6 +113,31 @@ export const friendship = defineRecordType({
   example: { friend: EX.identity2, code: EX.code },
 });
 
+export const guardianSettings = defineRecordType({
+  type: 'city.beroun.actor.guardianSettings',
+  title: 'nastavení dohledu',
+  description:
+    'Rodič nastavuje, co dítě smí: jestli musí schvalovat kámoše, jestli smí reagovat na nabídky, a které kámoše už schválil. Podepisuje ho rodič z potvrzení dítěte (guardian), platí poslední záznam pro dítě. Vidí ho jen rodič a dítě.',
+  usedBy: ['03', '05', '06'],
+  body: s.object({
+    child: did('dítě, pro které rodič nastavuje'),
+    approveFriends: s.boolean({ description: 'dítě smí přidat kámoše jen se schválením' }),
+    allowOfferReactions: s.boolean({ description: 'dítě smí reagovat na nabídky' }),
+    approvedFriends: s.array(did(), { maxLength: 200 }),
+  }),
+  visibility: ['private'],
+  writers: [PERSON('visitor')],
+  expiry: PERMANENT,
+  subjectField: 'child',
+  rateLimit: { count: 200, perSeconds: DAY },
+  example: {
+    child: EX.identity2,
+    approveFriends: true,
+    allowOfferReactions: false,
+    approvedFriends: [EX.identity],
+  },
+});
+
 export const institution = defineRecordType({
   type: 'city.beroun.org.institution',
   title: 'instituce',

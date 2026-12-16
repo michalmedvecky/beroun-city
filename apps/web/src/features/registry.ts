@@ -1,5 +1,6 @@
 import { lazy } from 'react';
 import { exampleXRay } from './example/xray';
+import { identityXRay } from './identity/xray';
 import type { FeatureDefinition } from './types';
 
 /**
@@ -10,6 +11,15 @@ import type { FeatureDefinition } from './types';
  * from this list. Code of the feature lives in `features/<name>/`.
  */
 export const FEATURES: readonly FeatureDefinition[] = [
+  {
+    id: 'identity',
+    title: 'Já a ověření',
+    icon: '🪪',
+    path: 'identita',
+    audience: 'everyone',
+    screen: lazy(() => import('./identity/IdentityScreen')),
+    xray: identityXRay,
+  },
   {
     id: 'example',
     title: 'Ukázka',
