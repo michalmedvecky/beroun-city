@@ -25,6 +25,8 @@ Stav: domluveno, pokud není uvedeno jinak.
 
 Proč anonymní identita nepíše veřejně: byla by to brána pro spam.
 
+Ověřený občan jiného města, které moje město uznává, je u mě rovnou návštěvník, viz [Federace](11-federace.md).
+
 ## Co je vidět
 
 - Veřejně jen **přezdívka a stupeň ověření**. Skutečné jméno si může zapnout každý sám.

@@ -36,6 +36,7 @@ Návrh vzniká pro Beroun, ale je psaný tak, aby si ho mohlo spustit jakékoli 
 | [Demo](docs/08-demo.md) | uzavřené demo pro radu města |
 | [Technologie](docs/09-technologie.md) | zvolené otevřené standardy a kde návrhu nestačí |
 | [Otevřené otázky](docs/10-otevrene-otazky.md) | co ještě není rozhodnuto |
+| [Federace](docs/11-federace.md) | jak spolupracují města mezi sebou, bez centra |
 | [Slovníček](docs/slovnicek.md) | české pojmy a jejich anglické protějšky pro kód |
 | [Průzkumy](docs/pruzkum/) | rešerše technologií a veřejných dat o Berounsku |
 | [Mapa](docs/mapa/index.html) | celý návrh na jedné stránce (HTML, otevřete v prohlížeči) |

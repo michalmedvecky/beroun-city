@@ -33,6 +33,9 @@ Dokumentace je česky, názvy v kódu anglicky. Tato tabulka drží jeden pojem 
 | pověření | delegation | časově omezené právo provozovatele |
 | provozovatel | operator | kdo z pověření města službu řídí |
 | instance | instance | jedno město s vlastním klíčem a konfigurací |
+| uznání | recognition | podpis, kterým jedno město uznává instanci druhého |
+| svazek | alliance | společný seznam instancí, který členové spolupodepisují |
+| federace | federation | spolupráce instancí bez centra |
 | rozcestník | manifest | podepsaný soubor, kde klient najde úložiště a aktuální seznam |
 | studená kopie | cold copy | záloha města, kde provozovatel nemůže mazat |
 | nabídka | offer | půjčím, daruju, prodám, parkování, nabíjení, spolujízda |

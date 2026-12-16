@@ -13,6 +13,8 @@ Co ještě není rozhodnuto nebo čeká na ověření.
 | Kdo bude druhý vydavatel lístků | má být nezávislý na městě |
 | Počet držitelů klíče města | nastavitelné, doporučeno aspoň o dva víc, než kolik musí podepsat |
 
+Otevřené body federace jsou v [Federace](11-federace.md).
+
 ## Čeká na prototyp
 
 | Otázka | Poznámka |

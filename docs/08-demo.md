@@ -16,6 +16,10 @@ Demo je **uzavřené**, jen pro pozvané.
 - **Z vlastních mobilů.** QR kód na plátně, otevře se v prohlížeči bez instalace a registrace. Do deseti vteřin je radní uvnitř.
 - **Společný okamžik.** Na plátně běží „displej z výkladu“ a živě ukazuje, co lidé v místnosti dělají: odhlasují otázku týdne, někdo nahlásí závadu, dva sousedi u stolu se přidají přes QR a pošlou si soukromou zprávu.
 
+## Druhá instance
+
+Demo ukáže i malou sousední instanci **Králův Dvůr**, ukázkovou a neoficiální. Je na ní vidět [federace](11-federace.md): občan Berouna je tam hned návštěvníkem a nabídky ze sousedství se míchají podle vzdálenosti.
+
 ## Jak je postavené
 
 - **Sdílené.** Jednoduchý společný backend, lidé se opravdu vidí. Záznamy už mají tvar podle návrhu, aby se pod ně později dalo podsunout skutečné jádro.

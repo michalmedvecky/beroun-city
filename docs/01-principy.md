@@ -45,7 +45,7 @@ Identita vzniká anonymně, jen z klíče zařízení. Vyplnění údajů a ově
 
 - Zdrojový kód úplně všeho je veřejný.
 - Město je instance s vlastním klíčem a konfigurací. Nic berounského není v kódu natvrdo.
-- Identifikátory jsou od začátku globální, aby se města mohla jednou propojit.
+- Identifikátory jsou od začátku globální. Města se navzájem uznávají bez jakéhokoli centra, viz [Federace](11-federace.md).
 - Žádný vlastní protokol. Stavíme na existujících otevřených standardech, viz [Technologie](09-technologie.md).
 
 ## 11. Poctivost k uživateli
