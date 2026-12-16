@@ -204,6 +204,7 @@ Rodič nastavuje, co dítě smí: jestli musí schvalovat kámoše, jestli smí 
 | `approveFriends` | ano/ne | ano | dítě smí přidat kámoše jen se schválením |
 | `allowOfferReactions` | ano/ne | ano | dítě smí reagovat na nabídky |
 | `approvedFriends` | pole: text (did) | ano |  |
+| `hideLabeled` | ano/ne | ne | příspěvky s moderátorským štítkem se dítěti skryjí úplně (výchozí), jinak jen za upozornění |
 
 Příklad těla:
 

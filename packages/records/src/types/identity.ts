@@ -124,6 +124,12 @@ export const guardianSettings = defineRecordType({
     approveFriends: s.boolean({ description: 'dítě smí přidat kámoše jen se schválením' }),
     allowOfferReactions: s.boolean({ description: 'dítě smí reagovat na nabídky' }),
     approvedFriends: s.array(did(), { maxLength: 200 }),
+    hideLabeled: s.optional(
+      s.boolean({
+        description:
+          'příspěvky s moderátorským štítkem se dítěti skryjí úplně (výchozí), jinak jen za upozornění',
+      }),
+    ),
   }),
   visibility: ['private'],
   writers: [PERSON('visitor')],

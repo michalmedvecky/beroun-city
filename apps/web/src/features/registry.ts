@@ -1,5 +1,6 @@
 import { lazy } from 'react';
 import { exampleXRay } from './example/xray';
+import { feedXRay } from './feed/xray';
 import { identityXRay } from './identity/xray';
 import type { FeatureDefinition } from './types';
 
@@ -29,6 +30,16 @@ export const FEATURES: readonly FeatureDefinition[] = [
     nav: true,
     screen: lazy(() => import('./example/ExampleScreen')),
     xray: exampleXRay,
+  },
+  {
+    id: 'feed',
+    title: 'Dění',
+    icon: '📰',
+    path: 'deni',
+    audience: 'everyone',
+    nav: true,
+    screen: lazy(() => import('./feed/FeedScreen')),
+    xray: feedXRay,
   },
 ];
 

@@ -108,3 +108,8 @@ Dokumentace je česky, názvy v kódu anglicky. Tato tabulka drží jeden pojem 
 | revokace | revocation | záznam „klíč neplatí od okamžiku T“, v aplikaci zamknutí klíče |
 | obnova | recovery | připojení nového klíče k identitě po ztrátě mobilu |
 | zánik anonymní identity | anonymous expiry | zamčení klíčů anonymní identity, kterou nikdo dlouho nepoužil |
+| feed | feed | seznam příspěvků a příběhů, který se skládá v telefonu podle receptu a má konec |
+| zdroj (receptu) | source | skupina autorů, od které chceš příspěvky: radnice, městské organizace, spolky, podniky, kámoši, kámoši kámošů, převzaté, turisti |
+| proč to vidím | why you see this | věta u příspěvku, která říká, podle kterého zdroje receptu se ve feedu objevil |
+| označený příspěvek | labelled post | příspěvek se štítkem moderátora: schovaný za upozornění s důvodem, ne smazaný |
+| převzetí z jiné sítě | import from another network | příspěvek se značkou #brana z propojeného účtu, vždy s uvedením původu; v demu naoko |
