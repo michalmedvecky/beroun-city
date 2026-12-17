@@ -59,6 +59,10 @@ Cena, postup a co musí udělat zadavatel jsou v [zadani/poznamky/15-nasazeni.md
 
 Adresa je jedno nastavení: `DEMO_DOMAIN` (VPS), `fly certs add` a `fly.toml` (Fly), nastavení domény služby (Railway). V kódu a v klientovi žádná adresa není. Po změně adresy se lidé musí přihlásit znovu kódem (cookie je navázaná na adresu) a vytiskne se nové QR.
 
+## Kubernetes (zvolené nasazení)
+
+Zadavatel vybral vlastní cluster Kubernetes a adresu `https://beroun.city`. Soubory a postup jsou v [deploy/k8s](../deploy/k8s/README.md): jedna kopie, jeden svazek, HTTPS na ingressu, tajné hodnoty v tajemství `demo-secrets` vytvořeném ručně.
+
 ## Průběžné nasazování
 
 Soubor `.github/workflows/deploy.yml` se spustí po zelené kontrole na `main`, ale **jen když** je v repozitáři (Settings, Secrets and variables, Actions, záložka Variables) proměnná `DEPLOY_ENABLED=true`. Bez ní se přeskočí a nic se neděje.

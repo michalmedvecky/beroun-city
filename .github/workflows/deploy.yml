@@ -73,6 +73,9 @@ jobs:
           "$HOME/.fly/bin/flyctl" deploy --remote-only \
             --app "${{ vars.FLY_APP }}" --build-arg APP_VERSION="$SHA"
 
+      # Kubernetes (deploy/k8s): stačí DEPLOY_ENABLED=true. Obraz výše se nahraje do GHCR a cluster
+      # si ho stáhne sám (kubectl rollout restart), přístup do clusteru se sem nedává.
+
       # Možnost C: Railway staví z Dockerfile sám po změně main; tady nic nenasazujeme.
 
       - name: Kontrola uzavřenosti nasazeného dema
