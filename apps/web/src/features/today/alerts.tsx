@@ -53,35 +53,44 @@ export function useActiveAlerts(): ActiveAlert[] {
 }
 
 /**
- * At the top of the app, above everything: the crisis alerts that are valid now.
- * Danger and warning are announced to screen readers at once.
+ * At the top of the app, above everything: one line with the most serious crisis
+ * alert that is valid now and the number of the others. The whole text is one tap
+ * away. Danger and warning are announced to screen readers at once.
  */
 export function AlertBanner() {
   const alerts = useActiveAlerts();
-  if (alerts.length === 0) return null;
-  const top = alerts.slice(0, 3);
+  const top = alerts[0];
+  if (!top) return null;
+  const more = alerts.length - 1;
   return (
     <section className={styles.banner} aria-label="Krizová upozornění" data-testid="alert-banner">
-      {top.map((alert) => (
-        // The live region wraps the link: a role on the link itself would hide that it is a link.
-        <div key={alert.hash} role={alert.level === 'info' ? 'status' : 'alert'}>
-          <Link
-            to="/app/upozorneni"
-            className={`${styles.item} ${styles[alert.level]}`}
-            data-level={alert.level}
-          >
-            <strong>
-              {LEVEL_LABELS[alert.level]}: {alert.title}
-            </strong>
-            <span className={styles.text}>{alert.text}</span>
-          </Link>
-        </div>
-      ))}
-      {alerts.length > top.length ? (
-        <Link to="/app/upozorneni" className={styles.more}>
-          A dalších {alerts.length - top.length}
+      {/* The live region wraps the link: a role on the link itself would hide that it is a link. */}
+      <div role={top.level === 'info' ? 'status' : 'alert'}>
+        <Link
+          to="/app/upozorneni"
+          className={`${styles.item} ${styles[top.level]}`}
+          data-level={top.level}
+        >
+          <span className={styles.line}>
+            <strong>{LEVEL_LABELS[top.level]}:</strong> {top.title}
+          </span>
+          {more > 0 ? (
+            <>
+              <span className={styles.more} aria-hidden="true">
+                a {more} další
+              </span>
+              {/* Screen readers hear the other titles; sighted users open the list by a tap. */}
+              <span className={styles.srOnly}>
+                Další upozornění:{' '}
+                {alerts
+                  .slice(1, 4)
+                  .map((a) => a.title)
+                  .join('; ')}
+              </span>
+            </>
+          ) : null}
         </Link>
-      ) : null}
+      </div>
     </section>
   );
 }

@@ -225,13 +225,36 @@
   overflow-x: auto;
 }
 
+.figure {
+  position: relative;
+  flex: 1 0 100%;
+  min-width: 0;
+  margin: 0;
+}
+
 .media {
   display: block;
-  max-width: 100%;
-  max-height: 150px;
-  border-radius: var(--radius-sm);
+  width: 100%;
+  max-height: 260px;
+  border-radius: var(--radius-md);
   object-fit: cover;
   background: var(--color-neutral-soft);
+}
+
+.credit {
+  margin-top: var(--space-1);
+  color: var(--color-ink-muted);
+  font-size: var(--font-size-xs);
+}
+
+/* Obrázkový: popisek s autorem leží na fotce nahoře, dole je text příspěvku. */
+:global([data-theme='visual']) .withMedia .credit {
+  position: absolute;
+  inset: 0 0 auto 0;
+  margin: 0;
+  padding: var(--space-2) var(--space-3) var(--space-5);
+  background: linear-gradient(var(--color-backdrop), transparent);
+  color: var(--color-on-hero);
 }
 
 .notice,

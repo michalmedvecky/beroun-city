@@ -33,3 +33,7 @@ Funguje i bez jakéhokoli převzatého obsahu. Příkazy otevírají databázi z
 - Instituce hledej podle názvu (`city.beroun.org.institution`) nebo v manifestu `GET /api/demo/seed`, kde jsou i identity a klíče postav.
 - Adresy: `GET /api/opendata/addresses?q=plzen`. Jízdní řády: `GET /api/opendata/transport?stop=Beroun`. Živé odjezdy: `GET /api/opendata/live-departures`. Bez importu vrací 404 s českou zprávou.
 - Svoz odpadu po ulicích je událost se `audience` ve tvaru `ulice:Plzeňská`.
+
+## Fotky
+
+Příspěvky a nabídky smyšleného světa mají skutečné fotografie Berouna a okolí z Wikimedia Commons (stejné, jaké ukazuje průvodce). Seed si jich při prvním běhu stáhne dvanáct do `$DATA_DIR/photos`, do gitu nepatří. Autor a licence jsou v popisu obrázku a aplikace je ukazuje pod fotkou. Bez sítě nebo s `SEED_PHOTOS=false` zůstanou kreslené výplně.
