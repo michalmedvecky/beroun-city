@@ -1,0 +1,11 @@
+# Databáze, soubory, klíče, zálohy a převzatý obsah webu města. Nic z toho není v obrazu.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: demo-data
+spec:
+  accessModes: [ReadWriteOnce]
+  # storageClassName: doplň, když cluster nemá výchozí třídu úložiště
+  resources:
+    requests:
+      storage: 5Gi

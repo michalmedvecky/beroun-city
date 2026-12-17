@@ -1,0 +1,31 @@
+# HTTPS a HTTP/2 končí na ingressu. Živé změny běží jedním dlouhým spojením (Server-Sent Events),
+# proto nesmí brána odpověď ukládat do bufferu ani spojení brzy zavřít.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: demo
+  annotations:
+    # Certifikát přes cert-manager. Přepiš na jméno svého vydavatele, nebo řádek smaž a dodej
+    # vlastní tajemství beroun-city-tls.
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    # ingress-nginx: jiné řadiče tyto řádky ignorují.
+    nginx.ingress.kubernetes.io/proxy-buffering: 'off'
+    nginx.ingress.kubernetes.io/proxy-read-timeout: '3600'
+    nginx.ingress.kubernetes.io/proxy-send-timeout: '3600'
+    nginx.ingress.kubernetes.io/proxy-body-size: 64m
+spec:
+  # ingressClassName: nginx   # doplň, když cluster nemá výchozí třídu
+  tls:
+    - hosts: [beroun.city]
+      secretName: beroun-city-tls
+  rules:
+    - host: beroun.city
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: demo
+                port:
+                  name: http

@@ -1,0 +1,15 @@
+# Nasazení dema do Kubernetes:  kubectl apply -k deploy/k8s
+# Postup a tajné hodnoty: deploy/k8s/README.md
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: beroun-city
+resources:
+  - namespace.yaml
+  - storage.yaml
+  - app.yaml
+  - ingress.yaml
+images:
+  # Obraz staví GitHub Actions (workflow Nasazení). Pro konkrétní verzi nahraď newTag otiskem commitu.
+  - name: beroun-demo
+    newName: ghcr.io/michalmedvecky/beroun-city
+    newTag: latest
