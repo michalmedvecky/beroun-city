@@ -61,3 +61,47 @@
 .muted {
   color: var(--color-ink-muted);
 }
+
+/* Obrázkový vzhled: dlaždice jsou barevné obrázky s velkou ikonou (podle prototypu). */
+:global([data-theme='visual']) .tile {
+  justify-content: flex-end;
+  min-height: 132px;
+  color: var(--color-on-hero);
+  text-shadow: 0 1px 3px var(--color-picture-shade);
+  box-shadow: var(--shadow-raised);
+}
+
+:global([data-theme='visual']) .tileIcon {
+  margin-bottom: auto;
+  font-size: 2.5rem;
+  filter: drop-shadow(0 4px 10px var(--color-backdrop));
+}
+
+:global([data-theme='visual']) .tileNote {
+  color: inherit;
+  opacity: 0.85;
+}
+
+:global([data-theme='visual']) .fill1 {
+  background: var(--fill-picture-1);
+}
+
+:global([data-theme='visual']) .fill2 {
+  background: var(--fill-picture-2);
+}
+
+:global([data-theme='visual']) .fill3 {
+  background: var(--fill-picture-3);
+}
+
+:global([data-theme='visual']) .fill4 {
+  background: var(--fill-picture-4);
+}
+
+:global([data-theme='visual']) .fill5 {
+  background: var(--fill-picture-5);
+}
+
+:global([data-theme='visual']) .fill6 {
+  background: var(--fill-picture-6);
+}

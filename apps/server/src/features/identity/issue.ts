@@ -63,6 +63,9 @@ export async function ensureCredential(service: RecordService, input: IssueInput
   return (await issueCredential(service, input)).hash;
 }
 
+/** Foundings in progress, so two requests at once (two phones picking the coach) found one institution. */
+const founding = new WeakMap<RecordService, Map<string, Promise<InstitutionView>>>();
+
 /** Finds an institution by name in an instance, or founds it with the key of the instance. */
 export async function findOrFoundInstitution(
   service: RecordService,
@@ -71,6 +74,21 @@ export async function findOrFoundInstitution(
 ): Promise<InstitutionView> {
   const existing = institutionsOf(service, instance).find((i) => i.body.name === body.name);
   if (existing) return existing;
+  const key = `${instance}\n${body.name}`;
+  let inProgress = founding.get(service);
+  if (!inProgress) founding.set(service, (inProgress = new Map()));
+  const pending = inProgress.get(key);
+  if (pending) return pending;
+  const run = foundInstitution(service, instance, body).finally(() => inProgress.delete(key));
+  inProgress.set(key, run);
+  return run;
+}
+
+async function foundInstitution(
+  service: RecordService,
+  instance: string,
+  body: BodyOf<'institution'>,
+): Promise<InstitutionView> {
   const founded = await service.signAs({ instance }, 'institution', body, {
     instance,
     expiresAt: null,

@@ -706,6 +706,20 @@ describe('instituce', () => {
 });
 
 describe('postavy', () => {
+  it('dva trenéři naráz založí jeden spolek, ne dva', async () => {
+    const env = await setup();
+    const a = await testPerson(env.service, 'Trenér A');
+    const b = await testPerson(env.service, 'Trenér B');
+    const [ra, rb] = await Promise.all([
+      env.call(a, 'POST', '/personas/setup', { persona: 'coach' }),
+      env.call(b, 'POST', '/personas/setup', { persona: 'coach' }),
+    ]);
+    expect([ra.status, rb.status]).toEqual([200, 200]);
+    const list = await env.call(null, 'GET', '/institutions?instance=beroun');
+    const names = (list.body.institutions as { name: string }[]).map((i) => i.name);
+    expect(names.filter((n) => n === 'SK Pokusný Beroun')).toHaveLength(1);
+  });
+
   it('postava dostane stupeň a členství, úřednice smí potvrzovat', async () => {
     const env = await setup();
     const clerk = await testPerson(env.service, 'Úřednice');

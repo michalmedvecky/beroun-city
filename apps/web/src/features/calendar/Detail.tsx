@@ -16,6 +16,8 @@ import {
   useRecordList,
 } from '../clubs/shared';
 import { SOURCES, useEvents, useGoing } from './data';
+import { Cover } from '../../visual/Cover';
+import { eventEmoji } from './picture';
 import { buildIcs } from './ics';
 
 function downloadIcs(name: string, content: string) {
@@ -154,6 +156,12 @@ export default function Detail() {
   return (
     <div className={styles.stack}>
       <Back to="/app/kalendar">Kalendář</Back>
+      <Cover
+        media={body.media}
+        place={body.place?.name}
+        emoji={eventEmoji(event)}
+        fillKey={event.source + body.title}
+      />
       <h1 className={styles.title}>{body.title}</h1>
       <p className={styles.meta}>
         {formatWhen(body.startsAt)}

@@ -58,6 +58,7 @@ export const listXRay = defineXRay({
   simulated: [
     'podklad mapy chybí: místo mapy je plán čtverců bez ulic (podklad z OpenStreetMap by potřeboval cizí server)',
     'poloha může být vybraná ze seznamu místo GPS, protože v sále není signál',
+    'fotky u smyšlených nabídek jsou ilustrační pohledy na Beroun a okolí z Wikimedia Commons, s nabídkou věcně nesouvisí; nabídka bez fotky má v obrázkovém vzhledu barevnou výplň s ikonou druhu',
   ],
 });
 

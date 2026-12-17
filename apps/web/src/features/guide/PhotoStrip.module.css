@@ -80,3 +80,16 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* Obrázkový vzhled: větší fotky na výšku, jako v prototypu. */
+:global([data-theme='visual']) .item {
+  width: min(72vw, 260px);
+}
+
+:global([data-theme='visual']) .card {
+  aspect-ratio: 4 / 5;
+}
+
+:global([data-theme='visual']) .caption strong {
+  font-size: var(--font-size-lg);
+}

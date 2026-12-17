@@ -1,6 +1,7 @@
 import { Tag } from '@beroun/ui';
 import { Link } from 'react-router';
 import { recordsClient } from '../../records/client';
+import { Cover } from '../../visual/Cover';
 import { exchangeWord } from './data';
 import { formatDistance, formatMoney, isFriendOffer, kindInfo, type OfferView } from './domain';
 import styles from './market.module.css';
@@ -27,6 +28,12 @@ export function OfferCard({
         data-testid="offer-card"
         data-instance={offer.instance}
       >
+        <Cover
+          className={styles.cover}
+          media={offer.body.media}
+          emoji={info.icon}
+          fillKey={offer.body.kind + offer.hash}
+        />
         <span className={styles.offerIcon} aria-hidden="true">
           {info.icon}
         </span>

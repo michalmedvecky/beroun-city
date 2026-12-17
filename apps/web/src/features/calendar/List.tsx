@@ -3,7 +3,9 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { useIdentity } from '../../identity/useIdentity';
 import { styles, formatWhen } from '../clubs/shared';
+import { Cover } from '../../visual/Cover';
 import { SOURCES, useEvents, type EventView, type SourceKey } from './data';
+import { eventEmoji } from './picture';
 
 type When = 'today' | 'week' | 'month' | 'all';
 
@@ -145,9 +147,17 @@ export default function List() {
           <li key={event.item.hash}>
             <Link
               to={`/app/kalendar/akce/${event.item.hash}`}
-              className={styles.link}
+              className={`${styles.link} ${styles.pictureLink}`}
               data-testid="event-link"
             >
+              <Cover
+                className={styles.cover}
+                media={event.body.media}
+                place={event.body.place?.name}
+                emoji={eventEmoji(event)}
+                fillKey={event.source + event.body.title}
+                caption={formatWhen(event.body.startsAt)}
+              />
               <span className={styles.itemText}>
                 <strong>{event.body.title}</strong>
                 <span className={styles.meta}>
