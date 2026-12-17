@@ -493,6 +493,10 @@
   background: var(--fill-accent);
 }
 
+:global([data-theme='visual']) .storyRing {
+  background: var(--fill-story-ring);
+}
+
 .storySeen .storyRing {
   background: var(--color-line);
 }
@@ -508,6 +512,20 @@
   color: var(--color-accent);
   font-size: var(--font-size-lg);
   font-weight: 800;
+}
+
+/* Fotka z posledního příběhu jako profilovka v kroužku; písmeno pod ní zůstane, když se nenačte. */
+.storyFace {
+  position: relative;
+  overflow: hidden;
+}
+
+.storyFacePhoto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .storyName {

@@ -1,6 +1,8 @@
 import { RecordTypes, type BodyOf } from '@beroun/records';
 import { Tag } from '@beroun/ui';
 import { Link } from 'react-router';
+import { Cover } from '../../visual/Cover';
+import { emojiFor } from '../../visual/emoji';
 import { useMyInstitutions, styles, useInstitutions, useRecordList, bodyOf } from './shared';
 
 export default function ClubList() {
@@ -35,9 +37,14 @@ export default function ClubList() {
           <li key={club.id}>
             <Link
               to={`/app/spolky/${encodeURIComponent(club.id)}`}
-              className={styles.link}
+              className={`${styles.link} ${styles.pictureLink}`}
               data-testid="club-link"
             >
+              <Cover
+                className={styles.cover}
+                emoji={emojiFor(`${club.name} ${club.description ?? ''}`, '🤝')}
+                fillKey={club.id}
+              />
               <span className={styles.itemText}>
                 <strong>{club.name}</strong>
                 <span className={styles.meta}>

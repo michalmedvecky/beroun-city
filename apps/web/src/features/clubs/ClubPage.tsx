@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { useParams } from 'react-router';
 import { useIdentity } from '../../identity/useIdentity';
 import { useRecords } from '../../records/useRecords';
+import { Cover } from '../../visual/Cover';
+import { emojiFor } from '../../visual/emoji';
 import ChildEnroll from './ChildEnroll';
 import Courses from './Courses';
 import Requests from './Requests';
@@ -184,6 +186,7 @@ export default function ClubPage() {
   return (
     <div className={styles.stack}>
       <Back to="/app/spolky">Spolky</Back>
+      <Cover emoji={emojiFor(`${detail.name} ${detail.description ?? ''}`, '🤝')} fillKey={id} />
       <h1 className={styles.title}>{detail.name}</h1>
       <div className={styles.row}>
         {club?.recruiting ? <Tag tone="accent">nábor</Tag> : null}

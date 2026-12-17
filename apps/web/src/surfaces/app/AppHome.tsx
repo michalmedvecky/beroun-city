@@ -1,10 +1,11 @@
-import { Card } from '@beroun/ui';
+import { Card, cx } from '@beroun/ui';
 import { describeAudience, isAvailableTo } from '../../demo/audience';
 import { useDemoState } from '../../demo/DemoState';
 import { FEATURES } from '../../features/registry';
 import type { FeatureDefinition } from '../../features/types';
 import { lazy, Suspense } from 'react';
 import { Link, useSearchParams } from 'react-router';
+import { fillFor } from '../../visual/Cover';
 import styles from './AppSurface.module.css';
 
 const TodayOverview = lazy(() =>
@@ -32,7 +33,7 @@ function Tile({ feature, available }: { feature: FeatureDefinition; available: b
     <li>
       <Link
         to={`/app/${feature.path}`}
-        className={styles.tile}
+        className={cx(styles.tile, styles[`fill${fillFor(feature.id)}`])}
         aria-disabled={available ? undefined : true}
       >
         <span className={styles.tileIcon} aria-hidden="true">
@@ -95,7 +96,7 @@ export function AppHome() {
       <h2 className={styles.sectionTitle}>Další plochy</h2>
       <ul className={styles.tiles}>
         <li>
-          <Link to="/pruvodce" className={styles.tile}>
+          <Link to="/pruvodce" className={cx(styles.tile, styles.fill6)}>
             <span className={styles.tileIcon} aria-hidden="true">
               🧭
             </span>
@@ -104,7 +105,7 @@ export function AppHome() {
           </Link>
         </li>
         <li>
-          <Link to="/" className={styles.tile}>
+          <Link to="/" className={cx(styles.tile, styles.fill1)}>
             <span className={styles.tileIcon} aria-hidden="true">
               🏛️
             </span>
@@ -113,7 +114,7 @@ export function AppHome() {
           </Link>
         </li>
         <li>
-          <Link to="/displej" className={styles.tile}>
+          <Link to="/displej" className={cx(styles.tile, styles.fill4)}>
             <span className={styles.tileIcon} aria-hidden="true">
               📺
             </span>

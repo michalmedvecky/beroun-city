@@ -38,7 +38,8 @@ export async function seedSocial(w: World): Promise<{ posts: PostRef[] }> {
     const author = berounWriters[i % berounWriters.length] as Actor;
     const text = textsBeroun[i] as (typeof POSTS)[number];
     const at = recent(w, 12);
-    const withImage = w.rng.chance(0.3);
+    // About half of the posts carry a photo, so the picture theme has pictures to show.
+    const withImage = w.rng.chance(0.55);
     const friendsOnly = w.rng.chance(0.12);
     plan(at, async () => {
       const hash = await w.person(
@@ -244,7 +245,7 @@ export async function seedSocial(w: World): Promise<{ posts: PostRef[] }> {
       {
         text: story.text,
         background: story.background,
-        ...(i % 3 === 0 ? { media: w.image(i + 1) } : {}),
+        ...(i % 3 !== 2 ? { media: w.image(i + 1) } : {}),
       },
       { at },
     );

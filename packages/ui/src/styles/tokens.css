@@ -35,6 +35,16 @@
   --fill-hero: linear-gradient(170deg, #14213d 0%, #23365f 60%, #d9482b 160%);
   --color-on-hero: #ffffff;
 
+  /* Obrázkové výplně: karty bez fotky v obrázkovém vzhledu (podle prototypu). */
+  --fill-picture-1: linear-gradient(135deg, #2b5cff, #7b5cff);
+  --fill-picture-2: linear-gradient(135deg, #ff8a00, #ff2e93);
+  --fill-picture-3: linear-gradient(135deg, #00b38f, #2b5cff);
+  --fill-picture-4: linear-gradient(135deg, #ff2e93, #7b5cff);
+  --fill-picture-5: linear-gradient(135deg, #ffb347, #ff2e93);
+  --fill-picture-6: linear-gradient(135deg, #00b38f, #9bd837);
+  --fill-story-ring: linear-gradient(135deg, #ffb347, #ff2e93, #7b5cff);
+  --color-picture-shade: rgb(0 0 0 / 72%);
+
   --shadow-card: 0 1px 3px rgb(20 33 61 / 6%);
   --shadow-raised: 0 10px 30px rgb(0 0 0 / 25%);
 

@@ -44,6 +44,7 @@ export const listXRay = defineXRay({
   ],
   simulated: [
     'filtr „pro koho“ jde podle štítků, které autor akce zadal; žádný věkový ověřovač tu není',
+    'v obrázkovém vzhledu má akce nahoře obrázek: vlastní fotku akce, jinak fotku místa konání z průvodce (Wikimedia Commons, autor a licence pod ní), jinak barevnou výplň s emoji; fotka místa se k akci přiřazuje podle názvu místa a není to fotka z akce',
   ],
 });
 
@@ -84,5 +85,6 @@ export const detailXRay = defineXRay({
   simulated: [
     'živá změna přijde těm, kdo byli kámoši v době klepnutí; kdo se stane kámošem později, jméno uvidí až po obnovení stránky',
     'album nehlídá obsah fotek: moderátor čte jen text příspěvků, fotky a videa ne',
+    'v obrázkovém vzhledu má akce nahoře obrázek: vlastní fotku akce, jinak fotku místa konání z průvodce (Wikimedia Commons, autor a licence pod ní), jinak barevnou výplň s emoji; fotka místa se k akci přiřazuje podle názvu místa a není to fotka z akce',
   ],
 });

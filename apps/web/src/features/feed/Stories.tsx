@@ -45,6 +45,15 @@ export function groupStories(
   );
 }
 
+/** File of the newest picture in a group, shown in its circle like a profile photo. */
+function coverOf(group: StoryGroup): string | null {
+  for (let i = group.stories.length - 1; i >= 0; i -= 1) {
+    const media = group.stories[i]?.item.storyBody.media;
+    if (media && media.mimeType.startsWith('image/')) return media.hash;
+  }
+  return null;
+}
+
 export function StoryBar({
   groups,
   me,
@@ -93,6 +102,14 @@ export function StoryBar({
                 <span className={styles.storyRing}>
                   <span className={styles.storyFace} aria-hidden="true">
                     {(group.name.trim()[0] ?? '?').toUpperCase()}
+                    {coverOf(group) ? (
+                      <img
+                        className={styles.storyFacePhoto}
+                        src={recordsClient.fileUrl(coverOf(group) as string)}
+                        alt=""
+                        loading="lazy"
+                      />
+                    ) : null}
                   </span>
                 </span>
                 <span className={styles.storyName}>{group.name}</span>

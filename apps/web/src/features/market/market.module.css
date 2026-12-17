@@ -417,3 +417,23 @@
     transition: width 300ms linear;
   }
 }
+
+/* Obrázkový vzhled: nabídka má nahoře fotku nebo barevný obrázek s ikonou druhu. */
+.cover {
+  grid-column: 1 / -1;
+}
+
+:global([data-theme='visual']) .offer {
+  grid-template-columns: 1fr;
+  padding: var(--space-2) var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg);
+}
+
+:global([data-theme='visual']) .offer > .offerBody {
+  padding-inline: var(--space-2);
+}
+
+:global([data-theme='visual']) .offer .offerIcon,
+:global([data-theme='visual']) .offer .thumb {
+  display: none;
+}

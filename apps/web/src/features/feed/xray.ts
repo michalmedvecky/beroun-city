@@ -32,6 +32,7 @@ export const feedXRay = defineXRay({
     '„Jen pro kámoše“ není soukromí: záznam je veřejný a server i správce dema ho vidí',
     '„Poslat kámošům“ pošle soukromou zprávu, která v demu NENÍ šifrovaná (rentgen Zprávy)',
     'fotky se zmenšují v telefonu, video se jen nahraje bez zpracování',
+    'fotky u smyšlených příspěvků a příběhů jsou ilustrační pohledy na Beroun a okolí z Wikimedia Commons (autor a licence u fotky), s textem věcně nesouvisí',
     'turista je ten, kdo má v instanci jen stupeň anonymní nebo návštěvník; skutečné rozlišení turistů by bylo jemnější',
   ],
 });

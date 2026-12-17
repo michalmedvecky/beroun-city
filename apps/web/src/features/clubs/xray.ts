@@ -40,7 +40,10 @@ export const clubsListXRay = defineXRay({
   storage: 'V ostrém provozu v úložištích spolků a města, v demu v databázi serveru dema.',
   audience: 'Všichni, kdo prošli přístupovým kódem dema. Seznam je veřejný.',
   real: ['seznam se skládá ze skutečných záznamů institucí a stránek spolků'],
-  simulated: ['spolky v demu jsou smyšlené, i když mají podobné názvy jako skutečné'],
+  simulated: [
+    'spolky v demu jsou smyšlené, i když mají podobné názvy jako skutečné',
+    'obrázek spolku v obrázkovém vzhledu je jen barevná výplň s emoji podle názvu; vlastní fotku spolky v demu nemají',
+  ],
 });
 
 export const clubPageXRay = defineXRay({
@@ -63,6 +66,7 @@ export const clubPageXRay = defineXRay({
     'opakované tréninky jsou skutečné akce v kalendáři, každý termín zvlášť',
   ],
   simulated: [
+    'obrázek nahoře v obrázkovém vzhledu je jen barevná výplň s emoji podle názvu spolku',
     'platba je naoko: tlačítko „Zaplatit (naoko)“ nic neplatí a spolek nic nedostane',
     'příspěvky spolku tu jsou jen jednoduchý seznam; plný feed se štítky moderátora je v Dění',
     'údaje o dětech nejsou šifrované, server je vidí',

@@ -1,0 +1,73 @@
+/* Obrázek nahoře na kartě v obrázkovém vzhledu: fotka, fotka místa, nebo barevná výplň s emoji. */
+
+.cover {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-neutral-soft);
+}
+
+.img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.emoji {
+  font-size: 3.5rem;
+  line-height: 1;
+  filter: drop-shadow(0 4px 10px var(--color-backdrop));
+}
+
+.caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: var(--space-6) var(--space-3) var(--space-2);
+  background: linear-gradient(transparent, var(--color-picture-shade));
+  color: var(--color-on-hero);
+  font-size: var(--font-size-sm);
+  font-weight: 800;
+  text-align: start;
+}
+
+.credit {
+  color: var(--color-ink-muted);
+  font-size: var(--font-size-xs);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.fill1 {
+  background: var(--fill-picture-1);
+}
+
+.fill2 {
+  background: var(--fill-picture-2);
+}
+
+.fill3 {
+  background: var(--fill-picture-3);
+}
+
+.fill4 {
+  background: var(--fill-picture-4);
+}
+
+.fill5 {
+  background: var(--fill-picture-5);
+}
+
+.fill6 {
+  background: var(--fill-picture-6);
+}
