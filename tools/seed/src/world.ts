@@ -18,6 +18,7 @@ import {
 } from '@beroun/records';
 import type { RecordService } from '@beroun/server/tooling';
 import { IMAGE_SPECS, renderImage } from './images.js';
+import type { SeedPhoto } from './photos.js';
 import { INSTITUTIONS, type InstitutionSpec } from './institutions.js';
 import { buildPeople, personSeed, type InstanceId, type PersonSpec } from './people.js';
 import { createRng, type Rng } from './rng.js';
@@ -236,16 +237,23 @@ export class World {
     }
   }
 
-  /** Uploads the generated illustrations. */
-  async uploadImages(): Promise<void> {
-    for (const spec of IMAGE_SPECS) {
-      const bytes = renderImage(spec);
-      const file = await this.service.putFile(bytes, 'image/png', null);
+  /**
+   * Uploads the pictures of the world: real photographs where the seed has them,
+   * drawn illustrations in the remaining slots.
+   */
+  async uploadImages(photos: readonly (SeedPhoto | null)[] = []): Promise<void> {
+    const count = Math.max(IMAGE_SPECS.length, photos.length);
+    for (let i = 0; i < count; i += 1) {
+      const photo = photos[i];
+      const spec = IMAGE_SPECS[i % IMAGE_SPECS.length] as (typeof IMAGE_SPECS)[number];
+      const file = photo
+        ? await this.service.putFile(photo.bytes, photo.mimeType, null)
+        : await this.service.putFile(renderImage(spec), 'image/png', null);
       this.images.push({
         hash: file.hash,
         mimeType: file.mimeType,
         size: file.size,
-        alt: spec.alt,
+        alt: photo ? photo.alt : spec.alt,
       });
     }
   }

@@ -11,6 +11,8 @@ const TodayOverview = lazy(() =>
   import('../../features/today/TodayOverview').then((m) => ({ default: m.TodayOverview })),
 );
 
+const PhotoStrip = lazy(() => import('../../features/guide/PhotoStrip'));
+
 /**
  * Sections of the app home (package 14). A feature that is not listed here
  * lands in "Další", so a new feature is never out of reach.
@@ -69,6 +71,9 @@ export function AppHome() {
           </p>
         </Card>
       ) : null}
+      <Suspense fallback={null}>
+        <PhotoStrip />
+      </Suspense>
       <Suspense fallback={<p className={styles.muted}>Načítám přehled…</p>}>
         <TodayOverview />
       </Suspense>

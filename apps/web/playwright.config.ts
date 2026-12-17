@@ -55,6 +55,8 @@ export default defineConfig({
       url: `http://localhost:${port}/api/health`,
       reuseExistingServer: !process.env.CI,
       env: {
+        // Tests never download photos; the seed keeps its drawn illustrations.
+        SEED_PHOTOS: 'false',
         DEMO_ACCESS_CODE: E2E_ACCESS_CODE,
         PORT: String(port),
         AGENT_KEY_CONNECTOR: E2E_CONNECTOR_SEED,
@@ -73,6 +75,8 @@ export default defineConfig({
       url: `http://localhost:${presentationPort}/api/health`,
       reuseExistingServer: !process.env.CI,
       env: {
+        // Tests never download photos; the seed keeps its drawn illustrations.
+        SEED_PHOTOS: 'false',
         DEMO_ACCESS_CODE: E2E_ACCESS_CODE,
         PRESENTER_CODE: E2E_PRESENTER_CODE,
         PORT: String(presentationPort),

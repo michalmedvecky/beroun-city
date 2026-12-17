@@ -10,6 +10,7 @@ import { importedKindsPresent, publishImported, type PublishStats } from '@berou
 import type { RecordService } from '@beroun/server/tooling';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
+import { loadSeedPhotos } from './photos.js';
 import { seedWorld } from './build.js';
 import type { SeedManifest } from './manifest.js';
 import type { PlaceholderKind } from './placeholders.js';
@@ -68,7 +69,10 @@ export async function populate(
   log(
     `Převzatý obsah už v data/ je pro: ${[...present].join(', ') || 'nic'}. Zástupky pro: ${placeholders.join(', ') || 'nic'}.`,
   );
-  const manifest = await seedWorld(service, { placeholders });
+  // Real photos need a data folder to keep them in and are off in tests (SEED_PHOTOS=false).
+  const wantPhotos = !!base && process.env.SEED_PHOTOS !== 'false' && !process.env.VITEST;
+  const photos = wantPhotos ? await loadSeedPhotos(join(base, 'photos'), log) : [];
+  const manifest = await seedWorld(service, { placeholders, photos });
   const published = base ? await publishImported(service, base) : [];
   await service.createCheckpoints();
   if (base) {

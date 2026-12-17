@@ -106,13 +106,18 @@ export function PostCard(props: PostCardProps) {
                     aria-label={m.alt ?? 'Krátké video'}
                   />
                 ) : (
-                  <img
-                    key={m.hash}
-                    className={styles.media}
-                    src={recordsClient.fileUrl(m.hash)}
-                    alt={m.alt ?? ''}
-                    loading="lazy"
-                  />
+                  <figure key={m.hash} className={styles.figure}>
+                    <img
+                      className={styles.media}
+                      src={recordsClient.fileUrl(m.hash)}
+                      alt={m.alt ?? ''}
+                      loading="lazy"
+                    />
+                    {/* A photograph taken from elsewhere shows its author and licence. */}
+                    {m.alt?.startsWith('Foto: ') ? (
+                      <figcaption className={styles.credit}>{m.alt}</figcaption>
+                    ) : null}
+                  </figure>
                 ),
               )}
             </div>

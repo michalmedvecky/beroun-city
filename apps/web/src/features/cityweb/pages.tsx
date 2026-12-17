@@ -1,7 +1,9 @@
 import { WeeklyQuestionCard } from '../voting/exports';
-import { useMemo, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useMemo, useState, type ReactNode } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { contactFor, useCityData, useUpcomingEvents } from './data';
+const PhotoStrip = lazy(() => import('../guide/PhotoStrip'));
+
 import {
   fold,
   formatDate,
@@ -135,6 +137,9 @@ export function Home() {
             </Link>
           ))}
         </nav>
+        <Suspense fallback={null}>
+          <PhotoStrip title="Beroun a okolí" />
+        </Suspense>
 
         <section aria-labelledby="often">
           <h2 id="often">Nejčastěji hledáš</h2>

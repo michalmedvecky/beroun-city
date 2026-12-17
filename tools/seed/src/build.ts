@@ -7,6 +7,7 @@ import { seedHours } from './hours.js';
 import { seedFriendships, seedIdentities } from './identities.js';
 import { buildManifest, type SeedManifest } from './manifest.js';
 import { seedMarket } from './market.js';
+import type { SeedPhoto } from './photos.js';
 import { seedPlaceholders, type PlaceholderKind } from './placeholders.js';
 import { seedSocial } from './social.js';
 import { seedTownHall } from './townhall.js';
@@ -16,6 +17,8 @@ import { World, type WorldService } from './world.js';
 export interface SeedOptions {
   /** Kinds of imported content for which to add made-up placeholders (the real import is missing). */
   placeholders?: readonly PlaceholderKind[];
+  /** Real photographs for the image slots; a missing one keeps the drawn illustration. */
+  photos?: readonly (SeedPhoto | null)[];
 }
 
 export async function seedWorld(
@@ -24,7 +27,7 @@ export async function seedWorld(
 ): Promise<SeedManifest> {
   const w = new World(service, service.now());
   await w.prepare();
-  await w.uploadImages();
+  await w.uploadImages(options.photos);
   await seedIdentities(w);
   const friends = await seedFriendships(w);
   await seedSocial(w);
