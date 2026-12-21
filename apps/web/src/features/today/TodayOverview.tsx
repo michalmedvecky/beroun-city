@@ -88,12 +88,7 @@ export function TodayOverview() {
   return (
     <div className={styles.stack} data-testid="today">
       <header className={styles.head} data-mood={mood}>
-        <Landscape
-          className={styles.headLandscape}
-          height={230}
-          mood={mood}
-          flood={alerts.some(isFloodAlert)}
-        />
+        <Landscape className={styles.headLandscape} mood={mood} flood={alerts.some(isFloodAlert)} />
         <p className={styles.date}>{formatDay(now)}</p>
         <h1 className={styles.title}>Dnes v Berouně</h1>
       </header>

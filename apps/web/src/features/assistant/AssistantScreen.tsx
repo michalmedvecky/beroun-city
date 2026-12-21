@@ -1,10 +1,9 @@
-import { Button, Card, Switch, Tag } from '@beroun/ui';
+import { Button, Card, Icon, Switch, Tag } from '@beroun/ui';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useDemoState } from '../../demo/DemoState';
 import { AnswerView } from './AnswerView';
 import type { AnswerResult } from './api';
-import { Bear } from '../../visual/Bear';
 import styles from './assistant.module.css';
 import { useMedved } from './useMedved';
 import { canSpeak, speak, stopSpeaking, useListening } from './voice';
@@ -61,7 +60,9 @@ export default function AssistantScreen() {
   return (
     <div className={styles.stack}>
       <header className={styles.hello}>
-        <Bear pose={turns.length ? 'think' : 'wave'} size={88} />
+        <span className={styles.mark} aria-hidden="true">
+          <Icon name="bear" />
+        </span>
         <h1 className={styles.title}>Medvěd</h1>
       </header>
       <p className={styles.lead}>

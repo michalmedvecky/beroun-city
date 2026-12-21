@@ -15,7 +15,7 @@ import {
   type EventItem,
 } from './model';
 import { AppBox, AppLink, Provenance, SearchBox, medvedLink } from './parts';
-import { Landscape, isFloodAlert, useMood, type Mood } from '../../visual/Landscape';
+import { Landscape, groundColour, isFloodAlert, useMood, type Mood } from '../../visual/Landscape';
 import { useActiveAlerts } from '../today/alerts';
 import { KIND_LABELS } from './search';
 import { TASKS } from './tasks';
@@ -112,10 +112,10 @@ const NEEDS = [
   { to: '/pruvodce', icon: '🥾', title: 'Jsem tu na výletě', text: 'Co vidět a kam jít' },
 ] as const;
 
-/** The drawn town behind the home hero; high water when the river alert is on. */
+/** The contour map of Beroun behind the home hero; high water when the river alert is on. */
 function HeroLandscape({ mood }: { mood: Mood }) {
   const flood = useActiveAlerts().some(isFloodAlert);
-  return <Landscape className={styles.heroLandscape} height={420} mood={mood} flood={flood} wide />;
+  return <Landscape className={styles.heroLandscape} mood={mood} flood={flood} labels />;
 }
 
 export function Home() {
@@ -125,7 +125,12 @@ export function Home() {
   const mood = useMood();
   return (
     <>
-      <section className={styles.hero} aria-labelledby="home-title" data-mood={mood}>
+      <section
+        className={styles.hero}
+        aria-labelledby="home-title"
+        data-mood={mood}
+        style={{ background: groundColour(mood) }}
+      >
         <HeroLandscape mood={mood} />
         <div className={`${styles.wrap} ${styles.heroInner}`}>
           <span className={styles.heroPlace}>
@@ -137,6 +142,7 @@ export function Home() {
             <SearchBox />
           </div>
         </div>
+        <small className={styles.heroCredit}>Vrstevnice: ČÚZK, DMR 5G, CC BY 4.0</small>
       </section>
       <div className={`${styles.wrap} ${styles.main}`}>
         <nav className={styles.needs} aria-label="Co potřebuješ">

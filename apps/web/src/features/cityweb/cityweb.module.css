@@ -105,21 +105,24 @@
   color: var(--color-on-hero);
 }
 
-/* Kreslený Beroun pod nadpisem. Nebe se mění podle denní doby (Landscape). */
+/* Vrstevnice Berouna z výškopisu ČÚZK přes celý úvod (Landscape). Barvy podle
+   denní doby; text je vždy světlý na ztmavení od levého horního rohu. */
 .heroLandscape {
   position: absolute;
   inset: 0;
 }
 
-/* Ráno a ve dne je nebe světlé: tmavý text. Podvečer a v noci světlý. */
-.hero[data-mood='morning'],
-.hero[data-mood='day'] {
-  color: #15231f;
-}
-
-.hero[data-mood='morning'] .heroInner h1,
-.hero[data-mood='day'] .heroInner h1 {
-  text-shadow: none;
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--color-river) 78%, transparent) 0%,
+    color-mix(in srgb, var(--color-river) 35%, transparent) 45%,
+    transparent 75%
+  );
+  pointer-events: none;
 }
 
 .heroInner {
@@ -127,7 +130,7 @@
   z-index: 1;
   display: grid;
   gap: var(--space-3);
-  padding-block: 56px 240px;
+  padding-block: 56px 160px;
 }
 
 .heroPlace {
@@ -143,7 +146,7 @@
   margin: 0;
   font-size: clamp(3rem, 14vw, 6rem);
   line-height: 1.02;
-  text-shadow: 0 2px 18px rgb(0 0 0 / 25%);
+  text-shadow: 0 2px 18px rgb(0 0 0 / 35%);
 }
 
 .heroInner p {
@@ -153,28 +156,13 @@
   opacity: 0.92;
 }
 
-.skyline {
+.heroCredit {
   position: absolute;
-  inset: auto 0 0 0;
-  width: 100%;
-  height: 150px;
-  pointer-events: none;
-}
-
-.skylineFar {
-  fill: color-mix(in srgb, var(--color-on-hero) 12%, transparent);
-}
-.skylineMid {
-  fill: color-mix(in srgb, var(--color-on-hero) 22%, transparent);
-}
-.skylineNear {
-  fill: var(--color-bg);
-}
-.river {
-  fill: color-mix(in srgb, var(--color-on-hero) 30%, transparent);
-}
-.windows {
-  fill: color-mix(in srgb, var(--color-on-hero) 55%, transparent);
+  right: var(--space-3);
+  bottom: 72px;
+  z-index: 1;
+  font-size: 11px;
+  opacity: 0.75;
 }
 
 .heroSearch {
@@ -183,7 +171,7 @@
 
 @media (min-width: 900px) {
   .heroInner {
-    padding-block: 72px 300px;
+    padding-block: 88px 200px;
   }
 }
 
@@ -350,7 +338,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: url('../../visual/contours.svg') center / cover no-repeat;
+  background: url('../../visual/terrain/contours.svg') center / cover no-repeat;
   opacity: 0.2;
   pointer-events: none;
 }

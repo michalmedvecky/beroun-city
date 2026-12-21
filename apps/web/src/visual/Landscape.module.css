@@ -4,27 +4,30 @@
   height: 100%;
 }
 
+.label {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 7px;
+  opacity: 0.85;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .waves {
-    animation: drift 6s ease-in-out infinite alternate;
-  }
-
-  .snow {
-    animation: fall 9s linear infinite;
+  .mark {
+    animation: pulse 3s ease-in-out infinite alternate;
+    transform-box: fill-box;
+    transform-origin: center;
   }
 }
 
-@keyframes drift {
+@keyframes pulse {
   to {
-    transform: translateX(-14px);
+    opacity: 0.55;
   }
 }
 
-@keyframes fall {
-  from {
-    transform: translateY(-12px);
-  }
-  to {
-    transform: translateY(12px);
+/* Na úzkém displeji jsou popisky pod textem úvodu, tak je skryjeme. */
+@media (max-width: 699px) {
+  .label {
+    display: none;
   }
 }

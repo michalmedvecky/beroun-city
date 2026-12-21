@@ -26,7 +26,8 @@
     "check:closed": "pnpm --filter @beroun/ops check:closed",
     "backup": "pnpm --filter @beroun/ops backup",
     "restore": "pnpm --filter @beroun/ops restore",
-    "import:guide-photos": "pnpm --filter @beroun/import import:guide-photos"
+    "import:guide-photos": "pnpm --filter @beroun/import import:guide-photos",
+    "terrain": "pnpm --filter @beroun/terrain terrain"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

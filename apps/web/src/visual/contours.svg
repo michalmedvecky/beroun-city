@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" preserveAspectRatio="none" fill="none" stroke="#ffffff" stroke-width="1.2">
-  <path d="M-10 96C30 64 70 116 112 84s70-30 100-56"/>
-  <path d="M-10 108C30 76 70 128 112 96s70-30 100-56"/>
-  <path d="M-10 84C30 52 70 104 112 72s70-30 100-56"/>
-  <path d="M-10 72C30 40 70 92 112 60s70-30 100-56"/>
-  <path d="M-10 60C30 28 70 80 112 48s70-30 100-56"/>
-  <path d="M40 30c14-12 34-10 42 0s-4 22-20 22-34-10-22-22z"/>
-  <path d="M50 32c8-6 20-5 24 0s-2 12-11 12-19-6-13-12z"/>
-</svg>

@@ -7,7 +7,7 @@ import { defineXRay } from '@beroun/ui';
 
 const shellReal = [
   'přepínání ploch, vzhledu, instance a role, uložené jen v tomto prohlížeči',
-  'kreslený Beroun nahoře: nebe se řídí hodinami dema (ráno, den, podvečer, noc), obrázkový vzhled je vždy noc; při platné výstraze na hladinu Berounky se řeka rozlije',
+  'vrstevnice Berouna nahoře jsou skutečné: po 5 m z leteckého laserového skenování ČÚZK (DMR 5G, CC BY 4.0), ve skutečném měřítku; barvy se řídí hodinami dema (ráno, den, podvečer, noc), obrázkový vzhled je vždy noc',
   'přístup na kód: server kód ověří a bez něj nevydá nic kromě vstupní stránky',
 ];
 
@@ -30,7 +30,7 @@ export const entryXRay = defineXRay({
   ],
   simulated: [
     'jeden společný kód pro všechny pozvané, žádné osobní účty',
-    'kreslený Beroun nezná skutečné počasí: sníh a déšť umí, ale demo je samo nezapíná, protože nemá zdroj předpovědi',
+    'při platné výstraze na hladinu Berounky se údolí do 220 m obarví jako voda: je to jen upozornění, ne model povodně ani skutečná záplavová čára',
   ],
 });
 

@@ -5,13 +5,26 @@
 
 .hello {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   gap: var(--space-3);
-  margin-top: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+/* Značka Medvěda: medvěd ze znaku jako čárová ikona v kruhu barvy řeky. */
+.mark {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-river);
+  color: var(--color-lagoon);
+  font-size: 1.6rem;
 }
 
 .title {
-  margin: 0 0 var(--space-3);
+  margin: 0;
   font-size: var(--font-size-xxl);
 }
 

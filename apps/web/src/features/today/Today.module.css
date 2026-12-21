@@ -16,9 +16,17 @@
   color: var(--color-on-hero);
 }
 
-.head[data-mood='morning'],
-.head[data-mood='day'] {
-  color: #15231f;
+.head::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-river) 72%, transparent) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
 }
 
 .headLandscape {
@@ -29,7 +37,7 @@
 
 .head > :not(.headLandscape) {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 .title {

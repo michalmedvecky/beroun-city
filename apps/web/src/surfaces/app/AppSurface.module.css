@@ -96,7 +96,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: url('../../visual/contours.svg') center / cover no-repeat;
+  background: url('../../visual/terrain/contours.svg') center / cover no-repeat;
   opacity: 0.18;
   pointer-events: none;
 }
