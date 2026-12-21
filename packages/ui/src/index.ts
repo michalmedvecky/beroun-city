@@ -14,6 +14,7 @@ export {
 } from './components/BottomNav';
 export { Header, type HeaderProps } from './components/Header';
 export { IconButton, type IconButtonProps } from './components/IconButton';
+export { Icon, Glyph, iconForEmoji, type IconName, type IconProps } from './components/Icon';
 export { DemoBanner } from './components/DemoBanner';
 export { cx } from './components/cx';
 

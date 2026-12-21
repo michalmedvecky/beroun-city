@@ -3,9 +3,16 @@
   gap: var(--space-3);
 }
 
+.hello {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
 .title {
-  margin: var(--space-2) 0 0;
-  font-size: var(--font-size-xl);
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-xxl);
 }
 
 .lead {

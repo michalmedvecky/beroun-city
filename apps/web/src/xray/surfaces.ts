@@ -7,6 +7,7 @@ import { defineXRay } from '@beroun/ui';
 
 const shellReal = [
   'přepínání ploch, vzhledu, instance a role, uložené jen v tomto prohlížeči',
+  'kreslený Beroun nahoře: nebe se řídí hodinami dema (ráno, den, podvečer, noc), obrázkový vzhled je vždy noc; při platné výstraze na hladinu Berounky se řeka rozlije',
   'přístup na kód: server kód ověří a bez něj nevydá nic kromě vstupní stránky',
 ];
 
@@ -27,7 +28,10 @@ export const entryXRay = defineXRay({
     'zákaz indexování v hlavičkách, v robots.txt a v meta značce',
     'po deseti špatných kódech z jedné adresy server na deset minut přestane odpovídat',
   ],
-  simulated: ['jeden společný kód pro všechny pozvané, žádné osobní účty'],
+  simulated: [
+    'jeden společný kód pro všechny pozvané, žádné osobní účty',
+    'kreslený Beroun nezná skutečné počasí: sníh a déšť umí, ale demo je samo nezapíná, protože nemá zdroj předpovědi',
+  ],
 });
 
 export const appSurfaceXRay = defineXRay({

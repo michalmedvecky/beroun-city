@@ -1,11 +1,17 @@
+/* Spodní navigace: plovoucí pilulka nad obsahem, jako v návrhu "Krajina Berounky". */
 .nav {
   position: sticky;
   bottom: 0;
   z-index: 20;
   display: flex;
+  gap: 2px;
+  margin: 0 var(--space-3);
+  margin-bottom: calc(var(--space-3) + env(safe-area-inset-bottom));
+  padding: var(--space-1);
   background: var(--color-surface);
-  border-top: 1px solid var(--color-line);
-  padding: var(--space-1) var(--space-1) calc(var(--space-1) + env(safe-area-inset-bottom));
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-raised);
 }
 
 .item {
@@ -16,21 +22,28 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 3px;
   padding: var(--space-1) 0;
   color: var(--color-ink-muted);
   font-size: var(--font-size-xs);
+  font-weight: 600;
   text-decoration: none;
-  border-radius: var(--radius-sm);
+  border-radius: calc(var(--radius-lg) - 6px);
+  transition:
+    background var(--duration),
+    color var(--duration);
 }
 
 .item[aria-current='page'] {
-  color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
   font-weight: 700;
 }
 
 .icon {
-  font-size: 1.25rem;
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
   line-height: 1;
 }
 
@@ -39,4 +52,11 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+@media (min-width: 700px) {
+  .nav {
+    width: min(100% - 2 * var(--space-3), 560px);
+    margin-inline: auto;
+  }
 }

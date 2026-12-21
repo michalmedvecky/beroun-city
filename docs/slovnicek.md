@@ -53,6 +53,9 @@ Dokumentace je česky, názvy v kódu anglicky. Tato tabulka drží jeden pojem 
 | rentgen | x-ray | režim dema, který ukazuje, co se děje pod kapotou |
 | plocha | surface | jedna ze čtyř částí klienta: web, aplikace, průvodce, displej |
 | vzhled | theme | klasický (`classic`) nebo obrázkový (`visual`), přepíná se atributem `data-theme` |
+| kreslená krajina | landscape | kreslený Beroun nahoře na webu a v přehledu dne; nebe podle denní doby (`mood`), obrázkový vzhled je noc |
+| nálada | mood | denní doba kreslené krajiny: ráno, den, podvečer, noc |
+| ikona | icon | čárová kresba z `packages/ui` místo emoji; `Glyph` převede staré emoji na ikonu |
 | funkce | feature | jedna služba v aplikaci, zapsaná v registru funkcí |
 | registr funkcí | feature registry | jediný seznam funkcí, z něj vzniká navigace a rozcestí |
 | rozcestí | app home | úvodní obrazovka aplikace se všemi funkcemi |

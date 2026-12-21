@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { medvedHref } from './api';
+import { Bear } from '../../visual/Bear';
 import styles from './assistant.module.css';
 
 /**
@@ -21,7 +22,11 @@ export function AskMedvedLink({
 }) {
   return (
     <Link to={medvedHref(question)} className={className ?? styles.link} data-testid="ask-medved">
-      {children ?? '🐻 Zeptej se Medvěda'}
+      {children ?? (
+        <>
+          <Bear size={28} /> Zeptej se Medvěda
+        </>
+      )}
     </Link>
   );
 }

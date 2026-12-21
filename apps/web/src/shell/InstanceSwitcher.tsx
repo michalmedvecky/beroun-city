@@ -1,4 +1,4 @@
-import { BottomSheet } from '@beroun/ui';
+import { BottomSheet, Icon } from '@beroun/ui';
 import { useState } from 'react';
 import { useDemoState } from '../demo/DemoState';
 import { INSTANCES, instanceById } from '../demo/instances';
@@ -19,7 +19,7 @@ export function InstanceSwitcher() {
         aria-label={`Instance: ${current.name}. Změnit.`}
         data-testid="instance-switcher"
       >
-        <span aria-hidden="true">📍</span>
+        <Icon name="pin" />
         {current.name}
       </button>
       <BottomSheet open={open} onClose={() => setOpen(false)} title="Kde jsi">
@@ -36,7 +36,7 @@ export function InstanceSwitcher() {
                 }}
               >
                 <span className={styles.optionIcon} aria-hidden="true">
-                  📍
+                  <Icon name="pin" />
                 </span>
                 <span className={styles.optionText}>
                   <strong>{option.name}</strong>

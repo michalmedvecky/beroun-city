@@ -1,3 +1,4 @@
+import { Icon } from '@beroun/ui';
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { qrMatrix, qrPath } from '../../identity/qr';
@@ -202,7 +203,7 @@ export function SearchBox({
           else if (text.trim()) go(`/hledat?q=${encodeURIComponent(text.trim())}`);
         }}
       >
-        <span aria-hidden="true">🔎</span>
+        <Icon name="search" />
         <input
           type="search"
           role="combobox"

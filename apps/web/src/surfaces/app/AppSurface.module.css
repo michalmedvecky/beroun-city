@@ -14,8 +14,8 @@
 }
 
 .title {
-  margin: var(--space-2) 0 var(--space-3);
-  font-size: var(--font-size-xl);
+  margin: var(--space-5) 0 var(--space-3);
+  font-size: var(--font-size-xxl);
 }
 
 .sectionTitle {
@@ -33,16 +33,19 @@
 }
 
 .tile {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  min-height: 96px;
+  min-height: 112px;
   padding: var(--space-4);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
   color: var(--color-ink);
   box-shadow: var(--shadow-card);
   text-decoration: none;
+  line-height: 1.2;
 }
 
 .tile[aria-disabled='true'] {
@@ -50,7 +53,52 @@
 }
 
 .tileIcon {
-  font-size: 1.75rem;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: var(--space-2);
+  border-radius: 13px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+  font-size: 1.3rem;
+}
+
+/* Klasický vzhled: každá šestá dlaždice je tmavá jako řeka, s vrstevnicemi. Dává přehledu rytmus. */
+:global(:root:not([data-theme='visual']))
+  .tiles
+  li:nth-child(6n + 1)
+  .tile:not([aria-disabled='true']) {
+  background: var(--color-river);
+  color: var(--color-on-river);
+}
+
+:global(:root:not([data-theme='visual']))
+  .tiles
+  li:nth-child(6n + 1)
+  .tile:not([aria-disabled='true'])
+  .tileIcon {
+  background: rgb(255 255 255 / 12%);
+  color: var(--color-lagoon);
+}
+
+:global(:root:not([data-theme='visual']))
+  .tiles
+  li:nth-child(6n + 1)
+  .tile:not([aria-disabled='true'])
+  .tileNote {
+  color: inherit;
+  opacity: 0.8;
+}
+
+.tiles li:nth-child(6n + 1) .tile::after,
+:global([data-theme='visual']) .tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../../visual/contours.svg') center / cover no-repeat;
+  opacity: 0.18;
+  pointer-events: none;
 }
 
 .tileNote {
@@ -73,8 +121,12 @@
 
 :global([data-theme='visual']) .tileIcon {
   margin-bottom: auto;
-  font-size: 2.5rem;
-  filter: drop-shadow(0 4px 10px var(--color-backdrop));
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 16%);
+  color: #ffffff;
+  font-size: 1.6rem;
 }
 
 :global([data-theme='visual']) .tileNote {

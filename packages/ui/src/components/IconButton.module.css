@@ -5,10 +5,20 @@
   width: var(--tap-size);
   height: var(--tap-size);
   padding: 0;
-  border: 0;
+  border: 1px solid var(--color-line);
   border-radius: 50%;
   background: var(--color-surface);
-  color: var(--color-ink);
-  box-shadow: var(--shadow-card);
-  font-size: 1.125rem;
+  color: var(--color-accent-strong);
+  font-size: 1.15rem;
+  transition: background var(--duration);
+}
+
+.iconButton:hover {
+  background: var(--color-accent-soft);
+}
+
+.glyph {
+  display: grid;
+  place-items: center;
+  line-height: 1;
 }

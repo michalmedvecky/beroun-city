@@ -1,3 +1,5 @@
+import '@fontsource-variable/figtree/wght.css';
+import '@fontsource-variable/fraunces/wght.css';
 import '@beroun/ui/styles.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';

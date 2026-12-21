@@ -87,6 +87,12 @@ importers:
       '@cloudflare/blindrsa-ts':
         specifier: ^0.4.6
         version: 0.4.6
+      '@fontsource-variable/figtree':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource-variable/fraunces':
+        specifier: 5.3.2
+        version: 5.3.2
       jsqr:
         specifier: 1.4.0
         version: 1.4.0
@@ -1077,6 +1083,12 @@ packages:
     peerDependenciesMeta:
       '@noble/hashes':
         optional: true
+
+  '@fontsource-variable/figtree@5.3.1':
+    resolution: {integrity: sha512-TIXA8zIYPrUg5Vk3dNvKxRcQdUxx8rXs4UWPg6/YCb1C5WhxQjsVc9KUMRAtyjiD1+Q7MZi13/34AbGTJWkiLw==}
+
+  '@fontsource-variable/fraunces@5.3.2':
+    resolution: {integrity: sha512-OGyiJOTaae2Wf6PO26LGuXTAgZTV11gb0vqs+F6xpmk5OkUvnCArlIT//2yV78XgYGvrgDPUJzC4Gq9jdso7DQ==}
 
   '@hono/node-server@2.1.13':
     resolution: {integrity: sha512-/GunSCimhJKMmv3jREzs5qk1DlWxjETtyxlqsQBSEsG7LUUeVpD2VEwrDsCqU4jdedRodnhJpOHW/64iugnQiw==}
@@ -4542,6 +4554,10 @@ snapshots:
       levn: 0.4.1
 
   '@exodus/bytes@1.16.0': {}
+
+  '@fontsource-variable/figtree@5.3.1': {}
+
+  '@fontsource-variable/fraunces@5.3.2': {}
 
   '@hono/node-server@2.1.13(hono@5.0.3)':
     dependencies:

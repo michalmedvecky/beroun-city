@@ -1,3 +1,4 @@
+import { Glyph, Icon } from '@beroun/ui';
 import { WeeklyQuestionCard } from '../voting/exports';
 import { lazy, Suspense, useMemo, useState, type ReactNode } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
@@ -13,7 +14,9 @@ import {
   type ContentItem,
   type EventItem,
 } from './model';
-import { AppBox, AppLink, Provenance, SearchBox, Skyline, medvedLink } from './parts';
+import { AppBox, AppLink, Provenance, SearchBox, medvedLink } from './parts';
+import { Landscape, isFloodAlert, useMood, type Mood } from '../../visual/Landscape';
+import { useActiveAlerts } from '../today/alerts';
 import { KIND_LABELS } from './search';
 import { TASKS } from './tasks';
 import styles from './cityweb.module.css';
@@ -109,28 +112,38 @@ const NEEDS = [
   { to: '/pruvodce', icon: '🥾', title: 'Jsem tu na výletě', text: 'Co vidět a kam jít' },
 ] as const;
 
+/** The drawn town behind the home hero; high water when the river alert is on. */
+function HeroLandscape({ mood }: { mood: Mood }) {
+  const flood = useActiveAlerts().some(isFloodAlert);
+  return <Landscape className={styles.heroLandscape} height={420} mood={mood} flood={flood} wide />;
+}
+
 export function Home() {
   const { byKind } = useCityData();
   const news = byKind('news').slice(0, 3);
   const events = useUpcomingEvents().slice(0, 5);
+  const mood = useMood();
   return (
     <>
-      <section className={styles.hero} aria-labelledby="home-title">
+      <section className={styles.hero} aria-labelledby="home-title" data-mood={mood}>
+        <HeroLandscape mood={mood} />
         <div className={`${styles.wrap} ${styles.heroInner}`}>
+          <span className={styles.heroPlace}>
+            <Icon name="pin" /> Brána do Českého krasu
+          </span>
           <h1 id="home-title">Beroun</h1>
           <p>Co potřebuješ, najdeš na první pokus. Neoficiální demo nové tváře města.</p>
           <div className={styles.heroSearch}>
             <SearchBox />
           </div>
         </div>
-        <Skyline />
       </section>
       <div className={`${styles.wrap} ${styles.main}`}>
         <nav className={styles.needs} aria-label="Co potřebuješ">
           {NEEDS.map((n) => (
             <Link key={n.to} to={n.to} className={styles.need}>
               <span className={styles.needIcon} aria-hidden="true">
-                {n.icon}
+                <Glyph symbol={n.icon} />
               </span>
               <span className={styles.needTitle}>{n.title}</span>
               <span className={styles.needText}>{n.text}</span>

@@ -6,10 +6,9 @@
   align-items: center;
   gap: var(--space-1) var(--space-3);
   padding: var(--space-1) var(--space-3);
-  background: var(--color-warn-soft);
-  color: var(--color-warn-ink);
+  background: var(--color-river);
+  color: var(--color-on-river);
   font-size: var(--font-size-xs);
-  border-bottom: 1px solid var(--color-line);
 }
 
 .text {
@@ -18,7 +17,8 @@
 
 .extra {
   display: flex;
-  flex: 1;
+  flex: 1 0 auto;
   justify-content: flex-end;
+  max-width: 100%;
   min-width: 0;
 }

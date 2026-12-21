@@ -11,8 +11,8 @@ export const THEME_LABELS: Record<Theme, string> = {
  * `theme-color` meta tag. Keep them in sync with tokens.css.
  */
 export const THEME_META: Record<Theme, { background: string; themeColor: string }> = {
-  classic: { background: '#f6f3ee', themeColor: '#14213d' },
-  visual: { background: '#0d111e', themeColor: '#0d111e' },
+  classic: { background: '#eef0ec', themeColor: '#0f3d3a' },
+  visual: { background: '#0a1d1b', themeColor: '#0a1d1b' },
 };
 
 export function isTheme(value: unknown): value is Theme {

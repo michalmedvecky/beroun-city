@@ -65,6 +65,15 @@ h3 {
   line-height: 1.2;
 }
 
+/* Nadpisy stránek a oddílů patkovým písmem, menší nadpisy karet zůstávají v textovém. */
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+
 :focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;

@@ -1,6 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import styles from './IconButton.module.css';
 import { cx } from './cx';
+import { Glyph } from './Icon';
 
 export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Accessible name. Required because the button shows only an icon. */
@@ -17,7 +18,9 @@ export function IconButton({ label, icon, className, type = 'button', ...rest }:
       title={label}
       {...rest}
     >
-      <span aria-hidden="true">{icon}</span>
+      <span aria-hidden="true" className={styles.glyph}>
+        {typeof icon === 'string' ? <Glyph symbol={icon} /> : icon}
+      </span>
     </button>
   );
 }

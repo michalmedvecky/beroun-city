@@ -23,10 +23,10 @@ test.describe('obrázkový vzhled', () => {
 
     await page.getByTestId('theme-toggle').click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'visual');
-    // No photo and an unknown venue: a coloured picture with the emoji of a concert.
+    // No photo and an unknown venue: a coloured picture with the icon of a concert.
     const cover = card.getByTestId('cover');
     await expect(cover).toBeVisible();
-    await expect(cover.locator('[data-picture="fill"]')).toContainText('🎵');
+    await expect(cover.locator('[data-picture="fill"] [data-icon="music"]')).toBeVisible();
     await expectNoHorizontalScroll(page);
 
     await card.click();

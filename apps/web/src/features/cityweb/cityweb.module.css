@@ -105,18 +105,45 @@
   color: var(--color-on-hero);
 }
 
+/* Kreslený Beroun pod nadpisem. Nebe se mění podle denní doby (Landscape). */
+.heroLandscape {
+  position: absolute;
+  inset: 0;
+}
+
+/* Ráno a ve dne je nebe světlé: tmavý text. Podvečer a v noci světlý. */
+.hero[data-mood='morning'],
+.hero[data-mood='day'] {
+  color: #15231f;
+}
+
+.hero[data-mood='morning'] .heroInner h1,
+.hero[data-mood='day'] .heroInner h1 {
+  text-shadow: none;
+}
+
 .heroInner {
   position: relative;
   z-index: 1;
   display: grid;
-  gap: var(--space-4);
-  padding-block: var(--space-6) 140px;
+  gap: var(--space-3);
+  padding-block: 56px 240px;
+}
+
+.heroPlace {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  opacity: 0.92;
 }
 
 .heroInner h1 {
   margin: 0;
-  font-size: clamp(2.2rem, 9vw, 4.4rem);
-  line-height: 1.05;
+  font-size: clamp(3rem, 14vw, 6rem);
+  line-height: 1.02;
+  text-shadow: 0 2px 18px rgb(0 0 0 / 25%);
 }
 
 .heroInner p {
@@ -156,10 +183,7 @@
 
 @media (min-width: 900px) {
   .heroInner {
-    padding-block: 72px 190px;
-  }
-  .skyline {
-    height: 200px;
+    padding-block: 72px 300px;
   }
 }
 
@@ -268,7 +292,7 @@
   display: grid;
   gap: var(--space-3);
   grid-template-columns: 1fr 1fr;
-  margin-top: -90px;
+  margin-top: -64px;
   position: relative;
   z-index: 2;
 }
@@ -301,8 +325,44 @@
 }
 
 .needIcon {
-  font-size: 2rem;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: var(--space-2);
+  border-radius: 14px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+  font-size: 1.35rem;
   line-height: 1;
+}
+
+/* První dlaždice je tmavá jako řeka, s vrstevnicemi. */
+.need:first-child {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-river);
+  color: var(--color-on-river);
+  border-color: transparent;
+}
+
+.need:first-child::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../../visual/contours.svg') center / cover no-repeat;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.need:first-child .needIcon {
+  background: rgb(255 255 255 / 12%);
+  color: var(--color-lagoon);
+}
+
+.need:first-child .needText {
+  color: inherit;
+  opacity: 0.8;
 }
 
 .needTitle {

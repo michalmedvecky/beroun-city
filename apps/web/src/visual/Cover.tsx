@@ -1,4 +1,4 @@
-import { cx } from '@beroun/ui';
+import { Glyph, cx } from '@beroun/ui';
 import type { Media } from '@beroun/records';
 import { useState, type ReactNode } from 'react';
 import { recordsClient } from '../records/client';
@@ -78,7 +78,7 @@ export function Cover({ media, place, emoji, fillKey, caption, className }: Cove
       >
         {picture ?? (
           <span className={styles.emoji} aria-hidden="true">
-            {emoji}
+            <Glyph symbol={emoji} />
           </span>
         )}
         {caption ? (

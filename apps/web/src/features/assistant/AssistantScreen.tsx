@@ -4,6 +4,7 @@ import { useSearchParams } from 'react-router';
 import { useDemoState } from '../../demo/DemoState';
 import { AnswerView } from './AnswerView';
 import type { AnswerResult } from './api';
+import { Bear } from '../../visual/Bear';
 import styles from './assistant.module.css';
 import { useMedved } from './useMedved';
 import { canSpeak, speak, stopSpeaking, useListening } from './voice';
@@ -59,7 +60,10 @@ export default function AssistantScreen() {
 
   return (
     <div className={styles.stack}>
-      <h1 className={styles.title}>🐻 Medvěd</h1>
+      <header className={styles.hello}>
+        <Bear pose={turns.length ? 'think' : 'wave'} size={88} />
+        <h1 className={styles.title}>Medvěd</h1>
+      </header>
       <p className={styles.lead}>
         Ptej se na město. Odpovídám jen z veřejných podkladů a vždycky řeknu odkud. Když nevím,
         pošlu tě na radnici.

@@ -3,19 +3,44 @@
   gap: var(--space-3);
 }
 
+/* Hlavička přehledu: kreslený Beroun přes celou šířku, nadpis na nebi. */
 .head {
+  position: relative;
   display: grid;
+  align-content: start;
   gap: 2px;
+  min-height: 230px;
+  margin: calc(var(--space-2) * -1) calc(var(--space-4) * -1) 0;
+  padding: var(--space-5) var(--space-4) 0;
+  overflow: hidden;
+  color: var(--color-on-hero);
+}
+
+.head[data-mood='morning'],
+.head[data-mood='day'] {
+  color: #15231f;
+}
+
+.headLandscape {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.head > :not(.headLandscape) {
+  position: relative;
+  z-index: 1;
 }
 
 .title {
-  margin: var(--space-2) 0 0;
-  font-size: var(--font-size-xl);
+  margin: 0;
+  font-size: var(--font-size-xxl);
 }
 
 .date {
   margin: 0;
-  color: var(--color-ink-muted);
+  font-weight: 600;
+  opacity: 0.85;
   text-transform: capitalize;
 }
 
