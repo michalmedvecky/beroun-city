@@ -15,8 +15,8 @@ import {
   type EventItem,
 } from './model';
 import { AppBox, AppLink, Provenance, SearchBox, medvedLink } from './parts';
-import { Landscape, groundColour, isFloodAlert, useMood, type Mood } from '../../visual/Landscape';
-import { useActiveAlerts } from '../today/alerts';
+import { useMood } from '../../visual/mood';
+import { TOWNSCAPE_CREDIT, Townscape, townscapeFrame } from '../../visual/Townscape';
 import { KIND_LABELS } from './search';
 import { TASKS } from './tasks';
 import styles from './cityweb.module.css';
@@ -112,12 +112,6 @@ const NEEDS = [
   { to: '/pruvodce', icon: '🥾', title: 'Jsem tu na výletě', text: 'Co vidět a kam jít' },
 ] as const;
 
-/** The contour map of Beroun behind the home hero; high water when the river alert is on. */
-function HeroLandscape({ mood }: { mood: Mood }) {
-  const flood = useActiveAlerts().some(isFloodAlert);
-  return <Landscape className={styles.heroLandscape} mood={mood} flood={flood} labels />;
-}
-
 export function Home() {
   const { byKind } = useCityData();
   const news = byKind('news').slice(0, 3);
@@ -129,9 +123,8 @@ export function Home() {
         className={styles.hero}
         aria-labelledby="home-title"
         data-mood={mood}
-        style={{ background: groundColour(mood) }}
+        style={townscapeFrame(mood)}
       >
-        <HeroLandscape mood={mood} />
         <div className={`${styles.wrap} ${styles.heroInner}`}>
           <span className={styles.heroPlace}>
             <Icon name="pin" /> Brána do Českého krasu
@@ -142,7 +135,10 @@ export function Home() {
             <SearchBox />
           </div>
         </div>
-        <small className={styles.heroCredit}>Vrstevnice: ČÚZK, DMR 5G, CC BY 4.0</small>
+        <div className={styles.heroArt}>
+          <Townscape mood={mood} />
+        </div>
+        <small className={styles.heroCredit}>{TOWNSCAPE_CREDIT}</small>
       </section>
       <div className={`${styles.wrap} ${styles.main}`}>
         <nav className={styles.needs} aria-label="Co potřebuješ">

@@ -64,7 +64,7 @@
   font-size: 1.3rem;
 }
 
-/* Klasický vzhled: každá šestá dlaždice je tmavá jako řeka, s vrstevnicemi. Dává přehledu rytmus. */
+/* Klasický vzhled: každá šestá dlaždice je tmavá jako inkoust kresby. Dává přehledu rytmus. */
 :global(:root:not([data-theme='visual']))
   .tiles
   li:nth-child(6n + 1)
@@ -89,16 +89,6 @@
   .tileNote {
   color: inherit;
   opacity: 0.8;
-}
-
-.tiles li:nth-child(6n + 1) .tile::after,
-:global([data-theme='visual']) .tile::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: url('../../visual/terrain/contours.svg') center / cover no-repeat;
-  opacity: 0.18;
-  pointer-events: none;
 }
 
 .tileNote {

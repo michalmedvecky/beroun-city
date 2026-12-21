@@ -27,7 +27,8 @@ import { StreetPicker } from './StreetPicker';
 import { useDeviceSetting, useStreet } from './storage';
 import { TransportCard } from './Transport';
 import styles from './Today.module.css';
-import { Landscape, isFloodAlert, useMood } from '../../visual/Landscape';
+import { useMood } from '../../visual/mood';
+import { Townscape, townscapeFrame } from '../../visual/Townscape';
 
 type EventBody = BodyOf<'event'>;
 
@@ -87,10 +88,10 @@ export function TodayOverview() {
 
   return (
     <div className={styles.stack} data-testid="today">
-      <header className={styles.head} data-mood={mood}>
-        <Landscape className={styles.headLandscape} mood={mood} flood={alerts.some(isFloodAlert)} />
+      <header className={styles.head} data-mood={mood} style={townscapeFrame(mood)}>
         <p className={styles.date}>{formatDay(now)}</p>
         <h1 className={styles.title}>Dnes v Berouně</h1>
+        <Townscape className={styles.headArt} mood={mood} />
       </header>
 
       <Card className={styles.street}>

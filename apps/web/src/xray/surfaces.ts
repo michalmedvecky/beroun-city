@@ -7,7 +7,7 @@ import { defineXRay } from '@beroun/ui';
 
 const shellReal = [
   'přepínání ploch, vzhledu, instance a role, uložené jen v tomto prohlížeči',
-  'vrstevnice Berouna nahoře jsou skutečné: po 5 m z leteckého laserového skenování ČÚZK (DMR 5G, CC BY 4.0), ve skutečném měřítku; barvy se řídí hodinami dema (ráno, den, podvečer, noc), obrázkový vzhled je vždy noc',
+  'kresba Husova náměstí nahoře je obkreslená přes skutečnou fotku (VitVit, Wikimedia Commons, CC BY-SA 4.0), nic není vymyšlené, jen vynechané (auta, lampy, reklamy); ráno a ve dne je akvarel, od podvečera rozsvícená okna podle hodin dema, obrázkový vzhled je vždy podvečer',
   'přístup na kód: server kód ověří a bez něj nevydá nic kromě vstupní stránky',
 ];
 
@@ -30,7 +30,7 @@ export const entryXRay = defineXRay({
   ],
   simulated: [
     'jeden společný kód pro všechny pozvané, žádné osobní účty',
-    'při platné výstraze na hladinu Berounky se údolí do 220 m obarví jako voda: je to jen upozornění, ne model povodně ani skutečná záplavová čára',
+    'rozsvícená okna v kresbě jsou vybraná naoko, neříkají, kdo je doma',
   ],
 });
 

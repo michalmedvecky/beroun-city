@@ -4,61 +4,62 @@
  */
 
 /*
- * Směr "Krajina Berounky" (prosinec 2026): hluboká zeleno-modrá řeky, tyrkys
- * z Velké Ameriky, podvečerní oranžová, světlý vápenec. Nadpisy Fraunces,
- * text Figtree, obě písma jsou v aplikaci (žádné cizí servery).
+ * Směr "Linka města" (prosinec 2026): akvarel přes kresbu Husova náměstí.
+ * Klasický vzhled je den (papír, inkoust, okrová brána, cihlové střechy),
+ * obrázkový je podvečer (fialová, oranžová, rozsvícená okna). Nadpisy
+ * Fraunces, text Figtree, obě písma jsou v aplikaci (žádné cizí servery).
  */
 :root,
 [data-theme='classic'] {
   color-scheme: light;
 
-  --color-ink: #15231f;
-  --color-ink-muted: #52615c;
-  --color-bg: #eef0ec;
-  --color-bg-outer: #e1e6e1;
-  --color-surface: #ffffff;
-  --color-line: #dbe2dd;
-  --color-accent: #0e6a61;
-  --color-accent-strong: #0f3d3a;
-  --color-accent-soft: #dcf1ec;
+  --color-ink: #26332f;
+  --color-ink-muted: #66655a;
+  --color-bg: #fbf6ec;
+  --color-bg-outer: #f1e9da;
+  --color-surface: #fffdf8;
+  --color-line: #e8dfcd;
+  --color-accent: #a3452f;
+  --color-accent-strong: #26332f;
+  --color-accent-soft: #f6e4d8;
   --color-success: #1d7550;
   --color-success-soft: #e0f2e7;
   --color-warn: #9a4f12;
   --color-warn-soft: #fdead6;
   --color-warn-ink: #6e3708;
-  --color-neutral-soft: #e4e9e5;
+  --color-neutral-soft: #efe8da;
   --color-danger: #a8321c;
   --color-on-ink: #ffffff;
   --color-on-accent: #ffffff;
-  --color-switch-off: #a3b0ab;
-  --color-backdrop: rgb(10 35 32 / 50%);
+  --color-switch-off: #b5ad9c;
+  --color-backdrop: rgb(38 51 47 / 50%);
   --color-focus: #d9661f;
 
-  /* Barvy krajiny, pro plochy, které ji kreslí (hero, karta řeky, vrstevnice). */
-  --color-river: #0f3d3a;
-  --color-river-2: #14524c;
-  --color-lagoon: #35c2b0;
-  --color-dusk: #f4a259;
+  /* Barvy kresby náměstí, pro výrazné plochy (lišta dema, tmavé dlaždice, štítky). */
+  --color-river: #26332f;
+  --color-river-2: #3a4b46;
+  --color-lagoon: #e8bf6e;
+  --color-dusk: #e8bf6e;
   --color-on-river: #ffffff;
 
   --fill-primary: var(--color-river);
   --fill-accent: var(--color-accent);
-  --fill-hero: linear-gradient(170deg, #0f3d3a 0%, #14524c 62%, #2e8f83 140%);
-  --color-on-hero: #ffffff;
-  --fill-photo-shade: linear-gradient(180deg, rgb(15 61 58 / 5%) 25%, rgb(15 61 58 / 92%) 100%);
+  --fill-hero: linear-gradient(180deg, #cfe6e8 0%, #fbe6cf 75%, #fbf6ec 100%);
+  --color-on-hero: #26332f;
+  --fill-photo-shade: linear-gradient(180deg, rgb(38 51 47 / 5%) 25%, rgb(38 51 47 / 90%) 100%);
 
   /* Obrázkové výplně: karty bez fotky v obrázkovém vzhledu. Krajina, ne neon. */
-  --fill-picture-1: linear-gradient(140deg, #0f3d3a, #1f7f74);
-  --fill-picture-2: linear-gradient(140deg, #1b6f66, #35c2b0);
-  --fill-picture-3: linear-gradient(140deg, #d9662f, #f4a259);
-  --fill-picture-4: linear-gradient(140deg, #183f52, #3f86a0);
-  --fill-picture-5: linear-gradient(140deg, #3b5f2f, #86a95a);
-  --fill-picture-6: linear-gradient(140deg, #6a4a3a, #c98a5c);
-  --fill-story-ring: conic-gradient(#35c2b0, #f4a259, #35c2b0);
-  --color-picture-shade: rgb(6 28 25 / 72%);
+  --fill-picture-1: linear-gradient(140deg, #e8bf6e, #f3dca6);
+  --fill-picture-2: linear-gradient(140deg, #b9533c, #e9a58f);
+  --fill-picture-3: linear-gradient(140deg, #6f9c76, #b9d4a8);
+  --fill-picture-4: linear-gradient(140deg, #6d8f9a, #cfe6e8);
+  --fill-picture-5: linear-gradient(140deg, #c9806e, #f1c9b9);
+  --fill-picture-6: linear-gradient(140deg, #8a7a5c, #d9cdb6);
+  --fill-story-ring: conic-gradient(#e8bf6e, #b9533c, #6f9c76, #e8bf6e);
+  --color-picture-shade: rgb(38 51 47 / 72%);
 
-  --shadow-card: 0 1px 2px rgb(15 61 58 / 6%), 0 6px 18px rgb(15 61 58 / 7%);
-  --shadow-raised: 0 12px 32px rgb(15 61 58 / 22%);
+  --shadow-card: 0 1px 2px rgb(60 45 20 / 6%), 0 6px 18px rgb(60 45 20 / 7%);
+  --shadow-raised: 0 12px 32px rgb(60 45 20 / 20%);
 
   --font-body: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
@@ -89,43 +90,43 @@
   --duration: 150ms;
 }
 
-/* Obrázkový vzhled: stejná krajina v noci, víc fotek a velkých ploch. */
+/* Obrázkový vzhled: stejné náměstí v podvečer, víc fotek a velkých ploch. */
 [data-theme='visual'] {
   color-scheme: dark;
 
-  --color-ink: #eef5f2;
-  --color-ink-muted: #a3bcb5;
-  --color-bg: #0a1d1b;
-  --color-bg-outer: #051110;
-  --color-surface: #112c29;
-  --color-line: #1f4440;
-  --color-accent: #4fd3c1;
-  --color-accent-strong: #7fe3d5;
-  --color-accent-soft: #143f3a;
+  --color-ink: #fff3e3;
+  --color-ink-muted: #d3c2dc;
+  --color-bg: #231b36;
+  --color-bg-outer: #18122a;
+  --color-surface: #2f2546;
+  --color-line: #463a62;
+  --color-accent: #ffd27a;
+  --color-accent-strong: #ffe9c7;
+  --color-accent-soft: #3e3158;
   --color-success: #6fe0a8;
-  --color-success-soft: #123a2a;
+  --color-success-soft: #1f3a33;
   --color-warn: #f6b277;
-  --color-warn-soft: #3d2a17;
+  --color-warn-soft: #45301f;
   --color-warn-ink: #fbd2a8;
-  --color-neutral-soft: #1f4440;
+  --color-neutral-soft: #3a2f52;
   --color-danger: #ff9a85;
-  --color-on-ink: #0a1d1b;
-  --color-on-accent: #05201d;
-  --color-switch-off: #3f5e59;
+  --color-on-ink: #231b36;
+  --color-on-accent: #2a2140;
+  --color-switch-off: #5d5078;
   --color-backdrop: rgb(0 0 0 / 60%);
-  --color-focus: #f4a259;
+  --color-focus: #f08a5d;
 
-  --color-river: #0d3532;
-  --color-river-2: #134a45;
-  --color-lagoon: #4fd3c1;
-  --color-dusk: #f4a259;
+  --color-river: #2a2140;
+  --color-river-2: #3a2c4a;
+  --color-lagoon: #ffd27a;
+  --color-dusk: #f08a5d;
   --color-on-river: #ffffff;
 
-  --fill-primary: #eef5f2;
-  --fill-accent: linear-gradient(135deg, #35c2b0, #7fe3d5);
-  --fill-hero: linear-gradient(165deg, #0a1d1b 0%, #0f3d3a 55%, #1f7f74 150%);
-  --color-on-hero: #ffffff;
-  --fill-photo-shade: linear-gradient(180deg, rgb(10 29 27 / 10%) 20%, rgb(10 29 27 / 96%) 100%);
+  --fill-primary: #fff3e3;
+  --fill-accent: linear-gradient(135deg, #f08a5d, #ffd27a);
+  --fill-hero: linear-gradient(180deg, #2a2140 0%, #6b3f6e 45%, #f08a5d 85%, #f6b26b 100%);
+  --color-on-hero: #ffe9c7;
+  --fill-photo-shade: linear-gradient(180deg, rgb(35 27 54 / 10%) 20%, rgb(35 27 54 / 96%) 100%);
 
   --shadow-card: 0 1px 3px rgb(0 0 0 / 40%);
   --shadow-raised: 0 14px 34px rgb(0 0 0 / 55%);

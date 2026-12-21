@@ -53,8 +53,8 @@ Dokumentace je česky, názvy v kódu anglicky. Tato tabulka drží jeden pojem 
 | rentgen | x-ray | režim dema, který ukazuje, co se děje pod kapotou |
 | plocha | surface | jedna ze čtyř částí klienta: web, aplikace, průvodce, displej |
 | vzhled | theme | klasický (`classic`) nebo obrázkový (`visual`), přepíná se atributem `data-theme` |
-| vrstevnicová mapa | landscape | vrstevnice Berouna z výškopisu ČÚZK nahoře na webu a v přehledu dne; barvy podle denní doby (`mood`), obrázkový vzhled je noc |
-| nálada | mood | denní doba vrstevnicové mapy: ráno, den, podvečer, noc |
+| kresba náměstí | townscape | linka Husova náměstí s Plzeňskou bránou obkreslená z fotky, nahoře na webu a v přehledu dne; ve dne akvarel, od podvečera rozsvícená okna (`mood`), obrázkový vzhled je podvečer |
+| nálada | mood | denní doba kresby náměstí: ráno, den, podvečer, noc |
 | ikona | icon | čárová kresba z `packages/ui` místo emoji; `Glyph` převede staré emoji na ikonu |
 | funkce | feature | jedna služba v aplikaci, zapsaná v registru funkcí |
 | registr funkcí | feature registry | jediný seznam funkcí, z něj vzniká navigace a rozcestí |

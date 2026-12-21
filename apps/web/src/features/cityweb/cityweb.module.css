@@ -105,24 +105,12 @@
   color: var(--color-on-hero);
 }
 
-/* Vrstevnice Berouna z výškopisu ČÚZK přes celý úvod (Landscape). Barvy podle
-   denní doby; text je vždy světlý na ztmavení od levého horního rohu. */
-.heroLandscape {
-  position: absolute;
-  inset: 0;
-}
-
-.hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    160deg,
-    color-mix(in srgb, var(--color-river) 78%, transparent) 0%,
-    color-mix(in srgb, var(--color-river) 35%, transparent) 45%,
-    transparent 75%
-  );
-  pointer-events: none;
+/* Kresba Husova náměstí (Townscape) pod textem úvodu. Pozadí a barvu textu
+   nastavuje kresba podle denní doby (townscapeFrame). Na širokém displeji je
+   kresba vpravo a text vlevo na nebi. */
+.heroArt {
+  position: relative;
+  height: clamp(240px, 70vw, 320px);
 }
 
 .heroInner {
@@ -130,7 +118,7 @@
   z-index: 1;
   display: grid;
   gap: var(--space-3);
-  padding-block: 56px 160px;
+  padding-block: 40px 0;
 }
 
 .heroPlace {
@@ -146,7 +134,6 @@
   margin: 0;
   font-size: clamp(3rem, 14vw, 6rem);
   line-height: 1.02;
-  text-shadow: 0 2px 18px rgb(0 0 0 / 35%);
 }
 
 .heroInner p {
@@ -159,10 +146,9 @@
 .heroCredit {
   position: absolute;
   right: var(--space-3);
-  bottom: 72px;
-  z-index: 1;
-  font-size: 11px;
-  opacity: 0.75;
+  bottom: var(--space-1);
+  font-size: 10px;
+  opacity: 0.7;
 }
 
 .heroSearch {
@@ -170,8 +156,22 @@
 }
 
 @media (min-width: 900px) {
+  .hero {
+    min-height: 520px;
+  }
+
   .heroInner {
-    padding-block: 88px 200px;
+    padding-block: 88px 120px;
+  }
+
+  .heroArt {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 62%;
+    height: auto;
+    aspect-ratio: 940 / 445;
+    mask-image: linear-gradient(90deg, transparent, #000 14%);
   }
 }
 
@@ -280,7 +280,7 @@
   display: grid;
   gap: var(--space-3);
   grid-template-columns: 1fr 1fr;
-  margin-top: -64px;
+  margin-top: 0;
   position: relative;
   z-index: 2;
 }
@@ -289,7 +289,7 @@
   .needs {
     grid-template-columns: repeat(4, 1fr);
     gap: var(--space-4);
-    margin-top: -120px;
+    margin-top: 0;
   }
 }
 
@@ -325,22 +325,13 @@
   line-height: 1;
 }
 
-/* První dlaždice je tmavá jako řeka, s vrstevnicemi. */
+/* První dlaždice je tmavá jako inkoust kresby. */
 .need:first-child {
   position: relative;
   overflow: hidden;
   background: var(--color-river);
   color: var(--color-on-river);
   border-color: transparent;
-}
-
-.need:first-child::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: url('../../visual/terrain/contours.svg') center / cover no-repeat;
-  opacity: 0.2;
-  pointer-events: none;
 }
 
 .need:first-child .needIcon {

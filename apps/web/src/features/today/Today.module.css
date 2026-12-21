@@ -3,41 +3,21 @@
   gap: var(--space-3);
 }
 
-/* Hlavička přehledu: kreslený Beroun přes celou šířku, nadpis na nebi. */
+/* Hlavička přehledu: nadpis na nebi, pod ním kresba náměstí přes celou šířku.
+   Pozadí a barvu textu nastavuje kresba podle denní doby (townscapeFrame). */
 .head {
-  position: relative;
   display: grid;
   align-content: start;
   gap: 2px;
-  min-height: 230px;
   margin: calc(var(--space-2) * -1) calc(var(--space-4) * -1) 0;
   padding: var(--space-5) var(--space-4) 0;
   overflow: hidden;
-  color: var(--color-on-hero);
 }
 
-.head::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--color-river) 72%, transparent) 0%,
-    transparent 70%
-  );
-  pointer-events: none;
-}
-
-.headLandscape {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
-.head > :not(.headLandscape) {
-  position: relative;
-  z-index: 2;
+.headArt {
+  height: 170px;
+  margin: var(--space-2) calc(var(--space-4) * -1) 0;
+  width: calc(100% + 2 * var(--space-4));
 }
 
 .title {

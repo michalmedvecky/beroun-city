@@ -38,15 +38,6 @@
   line-height: 1;
 }
 
-/* Výplň bez fotky: vrstevnice krajiny přes barvu. */
-.frame[data-picture='fill']::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: url('./terrain/contours.svg') center / cover no-repeat;
-  opacity: 0.22;
-}
-
 .caption {
   position: absolute;
   inset: auto 0 0 0;
