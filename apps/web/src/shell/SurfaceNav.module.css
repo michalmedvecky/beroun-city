@@ -18,6 +18,6 @@
 }
 
 .link[aria-current='page'] {
-  background: var(--color-surface);
-  color: var(--color-ink);
+  background: var(--color-lagoon);
+  color: #05201d;
 }

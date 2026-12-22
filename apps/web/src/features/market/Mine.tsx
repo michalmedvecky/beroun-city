@@ -8,6 +8,7 @@ import { Tabs } from './Home';
 import styles from './market.module.css';
 import { PaymentAccount } from './OwnerPanel';
 import { TrustLine } from './ui';
+import { AppHead } from '../../visual/AppHead';
 
 function typed<T>(items: { hash: string; record: unknown }[]) {
   return items.map((i) => ({
@@ -60,7 +61,7 @@ export default function Mine({
 
   return (
     <div className={styles.stack}>
-      <h1 className={styles.title}>Sousedé</h1>
+      <AppHead motif="houses">Sousedé</AppHead>
       <Tabs />
       {identity ? (
         <Card title="Tvoje tvář pro ostatní">

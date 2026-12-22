@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { useDemoState } from '../../demo/DemoState';
 import styles from '../messages/messages.module.css';
 import { durationWords, officeApi, type SpeedRow } from './api';
+import { AppHead } from '../../visual/AppHead';
 
 /** `/app/urad/rychlost`: how fast departments answer public questions. */
 export function Speed() {
@@ -31,11 +32,17 @@ export function Speed() {
       <Link to="/app/urad" className={styles.back}>
         ← Úřad
       </Link>
-      <h1 className={styles.title}>Jak rychle úřad odpovídá</h1>
-      <p className={styles.lead}>
-        Spočítané z veřejných dotazů a odpovědí v demu. Počítá se doba od dotazu k první odpovědi,
-        uprostřed (medián).
-      </p>
+      <AppHead
+        motif="gate"
+        lead={
+          <>
+            Spočítané z veřejných dotazů a odpovědí v demu. Počítá se doba od dotazu k první
+            odpovědi, uprostřed (medián).
+          </>
+        }
+      >
+        Jak rychle úřad odpovídá
+      </AppHead>
       {error ? <p className={styles.error}>{error}</p> : null}
       <ul className={styles.list} data-testid="speed">
         {(rows ?? []).map((row) => {
@@ -141,7 +148,7 @@ export function Appointment() {
       <Link to="/app/urad" className={styles.back}>
         ← Úřad
       </Link>
-      <h1 className={styles.title}>Termín na úřadě</h1>
+      <AppHead motif="gate">Termín na úřadě</AppHead>
       <p className={styles.notice} data-testid="appointment-naoko">
         Tohle je jen předvedení. Žádný termín se nikam neodešle a úřad o něm neví.
       </p>

@@ -25,9 +25,17 @@
 }
 
 .emoji {
-  font-size: 3.5rem;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 16%);
+  color: #ffffff;
+  font-size: 2.75rem;
   line-height: 1;
-  filter: drop-shadow(0 4px 10px var(--color-backdrop));
 }
 
 .caption {

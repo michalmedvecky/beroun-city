@@ -7,6 +7,7 @@ import { defineXRay } from '@beroun/ui';
 
 const shellReal = [
   'přepínání ploch, vzhledu, instance a role, uložené jen v tomto prohlížeči',
+  'kresba Husova náměstí nahoře je obkreslená přes skutečnou fotku (VitVit, Wikimedia Commons, CC BY-SA 4.0), nic není vymyšlené, jen vynechané (auta, lampy, reklamy); ráno a ve dne je akvarel, od podvečera rozsvícená okna podle hodin dema, obrázkový vzhled je vždy podvečer',
   'přístup na kód: server kód ověří a bez něj nevydá nic kromě vstupní stránky',
 ];
 
@@ -27,7 +28,10 @@ export const entryXRay = defineXRay({
     'zákaz indexování v hlavičkách, v robots.txt a v meta značce',
     'po deseti špatných kódech z jedné adresy server na deset minut přestane odpovídat',
   ],
-  simulated: ['jeden společný kód pro všechny pozvané, žádné osobní účty'],
+  simulated: [
+    'jeden společný kód pro všechny pozvané, žádné osobní účty',
+    'rozsvícená okna v kresbě jsou vybraná naoko, neříkají, kdo je doma',
+  ],
 });
 
 export const appSurfaceXRay = defineXRay({

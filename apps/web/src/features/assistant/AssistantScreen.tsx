@@ -1,4 +1,4 @@
-import { Button, Card, Switch, Tag } from '@beroun/ui';
+import { Button, Card, Icon, Switch, Tag } from '@beroun/ui';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useDemoState } from '../../demo/DemoState';
@@ -59,7 +59,12 @@ export default function AssistantScreen() {
 
   return (
     <div className={styles.stack}>
-      <h1 className={styles.title}>🐻 Medvěd</h1>
+      <header className={styles.hello}>
+        <span className={styles.mark} aria-hidden="true">
+          <Icon name="bear" />
+        </span>
+        <h1 className={styles.title}>Medvěd</h1>
+      </header>
       <p className={styles.lead}>
         Ptej se na město. Odpovídám jen z veřejných podkladů a vždycky řeknu odkud. Když nevím,
         pošlu tě na radnici.

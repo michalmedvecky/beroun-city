@@ -1,4 +1,4 @@
-import { Card } from '@beroun/ui';
+import { Card, Icon } from '@beroun/ui';
 import { Link } from 'react-router';
 import { useDemoState } from '../../demo/DemoState';
 import { useIdentity } from '../../identity/useIdentity';
@@ -6,6 +6,7 @@ import { useDebts, usePolls, useVotingConfig } from './hooks';
 import { Limits, PollListItem } from './PollParts';
 import { WeeklyQuestionCard } from './WeeklyCard';
 import styles from './voting.module.css';
+import { AppHead } from '../../visual/AppHead';
 
 export default function Home() {
   const { instance } = useDemoState();
@@ -20,11 +21,17 @@ export default function Home() {
   const others = list.filter((p) => p.kind !== 'budget' && p.kind !== 'youthBudget');
   return (
     <div className={styles.stack}>
-      <h1 className={styles.title}>Rozhodování</h1>
-      <p className={styles.lead}>
-        Jeden ověřený člověk, jeden hlas, výsledek si přepočítá kdokoli. A radnice pokaždé řekne, co
-        s ním udělá.
-      </p>
+      <AppHead
+        motif="square"
+        lead={
+          <>
+            Jeden ověřený člověk, jeden hlas, výsledek si přepočítá kdokoli. A radnice pokaždé
+            řekne, co s ním udělá.
+          </>
+        }
+      >
+        Rozhodování
+      </AppHead>
       <WeeklyQuestionCard />
       <Card title="Rozpočty">
         <ul className={styles.list} data-testid="budget-list">
@@ -46,7 +53,7 @@ export default function Home() {
         <li>
           <Link to="/app/rozhodovani/navrhy" className={styles.menuLink}>
             <span className={styles.menuIcon} aria-hidden="true">
-              📣
+              <Icon name="megaphone" />
             </span>
             <span className={styles.menuText}>
               <strong>Návrhy občanů</strong>
@@ -57,7 +64,7 @@ export default function Home() {
         <li>
           <Link to="/app/rozhodovani/zavazky" className={styles.menuLink} data-testid="to-debts">
             <span className={styles.menuIcon} aria-hidden="true">
-              🤝
+              <Icon name="people" />
             </span>
             <span className={styles.menuText}>
               <strong>Co s tím uděláme</strong>

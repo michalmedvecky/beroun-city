@@ -5,6 +5,7 @@ import { formatDateTime, type DebtInstitution } from './api';
 import { useDebts } from './hooks';
 import { Back } from './PollScreen';
 import styles from './voting.module.css';
+import { AppHead } from '../../visual/AppHead';
 
 function InstitutionCard({ institution }: { institution: DebtInstitution }) {
   return (
@@ -72,11 +73,17 @@ export default function Debts() {
   return (
     <div className={styles.stack}>
       <Back />
-      <h1 className={styles.title}>Co s tím uděláme</h1>
-      <p className={styles.lead}>
-        Ke každému hlasování a ke každému návrhu nad prahem musí instituce veřejně napsat, co s tím
-        udělá. Když to po termínu chybí, je to dluh.
-      </p>
+      <AppHead
+        motif="square"
+        lead={
+          <>
+            Ke každému hlasování a ke každému návrhu nad prahem musí instituce veřejně napsat, co s
+            tím udělá. Když to po termínu chybí, je to dluh.
+          </>
+        }
+      >
+        Co s tím uděláme
+      </AppHead>
       {error ? <p className={styles.error}>{error}</p> : null}
       {data && data.institutions.length === 0 ? (
         <p className={styles.meta}>Zatím tu nic není.</p>

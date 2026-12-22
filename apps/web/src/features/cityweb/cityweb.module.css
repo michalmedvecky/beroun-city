@@ -105,18 +105,35 @@
   color: var(--color-on-hero);
 }
 
+/* Kresba Husova náměstí (Townscape) pod textem úvodu. Pozadí a barvu textu
+   nastavuje kresba podle denní doby (townscapeFrame). Na širokém displeji je
+   kresba vpravo a text vlevo na nebi. */
+.heroArt {
+  position: relative;
+  height: clamp(240px, 70vw, 320px);
+}
+
 .heroInner {
   position: relative;
   z-index: 1;
   display: grid;
-  gap: var(--space-4);
-  padding-block: var(--space-6) 140px;
+  gap: var(--space-3);
+  padding-block: 40px 0;
+}
+
+.heroPlace {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  opacity: 0.92;
 }
 
 .heroInner h1 {
   margin: 0;
-  font-size: clamp(2.2rem, 9vw, 4.4rem);
-  line-height: 1.05;
+  font-size: clamp(3rem, 14vw, 6rem);
+  line-height: 1.02;
 }
 
 .heroInner p {
@@ -126,28 +143,12 @@
   opacity: 0.92;
 }
 
-.skyline {
+.heroCredit {
   position: absolute;
-  inset: auto 0 0 0;
-  width: 100%;
-  height: 150px;
-  pointer-events: none;
-}
-
-.skylineFar {
-  fill: color-mix(in srgb, var(--color-on-hero) 12%, transparent);
-}
-.skylineMid {
-  fill: color-mix(in srgb, var(--color-on-hero) 22%, transparent);
-}
-.skylineNear {
-  fill: var(--color-bg);
-}
-.river {
-  fill: color-mix(in srgb, var(--color-on-hero) 30%, transparent);
-}
-.windows {
-  fill: color-mix(in srgb, var(--color-on-hero) 55%, transparent);
+  right: var(--space-3);
+  bottom: var(--space-1);
+  font-size: 10px;
+  opacity: 0.7;
 }
 
 .heroSearch {
@@ -155,12 +156,82 @@
 }
 
 @media (min-width: 900px) {
+  .hero {
+    min-height: 520px;
+  }
+
   .heroInner {
-    padding-block: 72px 190px;
+    padding-block: 88px 120px;
   }
-  .skyline {
-    height: 200px;
+
+  .heroArt {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 62%;
+    height: auto;
+    aspect-ratio: 940 / 445;
+    mask-image: linear-gradient(90deg, transparent, #000 14%);
   }
+}
+
+/* ---------- page head ---------- */
+/* Hlavička podstránky: nadpis na nebi podle denní doby, vpravo výřez kresby
+   náměstí, který stojí na spodní hraně (PageHead). */
+.pageHead {
+  border-bottom: 1px solid var(--color-line);
+  overflow: hidden;
+}
+
+.pageHeadInner {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+}
+
+.pageHeadText {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  gap: var(--space-2);
+  padding-bottom: var(--space-5);
+  overflow-wrap: anywhere;
+}
+
+.pageHeadText h1 {
+  margin: 0;
+  font-size: clamp(1.9rem, 8vw, 3.2rem);
+  line-height: 1.08;
+}
+
+.pageHeadText .back {
+  color: inherit;
+  opacity: 0.85;
+}
+
+.kicker {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.pageLead {
+  margin: 0;
+  max-width: 56ch;
+  font-size: var(--font-size-lg);
+  opacity: 0.9;
+}
+
+.pageHeadArt {
+  flex: none;
+  height: clamp(130px, 38vw, 240px);
+  width: auto;
+  max-width: 42%;
+  margin-bottom: -1px;
 }
 
 /* ---------- search ---------- */
@@ -268,7 +339,7 @@
   display: grid;
   gap: var(--space-3);
   grid-template-columns: 1fr 1fr;
-  margin-top: -90px;
+  margin-top: 0;
   position: relative;
   z-index: 2;
 }
@@ -277,7 +348,7 @@
   .needs {
     grid-template-columns: repeat(4, 1fr);
     gap: var(--space-4);
-    margin-top: -120px;
+    margin-top: 0;
   }
 }
 
@@ -301,8 +372,35 @@
 }
 
 .needIcon {
-  font-size: 2rem;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: var(--space-2);
+  border-radius: 14px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+  font-size: 1.35rem;
   line-height: 1;
+}
+
+/* První dlaždice je tmavá jako inkoust kresby. */
+.need:first-child {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-river);
+  color: var(--color-on-river);
+  border-color: transparent;
+}
+
+.need:first-child .needIcon {
+  background: rgb(255 255 255 / 12%);
+  color: var(--color-lagoon);
+}
+
+.need:first-child .needText {
+  color: inherit;
+  opacity: 0.8;
 }
 
 .needTitle {
@@ -415,10 +513,11 @@
 }
 
 .item {
+  position: relative;
   display: grid;
   gap: var(--space-2);
   align-content: start;
-  padding: var(--space-4);
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-5);
   background: var(--color-surface);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-md);
@@ -428,11 +527,34 @@
 
 .item h3 {
   margin: 0;
-  font-size: var(--font-size-lg);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 .item h3 a {
   text-decoration: none;
+}
+
+/* Tah štětcem po levé hraně karty, v barvách akvarelu. */
+.item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: var(--space-4);
+  bottom: var(--space-4);
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--fill-picture-1);
+}
+
+.cards > li:nth-child(3n + 2)::before {
+  background: var(--fill-picture-2);
+}
+
+.cards > li:nth-child(3n + 3)::before {
+  background: var(--fill-picture-3);
 }
 
 .item h3 a:hover {
@@ -479,9 +601,8 @@
   min-width: 56px;
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-sm);
-  background: var(--color-accent-soft);
-  color: var(--color-ink);
-  border: 1px solid var(--color-accent);
+  background: var(--fill-picture-1);
+  color: var(--color-on-wash);
   font-weight: 800;
   line-height: 1.1;
   text-align: center;
@@ -522,8 +643,16 @@
   flex-wrap: wrap;
   gap: var(--space-2);
   align-items: center;
+  margin: 0;
   color: var(--color-ink-muted);
   font-size: var(--font-size-sm);
+}
+
+.article > .source {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
 }
 
 .source a {
@@ -630,9 +759,23 @@
 }
 
 .fact h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   margin: 0 0 var(--space-1);
+  font-family: var(--font-body);
   font-size: var(--font-size-md);
-  color: var(--color-ink-muted);
+  color: var(--color-accent);
+}
+
+/* Článek: pohodlná délka řádku, větší písmo. */
+.article {
+  max-width: 760px;
+}
+
+.article .prose {
+  font-size: 1.0625rem;
+  line-height: 1.7;
 }
 
 .back {

@@ -1,3 +1,4 @@
+import { Icon } from '@beroun/ui';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { medvedHref } from './api';
@@ -21,7 +22,11 @@ export function AskMedvedLink({
 }) {
   return (
     <Link to={medvedHref(question)} className={className ?? styles.link} data-testid="ask-medved">
-      {children ?? '🐻 Zeptej se Medvěda'}
+      {children ?? (
+        <>
+          <Icon name="bear" /> Zeptej se Medvěda
+        </>
+      )}
     </Link>
   );
 }

@@ -1,5 +1,6 @@
 import type { ComponentType, ReactNode } from 'react';
 import styles from './BottomNav.module.css';
+import { Glyph } from './Icon';
 
 export interface BottomNavItem {
   id: string;
@@ -39,7 +40,7 @@ export function BottomNav({
           aria-current={item.active ? 'page' : undefined}
         >
           <span className={styles.icon} aria-hidden="true">
-            {item.icon}
+            {typeof item.icon === 'string' ? <Glyph symbol={item.icon} /> : item.icon}
           </span>
           <span className={styles.label}>{item.label}</span>
         </Link>

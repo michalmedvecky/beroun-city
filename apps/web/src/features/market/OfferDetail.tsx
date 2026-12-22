@@ -1,5 +1,5 @@
 import { RecordTypes, type BodyOf, type RecordItem } from '@beroun/records';
-import { BottomSheet, Button, Card, Tag, useToast } from '@beroun/ui';
+import { BottomSheet, Button, Card, Glyph, Tag, useToast } from '@beroun/ui';
 import { useCallback, useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router';
 import { TIER_LABELS } from '../../demo/audience';
@@ -29,6 +29,7 @@ import { OwnerPanel } from './OwnerPanel';
 import { PermitPanel, ReservePanel } from './ReservePanel';
 import { useOfferRecords } from './records';
 import { Back, ErrorLine, Notice, TrustLine, useBusy, useName } from './ui';
+import { AppHead } from '../../visual/AppHead';
 
 const CHILD_GROUPS = ['under13', '13to15'];
 
@@ -223,9 +224,9 @@ export default function OfferDetail() {
           Kód na stání je v pořádku: podepsal ho majitel této nabídky.
         </p>
       ) : null}
-      <h1 className={styles.title} data-testid="offer-title">
-        {info.icon} {offer.body.title}
-      </h1>
+      <AppHead motif="houses" testId="offer-title">
+        <Glyph symbol={info.icon} /> {offer.body.title}
+      </AppHead>
       <div className={styles.row}>
         <Tag tone="accent">{info.label}</Tag>
         <Tag data-testid="offer-instance">{offer.instanceName}</Tag>

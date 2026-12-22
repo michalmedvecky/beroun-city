@@ -18,6 +18,7 @@ import { MARKET_INSTANCES } from './data';
 import { toOfferView } from './domain';
 import styles from './market.module.css';
 import { Back, ErrorLine } from './ui';
+import { AppHead } from '../../visual/AppHead';
 
 export default function ScanCode() {
   const navigate = useNavigate();
@@ -82,11 +83,17 @@ export default function ScanCode() {
   return (
     <div className={styles.stack}>
       <Back />
-      <h1 className={styles.title}>Kód na stání</h1>
-      <p className={styles.lead}>
-        Naskenuj QR kód z cedulky na parkovacím místě. Aplikace ověří podpis majitele a otevře jeho
-        nabídku.
-      </p>
+      <AppHead
+        motif="houses"
+        lead={
+          <>
+            Naskenuj QR kód z cedulky na parkovacím místě. Aplikace ověří podpis majitele a otevře
+            jeho nabídku.
+          </>
+        }
+      >
+        Kód na stání
+      </AppHead>
       <CodeInput
         label="Kód z cedulky (text nebo odkaz)"
         submitLabel="Ověřit kód"

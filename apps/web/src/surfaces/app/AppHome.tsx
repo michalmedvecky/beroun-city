@@ -1,4 +1,4 @@
-import { Card, cx } from '@beroun/ui';
+import { Card, Glyph, cx } from '@beroun/ui';
 import { describeAudience, isAvailableTo } from '../../demo/audience';
 import { useDemoState } from '../../demo/DemoState';
 import { FEATURES } from '../../features/registry';
@@ -37,7 +37,7 @@ function Tile({ feature, available }: { feature: FeatureDefinition; available: b
         aria-disabled={available ? undefined : true}
       >
         <span className={styles.tileIcon} aria-hidden="true">
-          {feature.icon}
+          <Glyph symbol={feature.icon} />
         </span>
         <strong>{feature.title}</strong>
         <span className={styles.tileNote}>
@@ -72,11 +72,11 @@ export function AppHome() {
           </p>
         </Card>
       ) : null}
-      <Suspense fallback={null}>
-        <PhotoStrip />
-      </Suspense>
       <Suspense fallback={<p className={styles.muted}>Načítám přehled…</p>}>
         <TodayOverview />
+      </Suspense>
+      <Suspense fallback={null}>
+        <PhotoStrip />
       </Suspense>
       <h1 className={styles.title}>Co tu najdeš</h1>
       {sections.map((section) => (
@@ -98,7 +98,7 @@ export function AppHome() {
         <li>
           <Link to="/pruvodce" className={cx(styles.tile, styles.fill6)}>
             <span className={styles.tileIcon} aria-hidden="true">
-              🧭
+              <Glyph symbol="🧭" />
             </span>
             <strong>Průvodce okresem</strong>
             <span className={styles.tileNote}>Výlety a místa</span>
@@ -107,7 +107,7 @@ export function AppHome() {
         <li>
           <Link to="/" className={cx(styles.tile, styles.fill1)}>
             <span className={styles.tileIcon} aria-hidden="true">
-              🏛️
+              <Glyph symbol="🏛️" />
             </span>
             <strong>Web města</strong>
             <span className={styles.tileNote}>Nová tvář webu</span>
@@ -116,7 +116,7 @@ export function AppHome() {
         <li>
           <Link to="/displej" className={cx(styles.tile, styles.fill4)}>
             <span className={styles.tileIcon} aria-hidden="true">
-              📺
+              <Glyph symbol="📺" />
             </span>
             <strong>Displej</strong>
             <span className={styles.tileNote}>Co je na plátně</span>

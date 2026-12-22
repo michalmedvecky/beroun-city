@@ -1,44 +1,48 @@
+import { Icon } from '@beroun/ui';
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { qrMatrix, qrPath } from '../../identity/qr';
+import { useMood } from '../../visual/mood';
+import { Townscape, townscapeFrame, type TownscapeView } from '../../visual/Townscape';
 import { useCityData } from './data';
 import { formatDate, safeUrl, type SourceInfo } from './model';
 import { KIND_LABELS, type SearchHit } from './search';
 import styles from './cityweb.module.css';
 
-/** Stylised town on a river under the hero: made of theme colours, no photo needed. */
-export function Skyline() {
+/**
+ * Head of a subpage: title on the sky of the time of day, with a cut-out of
+ * the drawing of Husovo náměstí standing on its lower edge.
+ */
+export function PageHead({
+  title,
+  lead,
+  kicker,
+  back,
+  motif = 'gate',
+}: {
+  title: ReactNode;
+  lead?: ReactNode;
+  kicker?: ReactNode;
+  back?: { to: string; label: string };
+  motif?: TownscapeView;
+}) {
+  const mood = useMood();
   return (
-    <svg
-      className={styles.skyline}
-      viewBox="0 0 1440 200"
-      preserveAspectRatio="xMidYMax slice"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path
-        className={styles.skylineFar}
-        d="M0 200V120l120-40 160 50 150-60 170 55 190-70 180 60 170-45 150 40 150-30v120z"
-      />
-      <path
-        className={styles.skylineMid}
-        d="M0 200v-60h60v-30l30-20 30 20v30h50v-45h30v-30l25-25 25 25v30h30v45h70v-35h40v-60l20-30 20 30v60h40v35h90v-50h60v-25l30-20 30 20v25h50v50h80v-70l30-35 30 35v70h60v-40h70v-28l25-30 25 30v28h60v40h90v-45h50v-25l40-30 40 30v25h40v45h60v-55h60v55z"
-      />
-      <path
-        className={styles.skylineNear}
-        d="M0 200v-30h90v-28l22-24 22 24v28h60v-18h70v18h70v-48l16-34 16 34v48h90v-26h60v26h70v-34h54v34h130v-30h40v-22l24-22 24 22v22h90v30h120v-38h66v38h90v-24h50v24h60v-30h80v30z"
-      />
-      <path
-        className={styles.river}
-        d="M0 200v-16c180 8 300-10 480-2s300 10 480 0 340-8 480 2v16z"
-      />
-      <g className={styles.windows}>
-        <rect x="108" y="150" width="8" height="10" />
-        <rect x="508" y="132" width="8" height="12" />
-        <rect x="868" y="156" width="8" height="10" />
-        <rect x="1200" y="144" width="8" height="10" />
-      </g>
-    </svg>
+    <header className={styles.pageHead} style={townscapeFrame(mood)} data-mood={mood}>
+      <div className={`${styles.wrap} ${styles.pageHeadInner}`}>
+        <div className={styles.pageHeadText}>
+          {back ? (
+            <Link className={styles.back} to={back.to}>
+              ← {back.label}
+            </Link>
+          ) : null}
+          {kicker ? <p className={styles.kicker}>{kicker}</p> : null}
+          <h1>{title}</h1>
+          {lead ? <p className={styles.pageLead}>{lead}</p> : null}
+        </div>
+        <Townscape className={styles.pageHeadArt} mood={mood} view={motif} />
+      </div>
+    </header>
   );
 }
 
@@ -47,6 +51,7 @@ export function Provenance({ source, url }: { source: SourceInfo; url: string })
   const fictional = /smyšlen/i.test(source.name) || /example\.org/.test(url);
   return (
     <p className={styles.source} data-testid="provenance">
+      <Icon name="doc" />
       <span>
         Převzato z: {source.name}
         {source.fetchedAt ? `, ${formatDate(source.fetchedAt)}` : ''}
@@ -202,7 +207,7 @@ export function SearchBox({
           else if (text.trim()) go(`/hledat?q=${encodeURIComponent(text.trim())}`);
         }}
       >
-        <span aria-hidden="true">🔎</span>
+        <Icon name="search" />
         <input
           type="search"
           role="combobox"

@@ -14,6 +14,7 @@ import {
 } from './PollParts';
 import { VoteBox } from './VoteBox';
 import styles from './voting.module.css';
+import { AppHead } from '../../visual/AppHead';
 
 export function Back({ to = '/app/rozhodovani', children = 'Zpátky na Rozhodování' }) {
   return (
@@ -46,8 +47,9 @@ export default function PollScreen() {
           <span className={styles.meta}>{KIND_LABELS[poll.kind]}</span>
           <PhaseTag poll={poll} />
         </div>
-        <h1 className={styles.title}>{poll.title}</h1>
-        <p className={styles.lead}>{poll.question}</p>
+        <AppHead motif="square" lead={<>{poll.question}</>}>
+          {poll.title}
+        </AppHead>
       </div>
       <Card title="Hlasuj">
         <p className={styles.meta}>

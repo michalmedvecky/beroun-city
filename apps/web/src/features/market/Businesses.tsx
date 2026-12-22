@@ -31,6 +31,7 @@ import { useReaderLocation } from './location';
 import styles from './market.module.css';
 import { Back, ErrorLine, useBusy, useName } from './ui';
 import { recordsClient } from '../../records/client';
+import { AppHead } from '../../visual/AppHead';
 
 interface Institution {
   id: string;
@@ -142,7 +143,7 @@ export default function Businesses() {
 
   return (
     <div className={styles.stack}>
-      <h1 className={styles.title}>Sousedé</h1>
+      <AppHead motif="houses">Sousedé</AppHead>
       <Tabs />
       <p className={styles.lead}>
         Podniky mají vlastní záložku. Vždy pod skutečným názvem, nikdy ne v bazaru mezi sousedy.
@@ -263,7 +264,7 @@ export function MyCard() {
   return (
     <div className={styles.stack}>
       <Back to="/app/sousede/podniky" children="Zpátky na Podniky" />
-      <h1 className={styles.title}>Moje karta</h1>
+      <AppHead motif="houses">Moje karta</AppHead>
       <div className={styles.card} data-testid="my-card">
         <strong>{nickname ?? name}</strong>
         <span>Stupeň: {TIER_LABELS[tier]}</span>

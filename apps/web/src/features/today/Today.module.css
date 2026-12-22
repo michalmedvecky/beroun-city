@@ -3,19 +3,32 @@
   gap: var(--space-3);
 }
 
+/* Hlavička přehledu: nadpis na nebi, pod ním kresba náměstí přes celou šířku.
+   Pozadí a barvu textu nastavuje kresba podle denní doby (townscapeFrame). */
 .head {
   display: grid;
+  align-content: start;
   gap: 2px;
+  margin: calc(var(--space-2) * -1) calc(var(--space-4) * -1) 0;
+  padding: var(--space-5) var(--space-4) 0;
+  overflow: hidden;
+}
+
+.headArt {
+  height: 170px;
+  margin: var(--space-2) calc(var(--space-4) * -1) 0;
+  width: calc(100% + 2 * var(--space-4));
 }
 
 .title {
-  margin: var(--space-2) 0 0;
-  font-size: var(--font-size-xl);
+  margin: 0;
+  font-size: var(--font-size-xxl);
 }
 
 .date {
   margin: 0;
-  color: var(--color-ink-muted);
+  font-weight: 600;
+  opacity: 0.85;
   text-transform: capitalize;
 }
 

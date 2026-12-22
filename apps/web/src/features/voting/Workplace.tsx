@@ -8,6 +8,7 @@ import { usePolls, useProposals } from './hooks';
 import { DebtTag } from './PollParts';
 import { Back } from './PollScreen';
 import styles from './voting.module.css';
+import { AppHead } from '../../visual/AppHead';
 
 const CLOSES: { id: string; label: string; ms: number }[] = [
   { id: 'sec5', label: 'za 5 vteřin (na ukázku)', ms: 5_000 },
@@ -376,7 +377,7 @@ export default function Workplace() {
     return (
       <div className={styles.stack}>
         <Back />
-        <h1 className={styles.title}>Pracoviště: hlasování</h1>
+        <AppHead motif="square">Pracoviště: hlasování</AppHead>
         <p className={styles.note} data-testid="workplace-denied">
           Tohle je pro členy institucí. Nejsi členem žádné. Přepni se v rolích třeba na Úřednici,
           nebo si instituci založ v sekci Já a ověření.
@@ -387,7 +388,7 @@ export default function Workplace() {
   return (
     <div className={styles.stack}>
       <Back />
-      <h1 className={styles.title}>Pracoviště: hlasování</h1>
+      <AppHead motif="square">Pracoviště: hlasování</AppHead>
       {memberships.length > 1 ? (
         <label className={styles.formLabel}>
           Za instituci

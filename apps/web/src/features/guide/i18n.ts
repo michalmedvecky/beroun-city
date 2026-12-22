@@ -116,6 +116,7 @@ export const STRINGS = {
   },
   openBadges: { cs: 'Otevřít odznaky', en: 'Open badges' },
   photoBy: { cs: 'Foto', en: 'Photo' },
+  practical: { cs: 'Prakticky', en: 'Practical' },
   noPhoto: {
     cs: 'Místo bez fotky z volného zdroje: ilustrace.',
     en: 'No free-licence photo: an illustration.',
