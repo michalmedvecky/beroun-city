@@ -175,6 +175,65 @@
   }
 }
 
+/* ---------- page head ---------- */
+/* Hlavička podstránky: nadpis na nebi podle denní doby, vpravo výřez kresby
+   náměstí, který stojí na spodní hraně (PageHead). */
+.pageHead {
+  border-bottom: 1px solid var(--color-line);
+  overflow: hidden;
+}
+
+.pageHeadInner {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+}
+
+.pageHeadText {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  gap: var(--space-2);
+  padding-bottom: var(--space-5);
+  overflow-wrap: anywhere;
+}
+
+.pageHeadText h1 {
+  margin: 0;
+  font-size: clamp(1.9rem, 8vw, 3.2rem);
+  line-height: 1.08;
+}
+
+.pageHeadText .back {
+  color: inherit;
+  opacity: 0.85;
+}
+
+.kicker {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.pageLead {
+  margin: 0;
+  max-width: 56ch;
+  font-size: var(--font-size-lg);
+  opacity: 0.9;
+}
+
+.pageHeadArt {
+  flex: none;
+  height: clamp(130px, 38vw, 240px);
+  width: auto;
+  max-width: 42%;
+  margin-bottom: -1px;
+}
+
 /* ---------- search ---------- */
 .search {
   position: relative;
@@ -454,10 +513,11 @@
 }
 
 .item {
+  position: relative;
   display: grid;
   gap: var(--space-2);
   align-content: start;
-  padding: var(--space-4);
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-5);
   background: var(--color-surface);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-md);
@@ -467,11 +527,34 @@
 
 .item h3 {
   margin: 0;
-  font-size: var(--font-size-lg);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 .item h3 a {
   text-decoration: none;
+}
+
+/* Tah štětcem po levé hraně karty, v barvách akvarelu. */
+.item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: var(--space-4);
+  bottom: var(--space-4);
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--fill-picture-1);
+}
+
+.cards > li:nth-child(3n + 2)::before {
+  background: var(--fill-picture-2);
+}
+
+.cards > li:nth-child(3n + 3)::before {
+  background: var(--fill-picture-3);
 }
 
 .item h3 a:hover {
@@ -518,9 +601,8 @@
   min-width: 56px;
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-sm);
-  background: var(--color-accent-soft);
-  color: var(--color-ink);
-  border: 1px solid var(--color-accent);
+  background: var(--fill-picture-1);
+  color: var(--color-on-wash);
   font-weight: 800;
   line-height: 1.1;
   text-align: center;
@@ -561,8 +643,16 @@
   flex-wrap: wrap;
   gap: var(--space-2);
   align-items: center;
+  margin: 0;
   color: var(--color-ink-muted);
   font-size: var(--font-size-sm);
+}
+
+.article > .source {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
 }
 
 .source a {
@@ -669,9 +759,23 @@
 }
 
 .fact h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   margin: 0 0 var(--space-1);
+  font-family: var(--font-body);
   font-size: var(--font-size-md);
-  color: var(--color-ink-muted);
+  color: var(--color-accent);
+}
+
+/* Článek: pohodlná délka řádku, větší písmo. */
+.article {
+  max-width: 760px;
+}
+
+.article .prose {
+  font-size: 1.0625rem;
+  line-height: 1.7;
 }
 
 .back {

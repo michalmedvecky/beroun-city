@@ -1,4 +1,4 @@
-import { Button, Card, PlaceIllustration, Tag } from '@beroun/ui';
+import { Button, Card, Icon, PlaceIllustration, Tag } from '@beroun/ui';
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { MapView, type MapPin } from '../defects/MapView';
@@ -288,32 +288,46 @@ export function PlaceDetail() {
   return (
     <>
       <Back />
-      <h1 className={styles.h2} data-testid="place-title">
-        {name}
-      </h1>
-      <p className={styles.muted}>
-        {place.municipality} · {place.groups.map((g) => pick(groupById(g).name, lang)).join(', ')}
-      </p>
-      <div className={styles.gallery} data-testid="place-photos">
-        {place.photos.length === 0 ? (
-          <>
-            <div className={styles.photo}>
+      <div className={styles.place} data-testid="place-photos">
+        <div className={styles.placeHero}>
+          <div className={styles.placeHeroPhoto}>
+            {place.photos.length === 0 ? (
               <PlaceIllustration kind={place.kind} label={name} />
-            </div>
-            <p className={styles.credit}>{t('noPhoto')}</p>
-          </>
+            ) : (
+              <PlaceVisual
+                place={place}
+                photo={place.photos[0]}
+                label={place.photos[0]?.caption || name}
+              />
+            )}
+          </div>
+          <div className={styles.placeHeroText}>
+            <p className={styles.placeKicker}>
+              <Icon name="pin" /> {place.municipality}
+            </p>
+            <h1 data-testid="place-title">{name}</h1>
+            <p>{place.groups.map((g) => pick(groupById(g).name, lang)).join(' · ')}</p>
+          </div>
+        </div>
+        {place.photos[0] ? (
+          <PhotoCredit photo={place.photos[0]} />
         ) : (
-          place.photos.map((photo) => (
-            <figure key={photo.file} style={{ margin: 0 }}>
-              <div className={styles.photo}>
-                <PlaceVisual place={place} photo={photo} label={photo.caption || name} />
-              </div>
-              <figcaption>
-                <PhotoCredit photo={photo} />
-              </figcaption>
-            </figure>
-          ))
+          <p className={styles.credit}>{t('noPhoto')}</p>
         )}
+        {place.photos.length > 1 ? (
+          <div className={styles.thumbs}>
+            {place.photos.slice(1).map((photo) => (
+              <figure key={photo.file} className={styles.thumb}>
+                <div className={styles.photo}>
+                  <PlaceVisual place={place} photo={photo} label={photo.caption || name} />
+                </div>
+                <figcaption>
+                  <PhotoCredit photo={photo} />
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        ) : null}
       </div>
       <div className={styles.row}>
         <SaveButton kind="place" id={place.id} />
@@ -325,7 +339,7 @@ export function PlaceDetail() {
       <Card title={t('getThere')}>
         <GetThere place={place} />
       </Card>
-      <Card title="ℹ️">
+      <Card title={t('practical')}>
         <ul className={styles.facts}>
           <li>
             {place.officialUrl ? (

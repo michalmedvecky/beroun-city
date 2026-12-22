@@ -2,16 +2,56 @@ import { Icon } from '@beroun/ui';
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { qrMatrix, qrPath } from '../../identity/qr';
+import { useMood } from '../../visual/mood';
+import { Townscape, townscapeFrame, type TownscapeView } from '../../visual/Townscape';
 import { useCityData } from './data';
 import { formatDate, safeUrl, type SourceInfo } from './model';
 import { KIND_LABELS, type SearchHit } from './search';
 import styles from './cityweb.module.css';
+
+/**
+ * Head of a subpage: title on the sky of the time of day, with a cut-out of
+ * the drawing of Husovo náměstí standing on its lower edge.
+ */
+export function PageHead({
+  title,
+  lead,
+  kicker,
+  back,
+  motif = 'gate',
+}: {
+  title: ReactNode;
+  lead?: ReactNode;
+  kicker?: ReactNode;
+  back?: { to: string; label: string };
+  motif?: TownscapeView;
+}) {
+  const mood = useMood();
+  return (
+    <header className={styles.pageHead} style={townscapeFrame(mood)} data-mood={mood}>
+      <div className={`${styles.wrap} ${styles.pageHeadInner}`}>
+        <div className={styles.pageHeadText}>
+          {back ? (
+            <Link className={styles.back} to={back.to}>
+              ← {back.label}
+            </Link>
+          ) : null}
+          {kicker ? <p className={styles.kicker}>{kicker}</p> : null}
+          <h1>{title}</h1>
+          {lead ? <p className={styles.pageLead}>{lead}</p> : null}
+        </div>
+        <Townscape className={styles.pageHeadArt} mood={mood} view={motif} />
+      </div>
+    </header>
+  );
+}
 
 /** "Převzato z …" with the link to the original and the date of the copy. */
 export function Provenance({ source, url }: { source: SourceInfo; url: string }) {
   const fictional = /smyšlen/i.test(source.name) || /example\.org/.test(url);
   return (
     <p className={styles.source} data-testid="provenance">
+      <Icon name="doc" />
       <span>
         Převzato z: {source.name}
         {source.fetchedAt ? `, ${formatDate(source.fetchedAt)}` : ''}

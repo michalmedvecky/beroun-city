@@ -89,26 +89,43 @@ export function townscapeFrame(mood: Mood): { background: string; color: string 
 export const TOWNSCAPE_CREDIT =
   'Kresba podle fotky Husova náměstí, VitVit, Wikimedia Commons, CC BY-SA 4.0';
 
+/**
+ * Parts of the drawing. `wide` is the whole scene for the home page: the gate
+ * sits at its left, so a narrow screen shows the gate and wide screens add
+ * Slavie and the hill. The others are cut-outs for the heads of subpages.
+ */
+export const TOWNSCAPE_VIEWS = {
+  wide: '60 100 940 445',
+  gate: '166 96 166 414',
+  square: '112 100 408 410',
+  hill: '330 116 520 394',
+  houses: '0 124 340 386',
+} as const;
+
+export type TownscapeView = keyof typeof TOWNSCAPE_VIEWS;
+
 export interface TownscapeProps {
   mood?: Mood;
+  /** Which part of the drawing; the whole scene by default. */
+  view?: TownscapeView;
   className?: string;
 }
 
-/* The gate sits at the left of the photo. The view starts just left of it, so a
-   narrow screen shows the gate and wide screens add Slavie and the hill. */
-const VIEW = '60 100 940 445';
-
-export function Townscape({ mood: forced, className }: TownscapeProps) {
+export function Townscape({ mood: forced, view = 'wide', className }: TownscapeProps) {
   const auto = useMood();
   const mood = forced ?? auto;
   const p = palette(mood);
   const id = useId().replace(/:/g, '');
+  const box = TOWNSCAPE_VIEWS[view];
+  const [, , w, h] = box.split(' ').map(Number);
+  const cutOut = view !== 'wide';
 
   return (
     <svg
       className={`${styles.townscape} ${className ?? ''}`}
-      viewBox={VIEW}
-      preserveAspectRatio="xMinYMax slice"
+      viewBox={box}
+      preserveAspectRatio={cutOut ? 'xMidYMax meet' : 'xMinYMax slice'}
+      style={cutOut ? { aspectRatio: `${w} / ${h}` } : undefined}
       role="img"
       aria-label={`Husovo náměstí s Plzeňskou bránou, kresba, ${MOOD_LABELS[mood]}`}
       data-mood={mood}

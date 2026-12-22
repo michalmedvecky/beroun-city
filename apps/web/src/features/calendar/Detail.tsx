@@ -17,6 +17,7 @@ import {
 } from '../clubs/shared';
 import { SOURCES, useEvents, useGoing } from './data';
 import { Cover } from '../../visual/Cover';
+import { EventTicket } from '../../visual/EventTicket';
 import { eventEmoji } from './picture';
 import { buildIcs } from './ics';
 
@@ -163,11 +164,13 @@ export default function Detail() {
         fillKey={event.source + body.title}
       />
       <h1 className={styles.title}>{body.title}</h1>
-      <p className={styles.meta}>
-        {formatWhen(body.startsAt)}
-        {body.endsAt ? ` až ${formatWhen(body.endsAt)}` : ''}
-        {body.place ? ` · ${body.place.name}` : ''} · {event.item.instanceName}
-      </p>
+      <EventTicket
+        startsAt={body.startsAt}
+        when={`${formatWhen(body.startsAt)}${body.endsAt ? ` až ${formatWhen(body.endsAt)}` : ''}`}
+        where={
+          body.place ? `${body.place.name} · ${event.item.instanceName}` : event.item.instanceName
+        }
+      />
       <div className={styles.row}>
         <Tag tone={event.source === 'opendata' ? 'warn' : 'neutral'}>{SOURCES[event.source]}</Tag>
         {body.audience
