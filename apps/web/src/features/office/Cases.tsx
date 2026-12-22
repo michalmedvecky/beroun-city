@@ -16,6 +16,7 @@ import { useMessaging } from '../messages/useMessaging';
 import styles from '../messages/messages.module.css';
 import { DepartmentPicker, NEED_VISITOR, useDepartmentChoice } from './Ask';
 import { belongsToCase, useCases, type CaseView } from './cases';
+import { AppHead } from '../../visual/AppHead';
 
 export function CaseStatus({ status }: { status: CaseView['status'] }) {
   return (
@@ -36,11 +37,17 @@ export function MyCases() {
       <Link to="/app/urad" className={styles.back}>
         ← Úřad
       </Link>
-      <h1 className={styles.title}>Moje případy</h1>
-      <p className={styles.lead}>
-        Soukromá konverzace s odborem. Vidíš ji ty a úředníci odboru. Uzavřený případ zmizí za 30
-        dní.
-      </p>
+      <AppHead
+        motif="gate"
+        lead={
+          <>
+            Soukromá konverzace s odborem. Vidíš ji ty a úředníci odboru. Uzavřený případ zmizí za
+            30 dní.
+          </>
+        }
+      >
+        Moje případy
+      </AppHead>
       <Link to="/app/urad/pripad/novy">
         <Button variant="accent" data-testid="new-case">
           Otevřít případ
@@ -107,7 +114,7 @@ export function NewCase() {
       <Link to="/app/urad/pripady" className={styles.back}>
         ← Moje případy
       </Link>
-      <h1 className={styles.title}>Nový případ</h1>
+      <AppHead motif="gate">Nový případ</AppHead>
       <p className={styles.notice}>
         Případ je <strong>soukromý</strong>: uvidíš ho ty a úředníci vybraného odboru. Na věc, která
         zajímá víc lidí, se radši <Link to="/app/urad/zeptej-se">zeptej veřejně</Link>.
@@ -289,9 +296,9 @@ export function CaseDetail() {
       <Link to={isOfficial ? '/app/urad/pracoviste' : '/app/urad/pripady'} className={styles.back}>
         ← {isOfficial ? 'Pracoviště' : 'Moje případy'}
       </Link>
-      <h1 className={styles.title} data-testid="case-heading">
+      <AppHead motif="gate" testId="case-heading">
         {kase.topic}
-      </h1>
+      </AppHead>
       <div className={styles.statusRow}>
         <CaseStatus status={kase.status} />
         <Tag>soukromé</Tag>

@@ -8,6 +8,7 @@ import { useProposals } from './hooks';
 import { DebtTag } from './PollParts';
 import { Back } from './PollScreen';
 import styles from './voting.module.css';
+import { AppHead } from '../../visual/AppHead';
 
 function ProposalCard({
   proposal,
@@ -183,11 +184,17 @@ export default function Proposals() {
   return (
     <div className={styles.stack}>
       <Back />
-      <h1 className={styles.title}>Návrhy občanů</h1>
-      <p className={styles.lead}>
-        Podáš návrh, ostatní ho podpoří podpisem. Od {data?.threshold ?? 200} podpisů musí radnice
-        do stanovené lhůty veřejně odpovědět.
-      </p>
+      <AppHead
+        motif="square"
+        lead={
+          <>
+            Podáš návrh, ostatní ho podpoří podpisem. Od {data?.threshold ?? 200} podpisů musí
+            radnice do stanovené lhůty veřejně odpovědět.
+          </>
+        }
+      >
+        Návrhy občanů
+      </AppHead>
       {error ? <p className={styles.error}>{error}</p> : null}
       <NewProposal onCreated={reload} />
       {data?.proposals.map((proposal) => (

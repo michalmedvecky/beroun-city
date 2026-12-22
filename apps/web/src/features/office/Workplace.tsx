@@ -12,6 +12,7 @@ import { officeApi, useDepartments } from './api';
 import { CaseStatus } from './Cases';
 import { useCases } from './cases';
 import { STATUS_LABELS, useQuestions } from './questions';
+import { AppHead } from '../../visual/AppHead';
 
 /** Institutions where I can answer: I am an admin or a member. */
 function useMyInstitutions() {
@@ -62,7 +63,7 @@ export function Workplace() {
         <Link to="/app/urad" className={styles.back}>
           ← Úřad
         </Link>
-        <h1 className={styles.title}>Pracoviště úředníka</h1>
+        <AppHead motif="gate">Pracoviště úředníka</AppHead>
         <p className={styles.notice} data-testid="not-member">
           Nejsi členem žádného odboru, takže tu nemáš co vyřizovat. Pro vyzkoušení se v přepínači
           rolí přepni na Úřednici. Jestli jsi právě přišel o členství, dostanou nové zprávy
@@ -77,7 +78,7 @@ export function Workplace() {
       <Link to="/app/urad" className={styles.back}>
         ← Úřad
       </Link>
-      <h1 className={styles.title}>Pracoviště úředníka</h1>
+      <AppHead motif="gate">Pracoviště úředníka</AppHead>
       {mine.length > 1 ? (
         <label className={styles.label}>
           Odbor
@@ -229,7 +230,7 @@ export function Team() {
       <Link to="/app/urad/pracoviste" className={styles.back}>
         ← Pracoviště
       </Link>
-      <h1 className={styles.title}>Tým odboru</h1>
+      <AppHead motif="gate">Tým odboru</AppHead>
       <label className={styles.label}>
         Odbor
         <select

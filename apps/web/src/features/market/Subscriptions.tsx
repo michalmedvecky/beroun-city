@@ -9,6 +9,7 @@ import {
   useSubscriptions,
 } from './subscriptions';
 import { Back } from './ui';
+import { AppHead } from '../../visual/AppHead';
 
 const RADII = [
   { value: 500, label: 'do 500 m' },
@@ -26,11 +27,17 @@ export default function Subscriptions() {
   return (
     <div className={styles.stack}>
       <Back />
-      <h1 className={styles.title}>Odběry</h1>
-      <p className={styles.lead}>
-        „Dej vědět, když někdo poblíž nabídne přívěs.“ Hlídá to tvůj telefon, žádný server neví, co
-        sháníš.
-      </p>
+      <AppHead
+        motif="houses"
+        lead={
+          <>
+            „Dej vědět, když někdo poblíž nabídne přívěs.“ Hlídá to tvůj telefon, žádný server neví,
+            co sháníš.
+          </>
+        }
+      >
+        Odběry
+      </AppHead>
 
       <Card title="Nový odběr">
         <div className={styles.stack}>

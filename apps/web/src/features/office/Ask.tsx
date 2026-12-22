@@ -6,6 +6,7 @@ import { useRecords } from '../../records/useRecords';
 import styles from '../messages/messages.module.css';
 import { useDepartments } from './api';
 import { suggestDepartment, TOPICS, topicFromText } from './topics';
+import { AppHead } from '../../visual/AppHead';
 
 export const NEED_VISITOR =
   'Ptát se na úřad můžeš od stupně návštěvník. Teď jsi anonymní, ověř se v části Já a ověření.';
@@ -118,7 +119,7 @@ export default function Ask() {
       <Link to="/app/urad" className={styles.back}>
         ← Úřad
       </Link>
-      <h1 className={styles.title}>Zeptej se radnice</h1>
+      <AppHead motif="gate">Zeptej se radnice</AppHead>
       <p className={styles.notice}>
         Dotaz i odpověď jsou <strong>veřejné</strong>: uvidí je každý a najde je přes hledání. Do
         dotazu nepiš nic osobního. Na osobní věc si otevři{' '}

@@ -17,6 +17,7 @@ import { OfferMap } from './OfferMap';
 import { describeSubscription, useSubscriptionMatches } from './subscriptions';
 import styles from './market.module.css';
 import { useNavigate } from 'react-router';
+import { AppHead } from '../../visual/AppHead';
 
 export function Tabs() {
   const items = [
@@ -126,10 +127,12 @@ export default function Home() {
 
   return (
     <div className={styles.stack}>
-      <h1 className={styles.title}>Sousedé</h1>
-      <p className={styles.lead}>
-        Půjčím, daruju, prodám, hledám. Parkování a nabíjení mezi lidmi.
-      </p>
+      <AppHead
+        motif="houses"
+        lead={<>Půjčím, daruju, prodám, hledám. Parkování a nabíjení mezi lidmi.</>}
+      >
+        Sousedé
+      </AppHead>
       <Tabs />
 
       <div className={styles.row}>

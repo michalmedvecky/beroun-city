@@ -9,6 +9,7 @@ import { useAuthorLabel, useInstitutionNames, usePeople } from '../messages/data
 import { formatTime } from '../messages/ThreadView';
 import styles from '../messages/messages.module.css';
 import { searchQuestions, STATUS_LABELS, useQuestions, type QuestionView } from './questions';
+import { AppHead } from '../../visual/AppHead';
 
 const STATUS_TONE = { waiting: 'warn', forwarded: 'neutral', answered: 'success' } as const;
 
@@ -28,10 +29,12 @@ export function QuestionList() {
       <Link to="/app/urad" className={styles.back}>
         ← Úřad
       </Link>
-      <h1 className={styles.title}>Dotazy lidí a odpovědi úřadu</h1>
-      <p className={styles.lead}>
-        Všechno je veřejné. Než se zeptáš, podívej se, jestli už se někdo neptal.
-      </p>
+      <AppHead
+        motif="gate"
+        lead={<>Všechno je veřejné. Než se zeptáš, podívej se, jestli už se někdo neptal.</>}
+      >
+        Dotazy lidí a odpovědi úřadu
+      </AppHead>
       <label className={styles.label}>
         Hledat
         <input
@@ -149,9 +152,9 @@ export function QuestionDetail() {
       <Link to="/app/urad/dotazy" className={styles.back}>
         ← Dotazy
       </Link>
-      <h1 className={styles.title} data-testid="question-heading">
+      <AppHead motif="gate" testId="question-heading">
         {question.title}
-      </h1>
+      </AppHead>
       <div className={styles.statusRow}>
         <Tag tone={STATUS_TONE[question.status]} data-testid="question-state">
           {STATUS_LABELS[question.status]}

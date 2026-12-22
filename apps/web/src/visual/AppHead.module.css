@@ -1,0 +1,49 @@
+/* Hlavička obrazovky aplikace: přes celou šířku, nadpis na nebi, výřez kresby
+   stojí na spodní hraně. Barvy pozadí a textu dává kresba (townscapeFrame). */
+.head {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+  margin: calc(var(--space-2) * -1) calc(var(--space-4) * -1) 0;
+  padding: var(--space-5) var(--space-4) 0;
+  border-bottom: 1px solid var(--color-line);
+  overflow: hidden;
+}
+
+.text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  gap: var(--space-2);
+  padding-bottom: var(--space-4);
+  overflow-wrap: anywhere;
+}
+
+.kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.75rem, 7.5vw, 2.4rem);
+  line-height: 1.1;
+}
+
+.lead {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.art {
+  flex: none;
+  height: clamp(110px, 32vw, 170px);
+  width: auto;
+  max-width: 38%;
+  margin-bottom: -1px;
+}

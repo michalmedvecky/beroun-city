@@ -11,6 +11,7 @@ import { shrinkImage } from './image';
 import { DEMO_PLACES, useReaderLocation } from './location';
 import styles from './market.module.css';
 import { Back, ErrorLine, useBusy } from './ui';
+import { AppHead } from '../../visual/AppHead';
 
 interface WindowDraft {
   from: string;
@@ -117,7 +118,7 @@ export default function NewOffer() {
   return (
     <form className={styles.stack} onSubmit={submit} data-testid="offer-form">
       <Back />
-      <h1 className={styles.title}>Nová nabídka</h1>
+      <AppHead motif="houses">Nová nabídka</AppHead>
       {tier === 'anonymous' ? (
         <p className={styles.notice}>
           Psát nabídky smí od stupně návštěvník. Ověř se v „Já a ověření“, jinak server nabídku

@@ -26,6 +26,7 @@ import { loadAccount, makePaymentCode } from './payment';
 import styles from './market.module.css';
 import { Back, ErrorLine, Qr, useName } from './ui';
 import { RecordTypes, type BodyOf, type SignedRecord } from '@beroun/records';
+import { AppHead } from '../../visual/AppHead';
 
 /** Simulated power: a fast demo rate, so a "charging" shows in seconds. */
 const DEMO_WH_PER_SECOND = 120;
@@ -238,7 +239,7 @@ export default function Charger() {
     return (
       <div className={styles.stack}>
         <Back to={`/app/sousede/nabidka/${hash}`} children="Zpátky na nabídku" />
-        <h1 className={styles.title}>Virtuální nabíječka</h1>
+        <AppHead motif="houses">Virtuální nabíječka</AppHead>
         <p className={styles.notice} data-testid="charger-not-owner">
           Tuhle nabíječku spouští majitel ({ownerName}). Otevři obrazovku na jeho telefonu nebo se
           přepni na jeho identitu. V ostrém provozu by měla nabíječka vlastní klíč spárovaný s
@@ -268,11 +269,17 @@ export default function Charger() {
   return (
     <div className={styles.stack}>
       <Back to={`/app/sousede/nabidka/${hash}`} children="Zpátky na nabídku" />
-      <h1 className={styles.title}>Virtuální nabíječka</h1>
-      <p className={styles.lead}>
-        {offer.body.title}. Cena {formatMoney(charger.pricePerKwh)} za kWh.{' '}
-        <strong>Je to pokus naoko:</strong> povolenku ověřuje doopravdy, proud ale neteče.
-      </p>
+      <AppHead
+        motif="houses"
+        lead={
+          <>
+            {offer.body.title}. Cena {formatMoney(charger.pricePerKwh)} za kWh.{' '}
+            <strong>Je to pokus naoko:</strong> povolenku ověřuje doopravdy, proud ale neteče.
+          </>
+        }
+      >
+        Virtuální nabíječka
+      </AppHead>
 
       <div className={styles.charger} data-testid="charger-screen">
         {phase.name === 'idle' || phase.name === 'refused' || phase.name === 'checking' ? (

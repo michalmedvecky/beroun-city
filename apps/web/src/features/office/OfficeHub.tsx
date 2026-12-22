@@ -1,9 +1,10 @@
-import { Tag } from '@beroun/ui';
+import { Glyph, Tag } from '@beroun/ui';
 import { Link } from 'react-router';
 import { useIdentity } from '../../identity/useIdentity';
 import styles from '../messages/messages.module.css';
 import { useCases } from './cases';
 import { useQuestions } from './questions';
+import { AppHead } from '../../visual/AppHead';
 
 /** `/app/urad`: the door to the town hall. Public question first. */
 export default function OfficeHub() {
@@ -57,10 +58,14 @@ export default function OfficeHub() {
 
   return (
     <div className={styles.stack}>
-      <h1 className={styles.title}>Úřad</h1>
-      <p className={styles.lead}>
-        Napsat úřadu je jako napsat člověku. Odpoví ti někdo z odboru a uvidíš jeho jméno.
-      </p>
+      <AppHead
+        motif="gate"
+        lead={
+          <>Napsat úřadu je jako napsat člověku. Odpoví ti někdo z odboru a uvidíš jeho jméno.</>
+        }
+      >
+        Úřad
+      </AppHead>
       <div className={styles.row}>
         <Tag tone="warn">neoficiální demo</Tag>
       </div>
@@ -69,7 +74,7 @@ export default function OfficeHub() {
           <li key={item.to}>
             <Link to={item.to} className={styles.link}>
               <span className={styles.linkTitle}>
-                {item.icon} {item.title}
+                <Glyph symbol={item.icon} /> {item.title}
               </span>
               <span className={styles.meta}>{item.note}</span>
             </Link>

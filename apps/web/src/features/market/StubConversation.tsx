@@ -12,6 +12,7 @@ import { toOfferView, type OfferView } from './domain';
 import { formatPoint } from './exact';
 import styles from './market.module.css';
 import { Back, Notice, Qr, TrustLine, useName } from './ui';
+import { AppHead } from '../../visual/AppHead';
 
 export default function StubConversation() {
   const { offer = '', who = '' } = useParams();
@@ -33,8 +34,9 @@ export default function StubConversation() {
   return (
     <div className={styles.stack}>
       <Back to={`/app/sousede/nabidka/${offer}`} children="Zpátky na nabídku" />
-      <h1 className={styles.title}>Zpráva: {name}</h1>
-      <p className={styles.lead}>O nabídce „{view?.body.title ?? '…'}“.</p>
+      <AppHead motif="houses" lead={<>O nabídce „{view?.body.title ?? '…'}“.</>}>
+        Zpráva: {name}
+      </AppHead>
       <Card title="S kým si píšeš">
         <TrustLine identity={counterpart} instance={view?.instance ?? 'beroun'} />
       </Card>
