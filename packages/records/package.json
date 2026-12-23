@@ -13,7 +13,7 @@
     "overview": "tsx scripts/overview.ts"
   },
   "devDependencies": {
-    "@atproto/lexicon": "0.7.24",
+    "@atproto/lexicon": "0.7.25",
     "@types/node": "26.6.12",
     "tsx": "4.23.16",
     "vitest": "5.1.2"
