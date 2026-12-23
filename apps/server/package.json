@@ -19,7 +19,7 @@
     "@beroun/records": "workspace:*",
     "@cloudflare/blindrsa-ts": "^0.4.6",
     "@hono/node-server": "2.1.13",
-    "@modelcontextprotocol/server": "2.5.0",
+    "@modelcontextprotocol/server": "2.6.0",
     "hono": "5.0.3",
     "openai": "7.76.0",
     "web-push": "4.0.0",
